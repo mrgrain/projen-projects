@@ -28,7 +28,6 @@ export class ProjenProject extends cdk.JsiiProject {
       }),
       defaultOptions<cdk.JsiiProjectOptions>({
         // Jest supports projen's ESM-only dependencies from Node 24.9
-        minNodeVersion: '24.9.0',
         workflowNodeVersion: 'lts/-1',
         runner: typescript.TypeScriptRunner.tsx(),
         jestOptions: {
