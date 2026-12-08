@@ -886,7 +886,7 @@ tsconfig.tsbuildinfo
         "type": "build",
       },
       {
-        "name": "ts-node",
+        "name": "tsx",
         "type": "build",
       },
       {
@@ -1052,8 +1052,17 @@ tsconfig.tsbuildinfo
         "steps": [
           {
             "execArgs": [
-              "ts-node",
-              "--project",
+              "tsc",
+              "--noEmit",
+              "-p",
+              "projenrc/tsconfig.json",
+            ],
+            "name": "typecheck",
+          },
+          {
+            "execArgs": [
+              "tsx",
+              "--tsconfig",
               "projenrc/tsconfig.json",
               ".projenrc.ts",
             ],
@@ -1240,7 +1249,7 @@ tsconfig.tsbuildinfo
               "--peer",
               "--no-deprecated",
               "--dep=prod,dev,optional",
-              "--filter=@types/jest,eslint-import-resolver-typescript,eslint-plugin-import,mrpj,projen,ts-jest,ts-node",
+              "--filter=@types/jest,eslint-import-resolver-typescript,eslint-plugin-import,mrpj,projen,ts-jest,tsx",
             ],
           },
           {
@@ -1265,7 +1274,7 @@ tsconfig.tsbuildinfo
               "mrpj",
               "projen",
               "ts-jest",
-              "ts-node",
+              "tsx",
               "typescript",
             ],
           },
@@ -1336,7 +1345,7 @@ SOFTWARE.
       "mrpj": "*",
       "projen": "*",
       "ts-jest": "*",
-      "ts-node": "*",
+      "tsx": "*",
       "typescript": "6.0.x",
     },
     "homepage": "https://github.com/mrgrain/test",
@@ -2373,7 +2382,7 @@ tsconfig.tsbuildinfo
         "type": "build",
       },
       {
-        "name": "ts-node",
+        "name": "tsx",
         "type": "build",
       },
       {
@@ -2539,8 +2548,17 @@ tsconfig.tsbuildinfo
         "steps": [
           {
             "execArgs": [
-              "ts-node",
-              "--project",
+              "tsc",
+              "--noEmit",
+              "-p",
+              "projenrc/tsconfig.json",
+            ],
+            "name": "typecheck",
+          },
+          {
+            "execArgs": [
+              "tsx",
+              "--tsconfig",
               "projenrc/tsconfig.json",
               ".projenrc.ts",
             ],
@@ -2727,7 +2745,7 @@ tsconfig.tsbuildinfo
               "--peer",
               "--no-deprecated",
               "--dep=prod,dev,optional",
-              "--filter=@types/jest,eslint-import-resolver-typescript,eslint-plugin-import,jest,mrpj,projen,ts-jest,ts-node",
+              "--filter=@types/jest,eslint-import-resolver-typescript,eslint-plugin-import,jest,mrpj,projen,ts-jest,tsx",
             ],
           },
           {
@@ -2752,7 +2770,7 @@ tsconfig.tsbuildinfo
               "mrpj",
               "projen",
               "ts-jest",
-              "ts-node",
+              "tsx",
               "typescript",
             ],
           },
@@ -2823,7 +2841,7 @@ SOFTWARE.
       "mrpj": "*",
       "projen": "*",
       "ts-jest": "*",
-      "ts-node": "*",
+      "tsx": "*",
       "typescript": "6.0.x",
     },
     "homepage": "https://github.com/mrgrain/test",

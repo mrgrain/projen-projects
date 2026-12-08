@@ -21,6 +21,7 @@ export class TypeScriptProject extends typescript.TypeScriptProject {
       defaultOptions<typescript.TypeScriptProjectOptions>({
         workflowNodeVersion: 'lts/-2',
         typescriptVersion: '6.0.x',
+        runner: typescript.TypeScriptRunner.tsx(),
       }),
       forceOptions<typescript.TypeScriptProjectOptions>({
         sampleCode: false,
