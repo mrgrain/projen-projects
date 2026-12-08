@@ -23,7 +23,7 @@ export function makeMiddleware({
 
   return (options) => deepMerge({
     deps: [...deps],
-    devDeps: ['mrpj', ...devDeps],
+    devDeps: ['mrpj', 'constructs@^10.5.0', ...devDeps],
     peerDeps: [...projenDep, ...peerDeps],
     depsUpgradeOptions: {
       types: [

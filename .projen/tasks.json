@@ -139,8 +139,17 @@
       "steps": [
         {
           "execArgs": [
-            "ts-node",
-            "--project",
+            "tsc",
+            "--noEmit",
+            "-p",
+            "projenrc/tsconfig.json"
+          ],
+          "name": "typecheck"
+        },
+        {
+          "execArgs": [
+            "tsx",
+            "--tsconfig",
             "projenrc/tsconfig.json",
             ".projenrc.ts"
           ]
@@ -388,13 +397,13 @@
         {
           "execArgs": [
             "npx",
-            "npm-check-updates@20",
+            "npm-check-updates@22",
             "--upgrade",
             "--target=minor",
             "--peer",
             "--no-deprecated",
             "--dep=prod,dev,optional",
-            "--filter=@jsii/spec,@mrgrain/jsii-struct-builder,@types/jest,eslint-import-resolver-typescript,eslint-plugin-import,jest,jsii-diff,jsii-pacmak,projen,ts-jest,ts-node,tsx"
+            "--filter=@jsii/spec,@mrgrain/jsii-struct-builder,@types/jest,eslint-import-resolver-typescript,eslint-plugin-import,jest,jsii-diff,jsii-pacmak,projen,ts-jest,tsx"
           ]
         },
         {
@@ -425,7 +434,6 @@
             "jsii",
             "projen",
             "ts-jest",
-            "ts-node",
             "tsx",
             "typescript"
           ]

@@ -19,7 +19,7 @@
     },
     {
       "name": "@types/node",
-      "version": "ts5.9",
+      "version": "^24",
       "type": "build"
     },
     {
@@ -39,7 +39,7 @@
     },
     {
       "name": "constructs",
-      "version": "^10.0.0",
+      "version": "^10.5.0",
       "type": "build"
     },
     {
@@ -79,12 +79,12 @@
     },
     {
       "name": "jsii-rosetta",
-      "version": "5.9.x",
+      "version": "6.0.x",
       "type": "build"
     },
     {
       "name": "jsii",
-      "version": "5.9.x",
+      "version": "6.0.x",
       "type": "build"
     },
     {
@@ -96,16 +96,12 @@
       "type": "build"
     },
     {
-      "name": "ts-node",
-      "type": "build"
-    },
-    {
       "name": "tsx",
       "type": "build"
     },
     {
       "name": "typescript",
-      "version": "5.9.x",
+      "version": "6.0.x",
       "type": "build"
     },
     {
@@ -115,7 +111,7 @@
     },
     {
       "name": "projen",
-      "version": "0.x >=0.75.0",
+      "version": "0.x >=0.105.0",
       "type": "peer"
     }
   ],

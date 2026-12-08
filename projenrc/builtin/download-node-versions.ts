@@ -10,7 +10,7 @@ async function downloadNodeVersions() {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
 
-    const data = await response.json();
+    const data = await response.json() as object[];
 
     // Create the output directory if it doesn't exist
     const outputDir = path.join(__dirname, '..', '..', 'resources');

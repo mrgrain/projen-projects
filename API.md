@@ -4,6 +4,8 @@
 
 ### ConstructProject <a name="ConstructProject" id="mrpj.ConstructProject"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable
+
 #### Initializers <a name="Initializers" id="mrpj.ConstructProject.Initializer"></a>
 
 ```typescript
@@ -1419,6 +1421,8 @@ public readonly DEFAULT_TS_JEST_TRANFORM_PATTERN: string;
 
 ### NodeVersion <a name="NodeVersion" id="mrpj.components.NodeVersion"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable
+
 A component that manages Node.js version files (.nvmrc, .node-version).
 
 #### Initializers <a name="Initializers" id="mrpj.components.NodeVersion.Initializer"></a>
@@ -1681,6 +1685,8 @@ The resolved Node.js major version.
 
 
 ### ProjenProject <a name="ProjenProject" id="mrpj.ProjenProject"></a>
+
+- *Implements:* constructs.IConstruct, constructs.IDependable
 
 A project to create new projen projects & components.
 
@@ -3097,6 +3103,8 @@ public readonly DEFAULT_TS_JEST_TRANFORM_PATTERN: string;
 
 ### SvgFile <a name="SvgFile" id="mrpj.logo.SvgFile"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable
+
 A SVG file.
 
 #### Initializers <a name="Initializers" id="mrpj.logo.SvgFile.Initializer"></a>
@@ -3405,6 +3413,8 @@ public readonly marker: string;
 
 
 ### TypeScriptProject <a name="TypeScriptProject" id="mrpj.TypeScriptProject"></a>
+
+- *Implements:* constructs.IConstruct, constructs.IDependable
 
 #### Initializers <a name="Initializers" id="mrpj.TypeScriptProject.Initializer"></a>
 
@@ -4818,6 +4828,8 @@ public readonly DEFAULT_TS_JEST_TRANFORM_PATTERN: string;
 ---
 
 ### Wordmark <a name="Wordmark" id="mrpj.logo.Wordmark"></a>
+
+- *Implements:* constructs.IConstruct, constructs.IDependable
 
 #### Initializers <a name="Initializers" id="mrpj.logo.Wordmark.Initializer"></a>
 
@@ -10369,7 +10381,7 @@ public readonly projenVersion: string;
 ```
 
 - *Type:* string
-- *Default:* "0.x >=0.75.0"
+- *Default:* "0.x >=0.105.0"
 
 The projen version constraint that is supported by this project.
 
@@ -11081,39 +11093,6 @@ public readonly yarnBerryOptions: YarnBerryOptions;
 - *Default:* Yarn Berry v4 with all default options
 
 Options for Yarn Berry.
-
----
-
-### SelfMutationOnForksOptions <a name="SelfMutationOnForksOptions" id="mrpj.components.SelfMutationOnForksOptions"></a>
-
-Options for configuring self-mutation behavior on forks.
-
-#### Initializer <a name="Initializer" id="mrpj.components.SelfMutationOnForksOptions.Initializer"></a>
-
-```typescript
-import { components } from 'mrpj'
-
-const selfMutationOnForksOptions: components.SelfMutationOnForksOptions = { ... }
-```
-
-#### Properties <a name="Properties" id="Properties"></a>
-
-| **Name** | **Type** | **Description** |
-| --- | --- | --- |
-| <code><a href="#mrpj.components.SelfMutationOnForksOptions.property.environment">environment</a></code> | <code>string</code> | Environment name to use for the workflow. |
-
----
-
-##### `environment`<sup>Optional</sup> <a name="environment" id="mrpj.components.SelfMutationOnForksOptions.property.environment"></a>
-
-```typescript
-public readonly environment: string;
-```
-
-- *Type:* string
-- *Default:* no environment specified
-
-Environment name to use for the workflow.
 
 ---
 
@@ -14185,53 +14164,6 @@ public readonly scale: number;
 Scale the logo by a factor.
 
 ---
-
-
-### SelfMutationOnForks <a name="SelfMutationOnForks" id="mrpj.components.SelfMutationOnForks"></a>
-
-Configures GitHub workflows to enable self-mutation on fork pull requests.
-
-This class sets up a workflow that will automatically apply projen-generated changes
-when a build fails due to outdated generated files. The workflow:
-
-1. Runs when the build workflow fails on a PR
-2. Downloads any patch file generated during the failed build
-3. Authenticates using GitHub App credentials
-4. Checks out the PR branch
-5. Applies the patch if it exists and can be applied cleanly
-6. Commits and pushes the changes back to the PR
-
-This enables automated fixes for common projen-related issues on fork PRs.
-
-#### Initializers <a name="Initializers" id="mrpj.components.SelfMutationOnForks.Initializer"></a>
-
-```typescript
-import { components } from 'mrpj'
-
-new components.SelfMutationOnForks(project: Project, options?: SelfMutationOnForksOptions)
-```
-
-| **Name** | **Type** | **Description** |
-| --- | --- | --- |
-| <code><a href="#mrpj.components.SelfMutationOnForks.Initializer.parameter.project">project</a></code> | <code>projen.Project</code> | *No description.* |
-| <code><a href="#mrpj.components.SelfMutationOnForks.Initializer.parameter.options">options</a></code> | <code>mrpj.components.SelfMutationOnForksOptions</code> | *No description.* |
-
----
-
-##### `project`<sup>Required</sup> <a name="project" id="mrpj.components.SelfMutationOnForks.Initializer.parameter.project"></a>
-
-- *Type:* projen.Project
-
----
-
-##### `options`<sup>Optional</sup> <a name="options" id="mrpj.components.SelfMutationOnForks.Initializer.parameter.options"></a>
-
-- *Type:* mrpj.components.SelfMutationOnForksOptions
-
----
-
-
-
 
 
 ## Protocols <a name="Protocols" id="Protocols"></a>

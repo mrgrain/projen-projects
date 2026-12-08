@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`default snapshot 1`] = `
 {
@@ -254,7 +254,7 @@ exports[`default snapshot 1`] = `
 /.github/workflows/self-mutation.yml linguist-generated
 /.github/workflows/upgrade-main.yml linguist-generated
 /.gitignore linguist-generated
-/.mergify.yml linguist-generated
+/.kodiak.toml linguist-generated
 /.node-version linguist-generated
 /.npmignore linguist-generated
 /.nvmrc linguist-generated
@@ -318,9 +318,9 @@ jobs:
           ref: \${{ github.event.pull_request.head.ref }}
           repository: \${{ github.event.pull_request.head.repo.full_name }}
       - name: Setup Node.js
-        uses: actions/setup-node@v7.0.0
+        uses: actions/setup-node@v7.1.0
         with:
-          node-version: lts/-2
+          node-version: lts/-1
           package-manager-cache: false
       - name: Install dependencies
         run: yarn install --check-files
@@ -335,7 +335,7 @@ jobs:
         working-directory: ./
       - name: Upload patch
         if: steps.self_mutation.outputs.self_mutation_happened
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: repo.patch
           path: repo.patch
@@ -351,7 +351,7 @@ jobs:
         continue-on-error: true
       - name: Upload artifact
         id: upload_artifact
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: build-artifact
           path: dist
@@ -363,13 +363,13 @@ jobs:
       contents: read
     if: \${{ !needs.build.outputs.self_mutation_happened }}
     steps:
-      - uses: actions/setup-node@v7.0.0
+      - uses: actions/setup-node@v7.1.0
         with:
-          node-version: lts/-2
+          node-version: lts/-1
           package-manager-cache: false
       - name: Download build artifacts
         id: download_build_artifacts
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           artifact-ids: \${{ needs.build.outputs.artifact_id }}
           path: dist
@@ -422,7 +422,7 @@ jobs:
     if: (github.event_name == 'pull_request' || github.event_name == 'pull_request_target')
     steps:
       - id: validate-pr-title
-        uses: amannn/action-semantic-pull-request@48f256284bd46cdaab1048c3721360e808335d50
+        uses: amannn/action-semantic-pull-request@v6.1.4
         env:
           GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
         with:
@@ -489,9 +489,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: Setup Node.js
         id: setup_node_js
-        uses: actions/setup-node@v7.0.0
+        uses: actions/setup-node@v7.1.0
         with:
-          node-version: lts/-2
+          node-version: lts/-1
           package-manager-cache: false
       - name: Install dependencies
         id: install_dependencies
@@ -521,7 +521,7 @@ jobs:
       - name: Upload artifact
         id: upload_artifact
         if: \${{ steps.git_remote.outputs.latest_commit == github.sha }}
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: build-artifact
           path: dist
@@ -537,13 +537,13 @@ jobs:
     environment: release
     if: needs.release.outputs.tag_exists != 'true' && needs.release.outputs.latest_commit == github.sha
     steps:
-      - uses: actions/setup-node@v7.0.0
+      - uses: actions/setup-node@v7.1.0
         with:
-          node-version: lts/-2
+          node-version: lts/-1
           package-manager-cache: false
       - name: Download build artifacts
         id: download_build_artifacts
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           artifact-ids: \${{ needs.release.outputs.artifact_id }}
           path: dist
@@ -572,13 +572,13 @@ jobs:
     environment: release
     if: needs.release.outputs.tag_exists != 'true' && needs.release.outputs.latest_commit == github.sha
     steps:
-      - uses: actions/setup-node@v7.0.0
+      - uses: actions/setup-node@v7.1.0
         with:
           node-version: 24.x
           package-manager-cache: false
       - name: Download build artifacts
         id: download_build_artifacts
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           artifact-ids: \${{ needs.release.outputs.artifact_id }}
           path: dist
@@ -626,52 +626,60 @@ on:
     types:
       - completed
 jobs:
-  self-mutation:
+  check:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
-    environment: automation
-    if: github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.event == 'pull_request'
+      actions: read
+    outputs:
+      has_patch: \${{ steps.find_patch.outputs.has_patch }}
+    if: "github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.event == 'pull_request' && !startsWith(github.event.workflow_run.head_commit.message, 'chore: self mutation') && (!(github.event.workflow_run.head_repository.full_name == github.repository) || github.event.workflow_run.head_branch != github.event.repository.default_branch)"
+    steps:
+      - name: Find patch
+        id: find_patch
+        env:
+          GH_TOKEN: \${{ github.token }}
+          RUN_ID: \${{ github.event.workflow_run.id }}
+        run: echo "has_patch=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts?name=repo.patch" --jq '.total_count > 0')" >> $GITHUB_OUTPUT
+  self-mutation:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    if: needs.check.outputs.has_patch == 'true'
     steps:
       - name: Download patch
         id: download_patch
-        uses: dawidd6/action-download-artifact@ac66b43f0e6a346234dd65d4d0c8fbb31cb316e5
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          run_id: \${{ github.event.workflow_run.id }}
           name: repo.patch
           path: \${{ runner.temp }}
-        continue-on-error: true
-      - name: Checkout PR
-        id: checkout_pr
-        if: steps.download_patch.outcome == 'success'
+          github-token: \${{ github.token }}
+          run-id: \${{ github.event.workflow_run.id }}
+      - name: Checkout
+        id: checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           token: \${{ secrets.PROJEN_GITHUB_TOKEN }}
-          ref: \${{ github.event.workflow_run.head_branch }}
+          ref: \${{ github.event.workflow_run.head_sha }}
           repository: \${{ github.event.workflow_run.head_repository.full_name }}
-      - name: Apply patch to PR
-        id: apply_patch_to_pr
-        if: steps.download_patch.outcome == 'success'
+          allow-unsafe-pr-checkout: true
+      - name: Apply patch
+        id: apply_patch
+        run: git apply \${{ runner.temp }}/repo.patch
+      - name: Set git identity
+        id: set_git_identity
         run: |-
-          set -e
-          if [ ! -f "\${{ runner.temp }}/repo.patch" ]; then
-            echo "Patch file not found"
-            exit 1
-          fi
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          if ! git apply --check \${{ runner.temp }}/repo.patch; then
-            echo "Patch cannot be applied cleanly"
-            exit 1
-          fi
-          git apply \${{ runner.temp }}/repo.patch
-          if [ -z "$(git status --porcelain)" ]; then
-            echo "No changes to commit"
-            exit 0
-          fi
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Push changes
+        id: push_changes
+        env:
+          HEAD_BRANCH: \${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: \${{ github.event.workflow_run.head_sha }}
+        run: |-
           git add .
           git commit -s -m "chore: self mutation"
-          git push
+          git push --force-with-lease="refs/heads/$HEAD_BRANCH:$HEAD_SHA" origin "HEAD:refs/heads/$HEAD_BRANCH"
 ",
   ".github/workflows/upgrade-main.yml": "# ~~ Generated by projen. To modify, edit .projenrc.ts and run "npx projen".
 
@@ -696,9 +704,9 @@ jobs:
           ref: main
       - name: Setup Node.js
         id: setup_node_js
-        uses: actions/setup-node@v7.0.0
+        uses: actions/setup-node@v7.1.0
         with:
-          node-version: lts/-2
+          node-version: lts/-1
           package-manager-cache: false
       - name: Install dependencies
         id: install_dependencies
@@ -716,7 +724,7 @@ jobs:
       - name: Upload patch
         id: upload_patch
         if: steps.create_patch.outputs.patch_created
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: repo.patch
           path: repo.patch
@@ -736,7 +744,7 @@ jobs:
           ref: main
       - name: Download patch
         id: download_patch
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: repo.patch
           path: \${{ runner.temp }}
@@ -750,7 +758,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: Create Pull Request
         id: create-pr
-        uses: peter-evans/create-pull-request@v8.1.1
+        uses: peter-evans/create-pull-request@v8.1.3
         with:
           token: \${{ secrets.PROJEN_GITHUB_TOKEN }}
           commit-message: |-
@@ -784,6 +792,7 @@ jobs:
 !/.projen/tasks.json
 !/.projen/deps.json
 !/.projen/files.json
+!/.kodiak.toml
 !/.github/workflows/pull-request-lint.yml
 !/.github/workflows/auto-approve.yml
 !/package.json
@@ -816,10 +825,10 @@ jspm_packages/
 junit.xml
 /coverage/
 !/.github/workflows/build.yml
+!/.github/workflows/self-mutation.yml
 /dist/changelog.md
 /dist/version.txt
 !/.github/workflows/release.yml
-!/.mergify.yml
 !/.github/workflows/upgrade-main.yml
 !/.github/pull_request_template.md
 !/test/
@@ -834,39 +843,23 @@ junit.xml
 !/API.md
 !/.nvmrc
 !/.node-version
-!/.github/workflows/self-mutation.yml
 !/.projenrc.ts
 ",
-  ".mergify.yml": "# ~~ Generated by projen. To modify, edit .projenrc.ts and run "npx projen".
+  ".kodiak.toml": "# ~~ Generated by projen. To modify, edit .projenrc.ts and run "npx projen".
 
-queue_rules:
-  - name: default
-    update_method: merge
-    queue_conditions:
-      - "#approved-reviews-by>=1"
-      - -label~=(do-not-merge)
-      - status-success=build
-      - status-success=package-js
-    merge_method: squash
-    commit_message_format:
-      title: pr-title
-      body: pr-body
-pull_request_rules:
-  - name: Automatic merge on approval and successful build
-    actions:
-      queue:
-        name: default
-    conditions:
-      - "#approved-reviews-by>=1"
-      - -label~=(do-not-merge)
-      - status-success=build
-      - status-success=package-js
-merge_queue:
-  max_parallel_checks: 1
+version = 1
+
+[merge]
+require_automerge_label = false
+method = "squash"
 ",
-  ".node-version": "v22
+  ".node-version": "v24
 ",
   ".npmignore": "# ~~ Generated by projen. To modify, edit .projenrc.ts and run "npx projen".
+.projenrc.ts
+projenrc
+.gitattributes
+.kodiak.toml
 /.projen/
 /test-reports/
 junit.xml
@@ -874,7 +867,6 @@ junit.xml
 permissions-backup.acl
 /dist/changelog.md
 /dist/version.txt
-/.mergify.yml
 /test/
 /test/tsconfig.json
 /src/
@@ -897,7 +889,7 @@ tsconfig.tsbuildinfo
 /.projenrc.ts
 /projenrc
 ",
-  ".nvmrc": "v22
+  ".nvmrc": "v24
 ",
   ".projen/deps.json": {
     "//": "~~ Generated by projen. To modify, edit .projenrc.ts and run "npx projen".",
@@ -922,7 +914,7 @@ tsconfig.tsbuildinfo
       {
         "name": "@types/node",
         "type": "build",
-        "version": "ts5.9",
+        "version": "^24",
       },
       {
         "name": "@typescript-eslint/eslint-plugin",
@@ -942,7 +934,7 @@ tsconfig.tsbuildinfo
       {
         "name": "constructs",
         "type": "build",
-        "version": "^10.0.0",
+        "version": "^10.5.0",
       },
       {
         "name": "eslint-import-resolver-typescript",
@@ -982,12 +974,12 @@ tsconfig.tsbuildinfo
       {
         "name": "jsii-rosetta",
         "type": "build",
-        "version": "5.9.x",
+        "version": "6.0.x",
       },
       {
         "name": "jsii",
         "type": "build",
-        "version": "5.9.x",
+        "version": "6.0.x",
       },
       {
         "name": "mrpj",
@@ -1008,7 +1000,7 @@ tsconfig.tsbuildinfo
       {
         "name": "typescript",
         "type": "build",
-        "version": "5.9.x",
+        "version": "6.0.x",
       },
       {
         "name": "constructs",
@@ -1018,7 +1010,7 @@ tsconfig.tsbuildinfo
       {
         "name": "projen",
         "type": "peer",
-        "version": "0.x >=0.75.0",
+        "version": "0.x >=0.105.0",
       },
     ],
   },
@@ -1035,7 +1027,7 @@ tsconfig.tsbuildinfo
       ".github/workflows/self-mutation.yml",
       ".github/workflows/upgrade-main.yml",
       ".gitignore",
-      ".mergify.yml",
+      ".kodiak.toml",
       ".node-version",
       ".nvmrc",
       ".projen/deps.json",
@@ -1405,7 +1397,7 @@ tsconfig.tsbuildinfo
           {
             "execArgs": [
               "npx",
-              "npm-check-updates@20",
+              "npm-check-updates@22",
               "--upgrade",
               "--target=minor",
               "--peer",
@@ -1499,26 +1491,29 @@ SOFTWARE.
       "@mrgrain/jsii-struct-builder": "*",
       "@stylistic/eslint-plugin": "^2",
       "@types/jest": "*",
-      "@types/node": "ts5.9",
+      "@types/node": "^24",
       "@typescript-eslint/eslint-plugin": "^8",
       "@typescript-eslint/parser": "^8",
       "commit-and-tag-version": "^13",
-      "constructs": "^10.0.0",
+      "constructs": "^10.5.0",
       "eslint": "^9",
       "eslint-import-resolver-typescript": "*",
       "eslint-plugin-import": "*",
       "jest": "*",
       "jest-junit": "^17",
-      "jsii": "5.9.x",
+      "jsii": "6.0.x",
       "jsii-diff": "*",
       "jsii-docgen": "^10",
       "jsii-pacmak": "*",
-      "jsii-rosetta": "5.9.x",
+      "jsii-rosetta": "6.0.x",
       "mrpj": "*",
       "projen": "*",
       "ts-jest": "*",
       "ts-node": "*",
-      "typescript": "5.9.x",
+      "typescript": "6.0.x",
+    },
+    "engines": {
+      "node": ">= 24.9.0",
     },
     "homepage": "https://github.com/mrgrain/test",
     "jest": {
@@ -1577,7 +1572,7 @@ SOFTWARE.
     "name": "@mrgrain/test",
     "peerDependencies": {
       "constructs": "^10.5.0",
-      "projen": "0.x >=0.75.0",
+      "projen": "0.x >=0.105.0",
     },
     "publishConfig": {
       "access": "public",

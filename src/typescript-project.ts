@@ -1,5 +1,5 @@
 import { typescript } from 'projen';
-import { automation, defaultOptions, dependencies, ensureDependencies, eslint, forceOptions, logo, nodeVersion, packageInfo, preventSelfDependency, release, selfMutationOnForks, trustedPublisherFix } from './features';
+import { automation, defaultOptions, dependencies, ensureDependencies, eslint, forceOptions, logo, nodeVersion, packageInfo, preventSelfDependency, release, trustedPublisherFix } from './features';
 import { protectAutomationCredentials } from './features/automation';
 import type { SvgFile, Wordmark } from './logo';
 import type { TypeScriptProjectOptions } from './typescript-project-options';
@@ -20,7 +20,7 @@ export class TypeScriptProject extends typescript.TypeScriptProject {
       dependencies(),
       defaultOptions<typescript.TypeScriptProjectOptions>({
         workflowNodeVersion: 'lts/-2',
-        typescriptVersion: '5.9.x',
+        typescriptVersion: '6.0.x',
       }),
       forceOptions<typescript.TypeScriptProjectOptions>({
         sampleCode: false,
@@ -37,7 +37,6 @@ export class TypeScriptProject extends typescript.TypeScriptProject {
       ensureDependencies,
       preventSelfDependency,
       trustedPublisherFix,
-      selfMutationOnForks,
       protectAutomationCredentials,
     )(this, opts);
   }

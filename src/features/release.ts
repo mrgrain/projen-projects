@@ -19,11 +19,14 @@ export const optionsMiddleware: OptionsMiddleware<ReleaseOptionsTrait> = (option
   npmTrustedPublishing: options.npmTrustedPublishing ?? true,
   releaseEnvironment: options.releaseEnvironment ?? 'release',
   npmAccess: javascript.NpmAccess.PUBLIC,
-  npmignore: noEmpties([
-    options.projenrcTsOptions?.filename ?? '.projenrc.ts',
-    options.projenrcTsOptions?.projenCodeDir ?? 'projenrc',
-    '.gitattributes',
-  ]),
+  npmIgnoreOptions: {
+    ignorePatterns: noEmpties([
+      options.projenrcTsOptions?.filename ?? '.projenrc.ts',
+      options.projenrcTsOptions?.projenCodeDir ?? 'projenrc',
+      '.gitattributes',
+      '.kodiak.toml',
+    ]),
+  },
   releasableCommits: ReleasableCommits.ofType((options.releasableCommitTypes ?? RELEASABLE_COMMIT_TYPES_DEFAULT).sort(), '.'),
 }, options);
 
