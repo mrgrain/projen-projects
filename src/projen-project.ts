@@ -1,4 +1,4 @@
-import { cdk } from 'projen';
+import { cdk, typescript } from 'projen';
 import { automation, defaultOptions, dependencies, ensureDependencies, eslint, forceOptions, logo, nodeVersion, packageInfo, preventSelfDependency, release, trustedPublisherFix } from './features';
 import { protectAutomationCredentials } from './features/automation';
 import type { SvgFile, Wordmark } from './logo';
@@ -30,6 +30,7 @@ export class ProjenProject extends cdk.JsiiProject {
         // Jest supports projen's ESM-only dependencies from Node 24.9
         minNodeVersion: '24.9.0',
         workflowNodeVersion: 'lts/-1',
+        runner: typescript.TypeScriptRunner.tsx(),
         jestOptions: {
           experimentalVmModules: true,
         },

@@ -11,18 +11,18 @@
 ```typescript
 import { ConstructProject } from 'mrpj'
 
-new ConstructProject(options: AwsCdkConstructLibraryOptions)
+new ConstructProject(options: ConstructProjectOptions)
 ```
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| <code><a href="#mrpj.ConstructProject.Initializer.parameter.options">options</a></code> | <code>projen.awscdk.AwsCdkConstructLibraryOptions</code> | *No description.* |
+| <code><a href="#mrpj.ConstructProject.Initializer.parameter.options">options</a></code> | <code><a href="#mrpj.ConstructProjectOptions">ConstructProjectOptions</a></code> | *No description.* |
 
 ---
 
 ##### `options`<sup>Required</sup> <a name="options" id="mrpj.ConstructProject.Initializer.parameter.options"></a>
 
-- *Type:* projen.awscdk.AwsCdkConstructLibraryOptions
+- *Type:* <a href="#mrpj.ConstructProjectOptions">ConstructProjectOptions</a>
 
 ---
 
