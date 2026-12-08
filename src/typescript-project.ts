@@ -1,4 +1,4 @@
-import { typescript } from 'projen';
+import { javascript, typescript } from 'projen';
 import { automation, defaultOptions, dependencies, ensureDependencies, eslint, forceOptions, logo, nodeVersion, packageInfo, preventSelfDependency, release, trustedPublisherFix } from './features';
 import { protectAutomationCredentials } from './features/automation';
 import type { SvgFile, Wordmark } from './logo';
@@ -20,6 +20,7 @@ export class TypeScriptProject extends typescript.TypeScriptProject {
       dependencies(),
       defaultOptions<typescript.TypeScriptProjectOptions>({
         workflowNodeVersion: 'lts/-2',
+        packageManager: javascript.NodePackageManager.NPM,
         typescriptVersion: '6.0.x',
         runner: typescript.TypeScriptRunner.tsx(),
       }),
