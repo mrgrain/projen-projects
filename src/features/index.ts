@@ -3,6 +3,7 @@ export { makeMiddleware as dependencies, ensureDependencies, preventSelfDependen
 export { featureMiddleware as eslint } from './eslint';
 export { makeMiddleware as forceOptions } from './force-options';
 export { makeMiddleware as defaultOptions } from './default-options';
+export { makeMiddleware as exportMap } from './export-map';
 export { featureMiddleware as logo } from './logo';
 export { featureMiddleware as nodeVersion } from './node-version';
 export { makeMiddleware as packageInfo } from './package-info';

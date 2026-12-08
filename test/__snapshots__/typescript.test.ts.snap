@@ -1354,6 +1354,13 @@ SOFTWARE.
         "onFail": "ignore",
       },
     },
+    "exports": {
+      ".": {
+        "default": "./lib/index.js",
+        "types": "./lib/index.d.ts",
+      },
+      "./package.json": "./package.json",
+    },
     "homepage": "https://github.com/mrgrain/test",
     "jest": {
       "clearMocks": true,
@@ -2855,6 +2862,13 @@ SOFTWARE.
         "name": "npm",
         "onFail": "ignore",
       },
+    },
+    "exports": {
+      ".": {
+        "default": "./lib/index.js",
+        "types": "./lib/index.d.ts",
+      },
+      "./package.json": "./package.json",
     },
     "homepage": "https://github.com/mrgrain/test",
     "jest": {
