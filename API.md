@@ -6930,7 +6930,7 @@ public readonly packageManager: NodePackageManager;
 ```
 
 - *Type:* projen.javascript.NodePackageManager
-- *Default:* Detected from the calling process or `YARN_CLASSIC` if detection fails.
+- *Default:* Detected from the calling process or `NPM` if detection fails.
 
 The Node Package Manager used to execute scripts.
 
@@ -10091,7 +10091,7 @@ public readonly packageManager: NodePackageManager;
 ```
 
 - *Type:* projen.javascript.NodePackageManager
-- *Default:* Detected from the calling process or `YARN_CLASSIC` if detection fails.
+- *Default:* Detected from the calling process or `NPM` if detection fails.
 
 The Node Package Manager used to execute scripts.
 
@@ -12902,7 +12902,7 @@ public readonly packageManager: NodePackageManager;
 ```
 
 - *Type:* projen.javascript.NodePackageManager
-- *Default:* Detected from the calling process or `YARN_CLASSIC` if detection fails.
+- *Default:* Detected from the calling process or `NPM` if detection fails.
 
 The Node Package Manager used to execute scripts.
 
