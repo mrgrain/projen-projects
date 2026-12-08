@@ -8424,6 +8424,7 @@ const projenProjectOptions: ProjenProjectOptions = { ... }
 | --- | --- | --- |
 | <code><a href="#mrpj.ProjenProjectOptions.property.authorName">authorName</a></code> | <code>string</code> | Author's name. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.repo">repo</a></code> | <code>string</code> | *No description.* |
+| <code><a href="#mrpj.ProjenProjectOptions.property.additionalExports">additionalExports</a></code> | <code>{[ key: string ]: any}</code> | Additional entries for the export map in package.json. Entries override the generated exports with the same subpath. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.addPackageManagerToDevEngines">addPackageManagerToDevEngines</a></code> | <code>boolean</code> | Automatically add the resolved `packageManager` to `devEngines.packageManager` in `package.json`, setting `onFail` to `ignore`. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.allowedCommitTypes">allowedCommitTypes</a></code> | <code>string[]</code> | Which conventional commit types are allowed to be used Types listed in `releasableCommitTypes` are always allowed. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.allowLibraryDependencies">allowLibraryDependencies</a></code> | <code>boolean</code> | Allow the project to include `peerDependencies` and `bundledDependencies`. |
@@ -8486,6 +8487,7 @@ const projenProjectOptions: ProjenProjectOptions = { ... }
 | <code><a href="#mrpj.ProjenProjectOptions.property.eslint">eslint</a></code> | <code>boolean</code> | Setup eslint. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.eslintOptions">eslintOptions</a></code> | <code>projen.javascript.EslintOptions</code> | Eslint options. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.excludeTypescript">excludeTypescript</a></code> | <code>string[]</code> | Accepts a list of glob patterns. Files matching any of those patterns will be excluded from the TypeScript compiler input. |
+| <code><a href="#mrpj.ProjenProjectOptions.property.exportSubmodules">exportSubmodules</a></code> | <code>boolean</code> | Add submodules to the export map. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.github">github</a></code> | <code>boolean</code> | Enable GitHub integration. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.githubOptions">githubOptions</a></code> | <code>projen.github.GitHubOptions</code> | Options for GitHub integration. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.githubReleaseLatest">githubReleaseLatest</a></code> | <code>boolean</code> | Whether GitHub should explicitly mark the release from the default branch as the latest release. |
@@ -8616,6 +8618,19 @@ public readonly repo: string;
 ```
 
 - *Type:* string
+
+---
+
+##### `additionalExports`<sup>Optional</sup> <a name="additionalExports" id="mrpj.ProjenProjectOptions.property.additionalExports"></a>
+
+```typescript
+public readonly additionalExports: {[ key: string ]: any};
+```
+
+- *Type:* {[ key: string ]: any}
+- *Default:* no additional exports
+
+Additional entries for the export map in package.json. Entries override the generated exports with the same subpath.
 
 ---
 
@@ -9540,6 +9555,21 @@ This can be problematic for example when the package's build or test procedure g
 that cannot be compiled with jsii's compiler settings.
 
 When ESLint is enabled, these patterns are also added to its ignore patterns.
+
+---
+
+##### `exportSubmodules`<sup>Optional</sup> <a name="exportSubmodules" id="mrpj.ProjenProjectOptions.property.exportSubmodules"></a>
+
+```typescript
+public readonly exportSubmodules: boolean;
+```
+
+- *Type:* boolean
+- *Default:* true
+
+Add submodules to the export map.
+
+A submodule is any directory in `srcdir` with an `index.ts` file. Directories named `private` or `internal`, or starting with `_`, are skipped.
 
 ---
 
@@ -11319,6 +11349,7 @@ const typeScriptProjectOptions: TypeScriptProjectOptions = { ... }
 | --- | --- | --- |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.authorName">authorName</a></code> | <code>string</code> | Author's name. |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.repo">repo</a></code> | <code>string</code> | *No description.* |
+| <code><a href="#mrpj.TypeScriptProjectOptions.property.additionalExports">additionalExports</a></code> | <code>{[ key: string ]: any}</code> | Additional entries for the export map in package.json. Entries override the generated exports with the same subpath. |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.addPackageManagerToDevEngines">addPackageManagerToDevEngines</a></code> | <code>boolean</code> | Automatically add the resolved `packageManager` to `devEngines.packageManager` in `package.json`, setting `onFail` to `ignore`. |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.allowedCommitTypes">allowedCommitTypes</a></code> | <code>string[]</code> | Which conventional commit types are allowed to be used Types listed in `releasableCommitTypes` are always allowed. |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.allowLibraryDependencies">allowLibraryDependencies</a></code> | <code>boolean</code> | Allow the project to include `peerDependencies` and `bundledDependencies`. |
@@ -11376,6 +11407,7 @@ const typeScriptProjectOptions: TypeScriptProjectOptions = { ... }
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.entrypointTypes">entrypointTypes</a></code> | <code>string</code> | The .d.ts file that includes the type declarations for this module. |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.eslint">eslint</a></code> | <code>boolean</code> | Setup eslint. |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.eslintOptions">eslintOptions</a></code> | <code>projen.javascript.EslintOptions</code> | Eslint options. |
+| <code><a href="#mrpj.TypeScriptProjectOptions.property.exportSubmodules">exportSubmodules</a></code> | <code>boolean</code> | Add submodules to the export map. |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.github">github</a></code> | <code>boolean</code> | Enable GitHub integration. |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.githubOptions">githubOptions</a></code> | <code>projen.github.GitHubOptions</code> | Options for GitHub integration. |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.githubReleaseLatest">githubReleaseLatest</a></code> | <code>boolean</code> | Whether GitHub should explicitly mark the release from the default branch as the latest release. |
@@ -11501,6 +11533,19 @@ public readonly repo: string;
 ```
 
 - *Type:* string
+
+---
+
+##### `additionalExports`<sup>Optional</sup> <a name="additionalExports" id="mrpj.TypeScriptProjectOptions.property.additionalExports"></a>
+
+```typescript
+public readonly additionalExports: {[ key: string ]: any};
+```
+
+- *Type:* {[ key: string ]: any}
+- *Default:* no additional exports
+
+Additional entries for the export map in package.json. Entries override the generated exports with the same subpath.
 
 ---
 
@@ -12351,6 +12396,21 @@ public readonly eslintOptions: EslintOptions;
 - *Default:* opinionated default options
 
 Eslint options.
+
+---
+
+##### `exportSubmodules`<sup>Optional</sup> <a name="exportSubmodules" id="mrpj.TypeScriptProjectOptions.property.exportSubmodules"></a>
+
+```typescript
+public readonly exportSubmodules: boolean;
+```
+
+- *Type:* boolean
+- *Default:* true
+
+Add submodules to the export map.
+
+A submodule is any directory in `srcdir` with an `index.ts` file. Directories named `private` or `internal`, or starting with `_`, are skipped.
 
 ---
 
