@@ -24,6 +24,7 @@ export class TypeScriptProjectOptionsBuilder extends Component {
       .automationConfig()
       .logoSystem()
       .withoutDeprecated()
+      .update('packageManager', { docs: { default: '- Detected from the calling process or `NPM` if detection fails.' } })
       .withStability(Stability.Stable);
   }
 }

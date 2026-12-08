@@ -25,6 +25,7 @@ export class ProjenProjectOptionsBuilder extends Component {
       .automationConfig()
       .logoSystem()
       .withoutDeprecated()
+      .update('packageManager', { docs: { default: '- Detected from the calling process or `NPM` if detection fails.' } })
       .omit('projenVersion')
       .add({
         name: 'projenVersion',

@@ -861,7 +861,7 @@ export interface ConstructProjectOptions {
   readonly packageName?: string;
   /**
    * The Node Package Manager used to execute scripts.
-   * @default - Detected from the calling process or `YARN_CLASSIC` if detection fails.
+   * @default - Detected from the calling process or `NPM` if detection fails.
    * @stability stable
    * @pjnew $PACKAGE_MANAGER
    */

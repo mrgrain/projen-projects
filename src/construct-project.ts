@@ -1,4 +1,4 @@
-import { awscdk, typescript } from 'projen';
+import { awscdk, javascript, typescript } from 'projen';
 import type { ConstructProjectOptions } from './construct-project-options';
 import { defaultOptions } from './features';
 
@@ -8,6 +8,7 @@ import { defaultOptions } from './features';
 export class ConstructProject extends awscdk.AwsCdkConstructLibrary {
   public constructor(options: ConstructProjectOptions) {
     super(defaultOptions<awscdk.AwsCdkConstructLibraryOptions>({
+      packageManager: javascript.NodePackageManager.NPM,
       runner: typescript.TypeScriptRunner.tsx(),
     })(options));
   }
