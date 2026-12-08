@@ -42,7 +42,7 @@
     "@mrgrain/jsii-struct-builder": "^0.7.64",
     "@stylistic/eslint-plugin": "^2",
     "@types/jest": "^30",
-    "@types/node": "^24",
+    "@types/node": "ts6.0",
     "@typescript-eslint/eslint-plugin": "^8",
     "@typescript-eslint/parser": "^8",
     "commit-and-tag-version": "^13",
@@ -65,9 +65,6 @@
   "peerDependencies": {
     "constructs": "^10.5.0",
     "projen": "0.x >=0.105.0"
-  },
-  "engines": {
-    "node": ">= 24.9.0"
   },
   "devEngines": {
     "packageManager": {
