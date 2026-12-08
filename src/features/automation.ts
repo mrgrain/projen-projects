@@ -48,6 +48,7 @@ export const optionsMiddleware: OptionsMiddleware<AutomationOptionsTrait> = (opt
     autoApproveOptions: {
       allowedUsernames: noEmpties([
         ifSet(options.automationAppName, `${options.automationAppName}[bot]`),
+        'dependabot[bot]',
         ifSet(options.ownerCanSelfApprovePRs ?? true, githubUser(options)),
       ]),
     },

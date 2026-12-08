@@ -41,3 +41,11 @@ test('does not have a projen peer dep', () => {
   expect(synthSnapshot(project)['package.json'].peerDependencies?.projen).toBeUndefined();
 });
 
+test('auto-approves dependabot PRs', () => {
+  const project = new TypeScriptProject({
+    authorName: 'Test Author',
+    repo: 'mrgrain/test',
+  });
+
+  expect(synthSnapshot(project)['.github/workflows/auto-approve.yml']).toContain("github.event.pull_request.user.login == 'dependabot[bot]'");
+});
