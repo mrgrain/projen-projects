@@ -1,3 +1,6 @@
+import { mkdirSync, mkdtempSync, writeFileSync } from 'fs';
+import { tmpdir } from 'os';
+import { join } from 'path';
 import { synthSnapshot } from 'projen/lib/util/synth';
 import { TypeScriptProject } from '../src';
 
@@ -48,4 +51,63 @@ test('auto-approves dependabot PRs', () => {
   });
 
   expect(synthSnapshot(project)['.github/workflows/auto-approve.yml']).toContain("github.event.pull_request.user.login == 'dependabot[bot]'");
+});
+
+test('only exports the entrypoint', () => {
+  const project = new TypeScriptProject({
+    authorName: 'Test Author',
+    repo: 'mrgrain/test',
+  });
+
+  expect(synthSnapshot(project)['package.json'].exports).toEqual({
+    '.': { types: './lib/index.d.ts', default: './lib/index.js' },
+    './package.json': './package.json',
+  });
+});
+
+test('exports submodules', () => {
+  const outdir = mkdtempSync(join(tmpdir(), 'mrpj-'));
+  for (const dir of ['features', 'features/nested', 'private', 'internal', '_hidden', 'features/_hidden']) {
+    mkdirSync(join(outdir, 'src', dir), { recursive: true });
+    writeFileSync(join(outdir, 'src', dir, 'index.ts'), '');
+  }
+  mkdirSync(join(outdir, 'src', 'utils'));
+
+  const project = new TypeScriptProject({
+    authorName: 'Test Author',
+    repo: 'mrgrain/test',
+    outdir,
+  });
+
+  expect(Object.keys(synthSnapshot(project)['package.json'].exports)).toEqual([
+    '.',
+    './features',
+    './features/nested',
+    './package.json',
+  ]);
+});
+
+test('can turn off submodule exports', () => {
+  const outdir = mkdtempSync(join(tmpdir(), 'mrpj-'));
+  mkdirSync(join(outdir, 'src', 'features'), { recursive: true });
+  writeFileSync(join(outdir, 'src', 'features', 'index.ts'), '');
+
+  const project = new TypeScriptProject({
+    authorName: 'Test Author',
+    repo: 'mrgrain/test',
+    outdir,
+    exportSubmodules: false,
+  });
+
+  expect(synthSnapshot(project)['package.json'].exports).not.toHaveProperty(['./features']);
+});
+
+test('can add additional exports', () => {
+  const project = new TypeScriptProject({
+    authorName: 'Test Author',
+    repo: 'mrgrain/test',
+    additionalExports: { './cli': './lib/cli.js' },
+  });
+
+  expect(synthSnapshot(project)['package.json'].exports).toHaveProperty(['./cli'], './lib/cli.js');
 });

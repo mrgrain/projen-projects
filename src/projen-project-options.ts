@@ -1253,6 +1253,20 @@ export interface ProjenProjectOptions {
    */
   readonly wordmarkOptions?: logo.WordmarkOptions;
   /**
+   * Add submodules to the export map.
+   * A submodule is any directory in `srcdir` with an `index.ts` file. Directories named `private` or `internal`, or starting with `_`, are skipped.
+   * @default true
+   * @stability stable
+   */
+  readonly exportSubmodules?: boolean;
+  /**
+   * Additional entries for the export map in package.json.
+   * Entries override the generated exports with the same subpath.
+   * @default - no additional exports
+   * @stability stable
+   */
+  readonly additionalExports?: Record<string, any>;
+  /**
    * The projen version constraint that is supported by this project
    * @default "0.x >=0.105.0"
    * @stability stable

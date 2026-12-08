@@ -1533,6 +1533,14 @@ SOFTWARE.
         "onFail": "ignore",
       },
     },
+    "exports": {
+      ".": {
+        "default": "./lib/index.js",
+        "types": "./lib/index.d.ts",
+      },
+      "./.jsii": "./.jsii",
+      "./package.json": "./package.json",
+    },
     "homepage": "https://github.com/mrgrain/test",
     "jest": {
       "clearMocks": true,

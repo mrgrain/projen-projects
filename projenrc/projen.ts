@@ -24,6 +24,7 @@ export class ProjenProjectOptionsBuilder extends Component {
       .releaseConfig()
       .automationConfig()
       .logoSystem()
+      .exportMapConfig()
       .withoutDeprecated()
       .update('packageManager', { docs: { default: '- Detected from the calling process or `NPM` if detection fails.' } })
       .omit('projenVersion')

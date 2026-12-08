@@ -135,6 +135,39 @@ export class ExtendedStruct extends ProjenStruct {
   }
 
   /**
+   * Options for the export map
+   */
+  public exportMapConfig() {
+    return this
+      .add({
+        name: 'exportSubmodules',
+        optional: true,
+        type: { primitive: PrimitiveType.Boolean },
+        docs: {
+          summary: 'Add submodules to the export map.',
+          remarks: 'A submodule is any directory in `srcdir` with an `index.ts` file. Directories named `private` or `internal`, or starting with `_`, are skipped.',
+          default: 'true',
+        },
+      })
+      .add({
+        name: 'additionalExports',
+        optional: true,
+        type: {
+          collection: {
+            kind: CollectionKind.Map,
+            elementtype: { primitive: PrimitiveType.Any },
+          },
+        },
+        docs: {
+          summary: 'Additional entries for the export map in package.json.',
+          remarks: 'Entries override the generated exports with the same subpath.',
+          example: "{ './cli': './lib/cli.js' }",
+          default: '- no additional exports',
+        },
+      });
+  }
+
+  /**
    * Options for the LogoSystem component
    */
   public logoSystem() {
