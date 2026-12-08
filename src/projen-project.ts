@@ -30,6 +30,9 @@ export class ProjenProject extends cdk.JsiiProject {
         // Jest supports projen's ESM-only dependencies from Node 24.9
         minNodeVersion: '24.9.0',
         workflowNodeVersion: 'lts/-1',
+        jestOptions: {
+          experimentalVmModules: true,
+        },
       }),
       forceOptions<cdk.JsiiProjectOptions>({
         author: options.authorName,

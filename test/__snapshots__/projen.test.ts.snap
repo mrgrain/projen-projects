@@ -1346,6 +1346,9 @@ tsconfig.tsbuildinfo
         "name": "test",
         "steps": [
           {
+            "env": {
+              "NODE_OPTIONS": "--experimental-vm-modules",
+            },
             "execArgs": [
               "jest",
               "--passWithNoTests",
@@ -1363,6 +1366,9 @@ tsconfig.tsbuildinfo
         "name": "test:watch",
         "steps": [
           {
+            "env": {
+              "NODE_OPTIONS": "--experimental-vm-modules",
+            },
             "execArgs": [
               "jest",
               "--watch",
