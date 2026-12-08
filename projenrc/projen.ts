@@ -31,7 +31,7 @@ export class ProjenProjectOptionsBuilder extends Component {
         type: { primitive: PrimitiveType.String },
         optional: true,
         docs: {
-          default: '"0.x >=0.75.0"',
+          default: '"0.x >=0.105.0"',
           summary: 'The projen version constraint that is supported by this project',
         },
       })

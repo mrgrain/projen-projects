@@ -7,14 +7,9 @@ export interface ProjectTrait {
 }
 
 export const featureMiddleware: FeatureMiddleware<Project & ProjectTrait> = (project, options) => {
-  const node = new NodeVersion(project, {
+  new NodeVersion(project, {
     versionSpec: options.workflowNodeVersion ?? project.minNodeVersion,
   });
-
-  if (project.minNodeVersion) {
-    // @ts-ignore
-    project.minNodeVersion = node.version;
-  }
 
   return project;
 };

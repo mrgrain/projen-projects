@@ -1,4 +1,4 @@
-import { javascript } from 'projen';
+import { javascript, typescript } from 'projen';
 import * as builders from './projenrc';
 import { DownloadNodeVersions } from './projenrc/download-node-versions';
 import { ProjenProject, logo } from './src';
@@ -11,6 +11,7 @@ const project = new ProjenProject({
   authorName: 'Momo Kornher',
   authorAddress: 'https://moritzkornher.de',
   packageManager: javascript.NodePackageManager.NPM,
+  runner: typescript.TypeScriptRunner.tsx(),
 
   // Release & Automation
   release: true,

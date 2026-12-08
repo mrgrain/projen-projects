@@ -1,5 +1,5 @@
 import { cdk } from 'projen';
-import { automation, defaultOptions, dependencies, ensureDependencies, eslint, forceOptions, logo, nodeVersion, packageInfo, preventSelfDependency, release, selfMutationOnForks, trustedPublisherFix } from './features';
+import { automation, defaultOptions, dependencies, ensureDependencies, eslint, forceOptions, logo, nodeVersion, packageInfo, preventSelfDependency, release, trustedPublisherFix } from './features';
 import { protectAutomationCredentials } from './features/automation';
 import type { SvgFile, Wordmark } from './logo';
 import type { ProjenProjectOptions } from './projen-project-options';
@@ -19,21 +19,28 @@ export class ProjenProject extends cdk.JsiiProject {
       release,
       automation,
       dependencies({
-        projenVersion: options.projenVersion ?? '0.x >=0.75.0',
+        projenVersion: options.projenVersion ?? '0.x >=0.105.0',
         devDeps: ['@mrgrain/jsii-struct-builder', '@jsii/spec', 'jsii-docgen@^10'],
         peerDeps: ['constructs@^10.5.0'],
         peerDependencyOptions: {
           pinnedDevDependency: false,
         },
       }),
-      defaultOptions<cdk.JsiiProjectOptions>({ workflowNodeVersion: 'lts/-2' }),
+      defaultOptions<cdk.JsiiProjectOptions>({
+        // Jest supports projen's ESM-only dependencies from Node 24.9
+        minNodeVersion: '24.9.0',
+        workflowNodeVersion: 'lts/-1',
+        jestOptions: {
+          experimentalVmModules: true,
+        },
+      }),
       forceOptions<cdk.JsiiProjectOptions>({
         author: options.authorName,
         authorUrl: undefined,
         sampleCode: false,
         projenrcTs: true,
-        jsiiVersion: '5.9.x',
-        typescriptVersion: '5.9.x',
+        jsiiVersion: '6.0.x',
+        typescriptVersion: '6.0.x',
       }),
     )(options);
 
@@ -46,7 +53,6 @@ export class ProjenProject extends cdk.JsiiProject {
       ensureDependencies,
       preventSelfDependency,
       trustedPublisherFix,
-      selfMutationOnForks,
       protectAutomationCredentials,
     )(this, opts);
   }

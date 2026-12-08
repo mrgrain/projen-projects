@@ -1254,7 +1254,7 @@ export interface ProjenProjectOptions {
   readonly wordmarkOptions?: logo.WordmarkOptions;
   /**
    * The projen version constraint that is supported by this project
-   * @default "0.x >=0.75.0"
+   * @default "0.x >=0.105.0"
    * @stability stable
    */
   readonly projenVersion?: string;

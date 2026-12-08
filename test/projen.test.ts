@@ -17,5 +17,5 @@ test('does have a projen peer dep', () => {
     repo: 'mrgrain/test',
   });
 
-  expect(synthSnapshot(project)['package.json'].peerDependencies).toHaveProperty('projen', '0.x >=0.75.0');
+  expect(synthSnapshot(project)['package.json'].peerDependencies).toHaveProperty('projen', '0.x >=0.105.0');
 });
