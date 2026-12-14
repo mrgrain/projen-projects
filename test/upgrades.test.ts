@@ -62,12 +62,10 @@ test('can upgrade all dependencies in a single workflow', () => {
 
 test('construct projects split upgrades', () => {
   const files = Testing.synth(new ConstructProject({
-    author: 'Test Author',
-    authorAddress: 'test@example.com',
+    authorName: 'Test Author',
+    repo: 'mrgrain/test',
     cdkVersion: '2.1.0',
-    defaultReleaseBranch: 'main',
-    name: 'test',
-    repositoryUrl: 'https://github.com/mrgrain/test.git',
+    release: true,
   }));
 
   expect(upgradeWorkflow(files, 'upgrade-main').title).toBe('fix(deps): upgrade dependencies');

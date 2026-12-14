@@ -12,8 +12,19 @@ export class ConstructProjectOptionsBuilder extends Component {
     new ExtendedStruct(project, {
       name: 'ConstructProjectOptions',
       filePath: path.join(project.srcdir, 'construct-project-options.ts'),
+      outputFileOptions: {
+        useTypeImports: true,
+      },
     })
       .mixin(Struct.fromFqn('projen.awscdk.AwsCdkConstructLibraryOptions'))
+      .forcedDefaults('author', 'authorUrl', 'sampleCode', 'projenrcTs')
+      .packageInfo({
+        isJsii: true,
+      })
+      .releaseConfig()
+      .automationConfig()
+      .logoSystem()
+      .exportMapConfig()
       .withoutDeprecated()
       .upgradesConfig()
       .omit('upgradesSchedule')
@@ -21,4 +32,3 @@ export class ConstructProjectOptionsBuilder extends Component {
       .withStability(Stability.Stable);
   }
 }
-
