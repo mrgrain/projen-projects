@@ -1363,6 +1363,13 @@ export interface ConstructProjectOptions {
    */
   readonly wordmarkOptions?: logo.WordmarkOptions;
   /**
+   * Add an export map to package.json that only allows importing the entrypoint and submodules.
+   * Turn this off to allow deep imports into the package.
+   * @default true
+   * @stability stable
+   */
+  readonly exportMap?: boolean;
+  /**
    * Add submodules to the export map.
    * A submodule is any directory in `srcdir` with an `index.ts` file. Directories named `private` or `internal`, or starting with `_`, are skipped.
    * @default true

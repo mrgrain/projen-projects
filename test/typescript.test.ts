@@ -102,6 +102,16 @@ test('can turn off submodule exports', () => {
   expect(synthSnapshot(project)['package.json'].exports).not.toHaveProperty(['./features']);
 });
 
+test('can turn off the export map', () => {
+  const project = new TypeScriptProject({
+    authorName: 'Test Author',
+    repo: 'mrgrain/test',
+    exportMap: false,
+  });
+
+  expect(synthSnapshot(project)['package.json'].exports).toBeUndefined();
+});
+
 test('can add additional exports', () => {
   const project = new TypeScriptProject({
     authorName: 'Test Author',

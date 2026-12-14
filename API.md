@@ -5242,6 +5242,7 @@ const constructProjectOptions: ConstructProjectOptions = { ... }
 | <code><a href="#mrpj.ConstructProjectOptions.property.eslintOptions">eslintOptions</a></code> | <code>projen.javascript.EslintOptions</code> | Eslint options. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.excludeTypescript">excludeTypescript</a></code> | <code>string[]</code> | Accepts a list of glob patterns. Files matching any of those patterns will be excluded from the TypeScript compiler input. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.experimentalIntegRunner">experimentalIntegRunner</a></code> | <code>boolean</code> | Enable experimental support for the AWS CDK integ-runner. |
+| <code><a href="#mrpj.ConstructProjectOptions.property.exportMap">exportMap</a></code> | <code>boolean</code> | Add an export map to package.json that only allows importing the entrypoint and submodules. Turn this off to allow deep imports into the package. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.exportSubmodules">exportSubmodules</a></code> | <code>boolean</code> | Add submodules to the export map. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.github">github</a></code> | <code>boolean</code> | Enable GitHub integration. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.githubOptions">githubOptions</a></code> | <code>projen.github.GitHubOptions</code> | Options for GitHub integration. |
@@ -6425,6 +6426,19 @@ public readonly experimentalIntegRunner: boolean;
 - *Default:* false
 
 Enable experimental support for the AWS CDK integ-runner.
+
+---
+
+##### `exportMap`<sup>Optional</sup> <a name="exportMap" id="mrpj.ConstructProjectOptions.property.exportMap"></a>
+
+```typescript
+public readonly exportMap: boolean;
+```
+
+- *Type:* boolean
+- *Default:* true
+
+Add an export map to package.json that only allows importing the entrypoint and submodules. Turn this off to allow deep imports into the package.
 
 ---
 
@@ -8641,6 +8655,7 @@ const projenProjectOptions: ProjenProjectOptions = { ... }
 | <code><a href="#mrpj.ProjenProjectOptions.property.eslint">eslint</a></code> | <code>boolean</code> | Setup eslint. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.eslintOptions">eslintOptions</a></code> | <code>projen.javascript.EslintOptions</code> | Eslint options. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.excludeTypescript">excludeTypescript</a></code> | <code>string[]</code> | Accepts a list of glob patterns. Files matching any of those patterns will be excluded from the TypeScript compiler input. |
+| <code><a href="#mrpj.ProjenProjectOptions.property.exportMap">exportMap</a></code> | <code>boolean</code> | Add an export map to package.json that only allows importing the entrypoint and submodules. Turn this off to allow deep imports into the package. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.exportSubmodules">exportSubmodules</a></code> | <code>boolean</code> | Add submodules to the export map. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.github">github</a></code> | <code>boolean</code> | Enable GitHub integration. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.githubOptions">githubOptions</a></code> | <code>projen.github.GitHubOptions</code> | Options for GitHub integration. |
@@ -9711,6 +9726,19 @@ This can be problematic for example when the package's build or test procedure g
 that cannot be compiled with jsii's compiler settings.
 
 When ESLint is enabled, these patterns are also added to its ignore patterns.
+
+---
+
+##### `exportMap`<sup>Optional</sup> <a name="exportMap" id="mrpj.ProjenProjectOptions.property.exportMap"></a>
+
+```typescript
+public readonly exportMap: boolean;
+```
+
+- *Type:* boolean
+- *Default:* true
+
+Add an export map to package.json that only allows importing the entrypoint and submodules. Turn this off to allow deep imports into the package.
 
 ---
 
@@ -11646,6 +11674,7 @@ const typeScriptProjectOptions: TypeScriptProjectOptions = { ... }
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.entrypointTypes">entrypointTypes</a></code> | <code>string</code> | The .d.ts file that includes the type declarations for this module. |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.eslint">eslint</a></code> | <code>boolean</code> | Setup eslint. |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.eslintOptions">eslintOptions</a></code> | <code>projen.javascript.EslintOptions</code> | Eslint options. |
+| <code><a href="#mrpj.TypeScriptProjectOptions.property.exportMap">exportMap</a></code> | <code>boolean</code> | Add an export map to package.json that only allows importing the entrypoint and submodules. Turn this off to allow deep imports into the package. |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.exportSubmodules">exportSubmodules</a></code> | <code>boolean</code> | Add submodules to the export map. |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.github">github</a></code> | <code>boolean</code> | Enable GitHub integration. |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.githubOptions">githubOptions</a></code> | <code>projen.github.GitHubOptions</code> | Options for GitHub integration. |
@@ -12636,6 +12665,19 @@ public readonly eslintOptions: EslintOptions;
 - *Default:* opinionated default options
 
 Eslint options.
+
+---
+
+##### `exportMap`<sup>Optional</sup> <a name="exportMap" id="mrpj.TypeScriptProjectOptions.property.exportMap"></a>
+
+```typescript
+public readonly exportMap: boolean;
+```
+
+- *Type:* boolean
+- *Default:* true
+
+Add an export map to package.json that only allows importing the entrypoint and submodules. Turn this off to allow deep imports into the package.
 
 ---
 

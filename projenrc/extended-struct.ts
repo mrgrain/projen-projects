@@ -156,6 +156,16 @@ export class ExtendedStruct extends ProjenStruct {
   public exportMapConfig() {
     return this
       .add({
+        name: 'exportMap',
+        optional: true,
+        type: { primitive: PrimitiveType.Boolean },
+        docs: {
+          summary: 'Add an export map to package.json that only allows importing the entrypoint and submodules.',
+          remarks: 'Turn this off to allow deep imports into the package.',
+          default: 'true',
+        },
+      })
+      .add({
         name: 'exportSubmodules',
         optional: true,
         type: { primitive: PrimitiveType.Boolean },
