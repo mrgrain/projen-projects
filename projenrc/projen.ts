@@ -25,6 +25,7 @@ export class ProjenProjectOptionsBuilder extends Component {
       .automationConfig()
       .logoSystem()
       .exportMapConfig()
+      .rosettaConfig()
       .withoutDeprecated()
       .upgradesConfig()
       .update('packageManager', { docs: { default: '- Detected from the calling process or `NPM` if detection fails.' } })

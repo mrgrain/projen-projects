@@ -1271,6 +1271,13 @@ export interface ProjenProjectOptions {
    */
   readonly additionalExports?: Record<string, any>;
   /**
+   * Fail the build when a code example does not compile.
+   * When turned off, code examples are still compiled, but failures are only reported.
+   * @default true
+   * @stability stable
+   */
+  readonly rosettaStrict?: boolean;
+  /**
    * How dependencies are upgraded.
    * @default DependencyUpgrades.split()
    * @stability stable
