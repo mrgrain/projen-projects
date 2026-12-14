@@ -15,13 +15,14 @@ export interface ProjectTrait {
  * Submodules are not exported when `exportSubmodules` is `false`.
  * Entries in `additionalExports` are added last and win over generated ones.
  * Deep imports into the package are not allowed.
+ * Nothing is added when `exportMap` is `false`.
  *
  * @param additionalExports more subpaths to expose, e.g. `{ './.jsii': './.jsii' }`
  */
 export function makeMiddleware(additionalExports: Record<string, string> = {}): FeatureMiddleware<javascript.NodeProject & ProjectTrait> {
   return (project, options) => {
     const entrypoint = project.package.entrypoint;
-    if (!entrypoint) {
+    if (options.exportMap === false || !entrypoint) {
       return project;
     }
 
