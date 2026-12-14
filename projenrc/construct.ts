@@ -15,6 +15,8 @@ export class ConstructProjectOptionsBuilder extends Component {
     })
       .mixin(Struct.fromFqn('projen.awscdk.AwsCdkConstructLibraryOptions'))
       .withoutDeprecated()
+      .upgradesConfig()
+      .omit('upgradesSchedule')
       .update('packageManager', { docs: { default: '- Detected from the calling process or `NPM` if detection fails.' } })
       .withStability(Stability.Stable);
   }

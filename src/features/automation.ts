@@ -1,4 +1,3 @@
-import type { Project } from 'projen';
 import { github, javascript, JsonPatch } from 'projen';
 import type { RepoInfoTrait } from './package-info';
 import { githubUser } from './package-info';
@@ -57,7 +56,7 @@ export const optionsMiddleware: OptionsMiddleware<AutomationOptionsTrait> = (opt
 
 export const ALLOWED_COMMIT_TYPES_DEFAULT = ['feat', 'fix', 'chore', 'revert', 'docs', 'ci'];
 
-export const protectAutomationCredentials: FeatureMiddleware<Project, AutomationOptionsTrait> = (project, options) => {
+export const protectAutomationCredentials: FeatureMiddleware<javascript.NodeProject, AutomationOptionsTrait> = (project, options) => {
   if (options.automationEnvironment) {
     for (const wf of project.components.filter(c => c instanceof javascript.UpgradeDependencies).flatMap(c => c.workflows)) {
       wf.file?.patch(JsonPatch.add('/jobs/pr/environment', options.automationEnvironment));

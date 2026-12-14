@@ -82,9 +82,12 @@ export type OptionsMiddleware<T> = (options: T) => any;
  * Middleware stack to configure features
  */
 export function configureFeatures<T extends Project = Project>(...middleware: FeatureMiddleware<T>[]): FeatureMiddleware<T> {
-  return (project: T, options: any) => middleware.reduce((p, mw) => mw(p, options), project);
+  return (project: T, options: any) => {
+    middleware.forEach(mw => mw(project, options));
+    return project;
+  };
 }
-export type FeatureMiddleware<T extends Project = Project, O = any> = (project: T, options: O) => T;
+export type FeatureMiddleware<T extends Project = Project, O = any> = (project: T, options: O) => unknown;
 
 
 export type Mutable<T> = {

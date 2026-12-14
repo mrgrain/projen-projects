@@ -5097,6 +5097,39 @@ public readonly light: FontOptions;
 
 ---
 
+### CombinedDependencyUpgradesOptions <a name="CombinedDependencyUpgradesOptions" id="mrpj.components.CombinedDependencyUpgradesOptions"></a>
+
+Options for upgrading all dependencies in a single pull request.
+
+#### Initializer <a name="Initializer" id="mrpj.components.CombinedDependencyUpgradesOptions.Initializer"></a>
+
+```typescript
+import { components } from 'mrpj'
+
+const combinedDependencyUpgradesOptions: components.CombinedDependencyUpgradesOptions = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#mrpj.components.CombinedDependencyUpgradesOptions.property.schedule">schedule</a></code> | <code>projen.javascript.UpgradeDependenciesSchedule</code> | When to upgrade dependencies. |
+
+---
+
+##### `schedule`<sup>Optional</sup> <a name="schedule" id="mrpj.components.CombinedDependencyUpgradesOptions.property.schedule"></a>
+
+```typescript
+public readonly schedule: UpgradeDependenciesSchedule;
+```
+
+- *Type:* projen.javascript.UpgradeDependenciesSchedule
+- *Default:* Mondays at 05:00 UTC
+
+When to upgrade dependencies.
+
+---
+
 ### ConstructProjectOptions <a name="ConstructProjectOptions" id="mrpj.ConstructProjectOptions"></a>
 
 ConstructProjectOptions.
@@ -5286,6 +5319,7 @@ const constructProjectOptions: ConstructProjectOptions = { ... }
 | <code><a href="#mrpj.ConstructProjectOptions.property.tsJestOptions">tsJestOptions</a></code> | <code>projen.typescript.TsJestOptions</code> | Options for ts-jest. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.typecheckTests">typecheckTests</a></code> | <code>boolean</code> | Type-check the test suite as part of the `test` task. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.typescriptVersion">typescriptVersion</a></code> | <code>string</code> | TypeScript version to use. |
+| <code><a href="#mrpj.ConstructProjectOptions.property.upgrades">upgrades</a></code> | <code>mrpj.components.DependencyUpgrades</code> | How dependencies are upgraded. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.validateTsconfig">validateTsconfig</a></code> | <code>projen.cdk.ValidateTsconfig</code> | Level of tsconfig validation jsii should perform on the user-provided tsconfig. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.versionrcOptions">versionrcOptions</a></code> | <code>{[ key: string ]: any}</code> | Custom configuration used when creating changelog with commit-and-tag-version package. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.vscode">vscode</a></code> | <code>boolean</code> | Enable VSCode integration. |
@@ -7816,6 +7850,19 @@ same minor, so we recommend using a `~` dependency (e.g. `~1.2.3`).
 
 ---
 
+##### `upgrades`<sup>Optional</sup> <a name="upgrades" id="mrpj.ConstructProjectOptions.property.upgrades"></a>
+
+```typescript
+public readonly upgrades: DependencyUpgrades;
+```
+
+- *Type:* mrpj.components.DependencyUpgrades
+- *Default:* DependencyUpgrades.split()
+
+How dependencies are upgraded.
+
+---
+
 ##### `validateTsconfig`<sup>Optional</sup> <a name="validateTsconfig" id="mrpj.ConstructProjectOptions.property.validateTsconfig"></a>
 
 ```typescript
@@ -8584,6 +8631,7 @@ const projenProjectOptions: ProjenProjectOptions = { ... }
 | <code><a href="#mrpj.ProjenProjectOptions.property.tsconfigDevFile">tsconfigDevFile</a></code> | <code>string</code> | The name (and path) of the development tsconfig file. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.tsJestOptions">tsJestOptions</a></code> | <code>projen.typescript.TsJestOptions</code> | Options for ts-jest. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.typecheckTests">typecheckTests</a></code> | <code>boolean</code> | Type-check the test suite as part of the `test` task. |
+| <code><a href="#mrpj.ProjenProjectOptions.property.upgrades">upgrades</a></code> | <code>mrpj.components.DependencyUpgrades</code> | How dependencies are upgraded. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.upgradesSchedule">upgradesSchedule</a></code> | <code>projen.javascript.UpgradeDependenciesSchedule</code> | *No description.* |
 | <code><a href="#mrpj.ProjenProjectOptions.property.validateTsconfig">validateTsconfig</a></code> | <code>projen.cdk.ValidateTsconfig</code> | Level of tsconfig validation jsii should perform on the user-provided tsconfig. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.versionrcOptions">versionrcOptions</a></code> | <code>{[ key: string ]: any}</code> | Custom configuration used when creating changelog with commit-and-tag-version package. |
@@ -10952,14 +11000,29 @@ Adds a `tsc --noEmit` step against the development tsconfig.
 
 ---
 
-##### `upgradesSchedule`<sup>Optional</sup> <a name="upgradesSchedule" id="mrpj.ProjenProjectOptions.property.upgradesSchedule"></a>
+##### `upgrades`<sup>Optional</sup> <a name="upgrades" id="mrpj.ProjenProjectOptions.property.upgrades"></a>
+
+```typescript
+public readonly upgrades: DependencyUpgrades;
+```
+
+- *Type:* mrpj.components.DependencyUpgrades
+- *Default:* DependencyUpgrades.split()
+
+How dependencies are upgraded.
+
+---
+
+##### ~~`upgradesSchedule`~~<sup>Optional</sup> <a name="upgradesSchedule" id="mrpj.ProjenProjectOptions.property.upgradesSchedule"></a>
+
+- *Deprecated:* Use `upgrades: DependencyUpgrades.combined({ schedule })` instead.
 
 ```typescript
 public readonly upgradesSchedule: UpgradeDependenciesSchedule;
 ```
 
 - *Type:* projen.javascript.UpgradeDependenciesSchedule
-- *Default:* UpgradeDependenciesSchedule.WEEKLY
+- *Default:* prod and dev dependencies are upgraded separately
 
 ---
 
@@ -11173,6 +11236,55 @@ public readonly width: number;
 ```
 
 - *Type:* number
+
+---
+
+### SplitDependencyUpgradesOptions <a name="SplitDependencyUpgradesOptions" id="mrpj.components.SplitDependencyUpgradesOptions"></a>
+
+Options for upgrading prod and dev dependencies in separate pull requests.
+
+#### Initializer <a name="Initializer" id="mrpj.components.SplitDependencyUpgradesOptions.Initializer"></a>
+
+```typescript
+import { components } from 'mrpj'
+
+const splitDependencyUpgradesOptions: components.SplitDependencyUpgradesOptions = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#mrpj.components.SplitDependencyUpgradesOptions.property.devSchedule">devSchedule</a></code> | <code>projen.javascript.UpgradeDependenciesSchedule</code> | When to upgrade dev dependencies. |
+| <code><a href="#mrpj.components.SplitDependencyUpgradesOptions.property.prodSchedule">prodSchedule</a></code> | <code>projen.javascript.UpgradeDependenciesSchedule</code> | When to upgrade prod dependencies. |
+
+---
+
+##### `devSchedule`<sup>Optional</sup> <a name="devSchedule" id="mrpj.components.SplitDependencyUpgradesOptions.property.devSchedule"></a>
+
+```typescript
+public readonly devSchedule: UpgradeDependenciesSchedule;
+```
+
+- *Type:* projen.javascript.UpgradeDependenciesSchedule
+- *Default:* Mondays at 08:00 UTC
+
+When to upgrade dev dependencies.
+
+Run this a few hours after the prod upgrade, so both pull requests don't change the lock file at the same time.
+
+---
+
+##### `prodSchedule`<sup>Optional</sup> <a name="prodSchedule" id="mrpj.components.SplitDependencyUpgradesOptions.property.prodSchedule"></a>
+
+```typescript
+public readonly prodSchedule: UpgradeDependenciesSchedule;
+```
+
+- *Type:* projen.javascript.UpgradeDependenciesSchedule
+- *Default:* Mondays at 05:00 UTC
+
+When to upgrade prod dependencies.
 
 ---
 
@@ -11500,6 +11612,7 @@ const typeScriptProjectOptions: TypeScriptProjectOptions = { ... }
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.tsJestOptions">tsJestOptions</a></code> | <code>projen.typescript.TsJestOptions</code> | Options for ts-jest. |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.typecheckTests">typecheckTests</a></code> | <code>boolean</code> | Type-check the test suite as part of the `test` task. |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.typescriptVersion">typescriptVersion</a></code> | <code>string</code> | TypeScript version to use. |
+| <code><a href="#mrpj.TypeScriptProjectOptions.property.upgrades">upgrades</a></code> | <code>mrpj.components.DependencyUpgrades</code> | How dependencies are upgraded. |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.upgradesSchedule">upgradesSchedule</a></code> | <code>projen.javascript.UpgradeDependenciesSchedule</code> | *No description.* |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.versionrcOptions">versionrcOptions</a></code> | <code>{[ key: string ]: any}</code> | Custom configuration used when creating changelog with commit-and-tag-version package. |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.vscode">vscode</a></code> | <code>boolean</code> | Enable VSCode integration. |
@@ -13743,14 +13856,29 @@ same minor, so we recommend using a `~` dependency (e.g. `~1.2.3`).
 
 ---
 
-##### `upgradesSchedule`<sup>Optional</sup> <a name="upgradesSchedule" id="mrpj.TypeScriptProjectOptions.property.upgradesSchedule"></a>
+##### `upgrades`<sup>Optional</sup> <a name="upgrades" id="mrpj.TypeScriptProjectOptions.property.upgrades"></a>
+
+```typescript
+public readonly upgrades: DependencyUpgrades;
+```
+
+- *Type:* mrpj.components.DependencyUpgrades
+- *Default:* DependencyUpgrades.split()
+
+How dependencies are upgraded.
+
+---
+
+##### ~~`upgradesSchedule`~~<sup>Optional</sup> <a name="upgradesSchedule" id="mrpj.TypeScriptProjectOptions.property.upgradesSchedule"></a>
+
+- *Deprecated:* Use `upgrades: DependencyUpgrades.combined({ schedule })` instead.
 
 ```typescript
 public readonly upgradesSchedule: UpgradeDependenciesSchedule;
 ```
 
 - *Type:* projen.javascript.UpgradeDependenciesSchedule
-- *Default:* UpgradeDependenciesSchedule.WEEKLY
+- *Default:* prod and dev dependencies are upgraded separately
 
 ---
 
@@ -14040,6 +14168,78 @@ public readonly textPosition: TranslateOptions;
 ---
 
 ## Classes <a name="Classes" id="Classes"></a>
+
+### DependencyUpgrades <a name="DependencyUpgrades" id="mrpj.components.DependencyUpgrades"></a>
+
+How dependencies are upgraded.
+
+Peer dependencies are never upgraded, to keep the widest range of compatibility.
+
+
+#### Static Functions <a name="Static Functions" id="Static Functions"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#mrpj.components.DependencyUpgrades.combined">combined</a></code> | Upgrade all dependencies in a single pull request, committed as `chore`. |
+| <code><a href="#mrpj.components.DependencyUpgrades.split">split</a></code> | Upgrade prod and dev dependencies in separate pull requests. |
+
+---
+
+##### `combined` <a name="combined" id="mrpj.components.DependencyUpgrades.combined"></a>
+
+```typescript
+import { components } from 'mrpj'
+
+components.DependencyUpgrades.combined(options?: CombinedDependencyUpgradesOptions)
+```
+
+Upgrade all dependencies in a single pull request, committed as `chore`.
+
+###### `options`<sup>Optional</sup> <a name="options" id="mrpj.components.DependencyUpgrades.combined.parameter.options"></a>
+
+- *Type:* mrpj.components.CombinedDependencyUpgradesOptions
+
+---
+
+##### `split` <a name="split" id="mrpj.components.DependencyUpgrades.split"></a>
+
+```typescript
+import { components } from 'mrpj'
+
+components.DependencyUpgrades.split(options?: SplitDependencyUpgradesOptions)
+```
+
+Upgrade prod and dev dependencies in separate pull requests.
+
+Prod upgrades are committed as `fix` and create a release.
+Dev upgrades are committed as `chore` and don't create a release.
+
+###### `options`<sup>Optional</sup> <a name="options" id="mrpj.components.DependencyUpgrades.split.parameter.options"></a>
+
+- *Type:* mrpj.components.SplitDependencyUpgradesOptions
+
+---
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#mrpj.components.DependencyUpgrades.property.upgrades">upgrades</a></code> | <code>projen.javascript.UpgradeDependenciesOptions[]</code> | Each entry creates an `UpgradeDependencies` component. |
+
+---
+
+##### `upgrades`<sup>Required</sup> <a name="upgrades" id="mrpj.components.DependencyUpgrades.property.upgrades"></a>
+
+```typescript
+public readonly upgrades: UpgradeDependenciesOptions[];
+```
+
+- *Type:* projen.javascript.UpgradeDependenciesOptions[]
+
+Each entry creates an `UpgradeDependencies` component.
+
+---
+
 
 ### Logo <a name="Logo" id="mrpj.logo.Logo"></a>
 

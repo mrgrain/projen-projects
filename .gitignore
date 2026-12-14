@@ -40,7 +40,6 @@ junit.xml
 /dist/changelog.md
 /dist/version.txt
 !/.github/workflows/release.yml
-!/.github/workflows/upgrade-main.yml
 !/.github/pull_request_template.md
 !/test/
 !/tsconfig.json
@@ -59,6 +58,8 @@ junit.xml
 !/images/wordmark-dynamic.svg
 !/.nvmrc
 !/.node-version
+!/.github/workflows/upgrade-main.yml
+!/.github/workflows/upgrade-dev-deps-main.yml
 !/.projenrc.ts
 !/src/construct-project-options.ts
 !/src/projen-project-options.ts

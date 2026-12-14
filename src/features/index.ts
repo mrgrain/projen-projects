@@ -9,3 +9,4 @@ export { featureMiddleware as nodeVersion } from './node-version';
 export { makeMiddleware as packageInfo } from './package-info';
 export { optionsMiddleware as release } from './release';
 export { trustedPublisherFix as trustedPublisherFix } from './release';
+export { optionsMiddleware as upgrades, featureMiddleware as ensureUpgrades } from './upgrades';

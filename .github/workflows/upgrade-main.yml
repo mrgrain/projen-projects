@@ -4,7 +4,7 @@ name: upgrade-main
 on:
   workflow_dispatch: {}
   schedule:
-    - cron: 0 0 * * 1
+    - cron: 0 5 * * 1
 jobs:
   upgrade:
     name: Upgrade
@@ -92,7 +92,7 @@ jobs:
         with:
           token: ${{ steps.generate_token.outputs.token }}
           commit-message: |-
-            chore(deps): upgrade dependencies
+            fix(deps): upgrade dependencies
 
             Upgrades project dependencies. See details in [workflow run].
 
@@ -102,7 +102,7 @@ jobs:
 
             *Automatically created by projen via the "upgrade-main" workflow*
           branch: github-actions/upgrade-main
-          title: "chore(deps): upgrade dependencies"
+          title: "fix(deps): upgrade dependencies"
           labels: auto-approve
           body: |-
             Upgrades project dependencies. See details in [workflow run].
