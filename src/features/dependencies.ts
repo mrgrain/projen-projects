@@ -1,12 +1,8 @@
 import type { Project } from 'projen';
-import { DependencyType, javascript } from 'projen';
+import { DependencyType } from 'projen';
 import type { TypeScriptProjectOptions } from '../typescript-project-options';
 import type { FeatureMiddleware, OptionsMiddleware } from '../utils';
 import { deepMerge } from '../utils';
-
-export interface UpgradeDependenciesTrait {
-  readonly upgradesSchedule?: TypeScriptProjectOptions['upgradesSchedule'];
-}
 
 export interface DependenciesTrait extends Pick<TypeScriptProjectOptions, 'deps' | 'devDeps' | 'peerDeps' | 'peerDependencyOptions'> {
   projenVersion?: string;
@@ -18,23 +14,13 @@ export function makeMiddleware({
   peerDeps = [],
   projenVersion,
   peerDependencyOptions = {},
-}: DependenciesTrait = {}): OptionsMiddleware<UpgradeDependenciesTrait> {
+}: DependenciesTrait = {}): OptionsMiddleware<DependenciesTrait> {
   const projenDep = projenVersion ? [`projen@${projenVersion}`] : [];
 
   return (options) => deepMerge({
     deps: [...deps],
     devDeps: ['mrpj', 'constructs@^10.5.0', ...devDeps],
     peerDeps: [...projenDep, ...peerDeps],
-    depsUpgradeOptions: {
-      types: [
-        DependencyType.RUNTIME,
-        DependencyType.BUILD,
-        DependencyType.OPTIONAL,
-      ],
-      workflowOptions: {
-        schedule: options.upgradesSchedule ?? javascript.UpgradeDependenciesSchedule.WEEKLY,
-      },
-    },
     peerDependencyOptions: {
       ...peerDependencyOptions,
     },

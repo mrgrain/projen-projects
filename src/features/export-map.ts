@@ -1,10 +1,9 @@
 import { existsSync, readdirSync } from 'fs';
 import { join, posix } from 'path';
-import type { javascript, Project } from 'projen';
+import type { javascript } from 'projen';
 import type { FeatureMiddleware } from '../utils';
 
 export interface ProjectTrait {
-  readonly package?: javascript.NodePackage;
   readonly srcdir?: string;
   readonly libdir?: string;
 }
@@ -19,10 +18,10 @@ export interface ProjectTrait {
  *
  * @param additionalExports more subpaths to expose, e.g. `{ './.jsii': './.jsii' }`
  */
-export function makeMiddleware(additionalExports: Record<string, string> = {}): FeatureMiddleware<Project & ProjectTrait> {
+export function makeMiddleware(additionalExports: Record<string, string> = {}): FeatureMiddleware<javascript.NodeProject & ProjectTrait> {
   return (project, options) => {
-    const entrypoint = project.package?.entrypoint;
-    if (!project.package || !entrypoint) {
+    const entrypoint = project.package.entrypoint;
+    if (!entrypoint) {
       return project;
     }
 
@@ -41,7 +40,7 @@ export function makeMiddleware(additionalExports: Record<string, string> = {}): 
   };
 }
 
-function submoduleExports(project: Project & ProjectTrait): Record<string, { types: string; default: string }> {
+function submoduleExports(project: javascript.NodeProject & ProjectTrait): Record<string, { types: string; default: string }> {
   if (!project.srcdir || !project.libdir) {
     return {};
   }

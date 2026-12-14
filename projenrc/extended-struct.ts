@@ -1,5 +1,4 @@
-import type { Stability } from '@jsii/spec';
-import { CollectionKind, PrimitiveType } from '@jsii/spec';
+import { CollectionKind, PrimitiveType, Stability } from '@jsii/spec';
 import { ProjenStruct } from '@mrgrain/jsii-struct-builder';
 
 export interface PackageInfoOptions {
@@ -12,11 +11,11 @@ export interface PackageInfoOptions {
  */
 export class ExtendedStruct extends ProjenStruct {
   public withStability(stability: Stability) {
-    return this.updateAll({
+    return this.updateEvery(prop => ({
       docs: {
-        stability,
+        stability: prop.docs?.deprecated ? Stability.Deprecated : stability,
       },
-    });
+    }));
   }
 
   /**
@@ -123,13 +122,30 @@ export class ExtendedStruct extends ProjenStruct {
           summary: 'Allow the repo owner to self approve PRs by putting a label on it.',
           default: 'true',
         },
+      });
+  }
+
+  /**
+   * Options for dependency upgrades
+   */
+  public upgradesConfig() {
+    return this
+      .add({
+        name: 'upgrades',
+        optional: true,
+        type: { fqn: 'mrpj.components.DependencyUpgrades' },
+        docs: {
+          summary: 'How dependencies are upgraded.',
+          default: 'DependencyUpgrades.split()',
+        },
       })
       .add({
         name: 'upgradesSchedule',
         optional: true,
         type: { fqn: 'projen.javascript.UpgradeDependenciesSchedule' },
         docs: {
-          default: 'UpgradeDependenciesSchedule.WEEKLY',
+          deprecated: 'Use `upgrades: DependencyUpgrades.combined({ schedule })` instead.',
+          default: '- prod and dev dependencies are upgraded separately',
         },
       });
   }

@@ -402,14 +402,29 @@
       "steps": [
         {
           "execArgs": [
+            "echo",
+            "No dependencies to upgrade."
+          ]
+        }
+      ]
+    },
+    "upgrade-dev-deps": {
+      "name": "upgrade-dev-deps",
+      "description": "upgrade dev dependencies",
+      "env": {
+        "CI": "0"
+      },
+      "steps": [
+        {
+          "execArgs": [
             "npx",
             "npm-check-updates@22",
             "--upgrade",
             "--target=minor",
             "--peer",
             "--no-deprecated",
-            "--dep=prod,dev,optional",
-            "--filter=@jsii/spec,@mrgrain/jsii-struct-builder,@types/jest,eslint-import-resolver-typescript,eslint-plugin-import,jest,jsii-diff,jsii-pacmak,projen,ts-jest,tsx"
+            "--dep=dev",
+            "--filter=@jsii/spec,@mrgrain/jsii-struct-builder,@types/jest,eslint-import-resolver-typescript,eslint-plugin-import,jest,jsii-diff,jsii-pacmak,projen,ts-jest,tsx,yaml"
           ]
         },
         {
@@ -441,7 +456,8 @@
             "projen",
             "ts-jest",
             "tsx",
-            "typescript"
+            "typescript",
+            "yaml"
           ]
         },
         {

@@ -1,11 +1,7 @@
-import type { Project, javascript } from 'projen';
+import type { typescript } from 'projen';
 import type { FeatureMiddleware } from '../utils';
 
-export interface ProjectTrait {
-  readonly eslint?: javascript.Eslint;
-}
-
-export const featureMiddleware: FeatureMiddleware<Project & ProjectTrait> = (project) => {
+export const featureMiddleware: FeatureMiddleware<typescript.TypeScriptProject> = (project) => {
   project.eslint?.addRules({
     '@stylistic/eol-last': ['error', 'always'],
     '@stylistic/space-in-parens': ['error', 'never'],
