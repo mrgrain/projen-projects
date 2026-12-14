@@ -184,6 +184,23 @@ export class ExtendedStruct extends ProjenStruct {
   }
 
   /**
+   * Options for compiling code examples with jsii-rosetta
+   */
+  public rosettaConfig() {
+    return this
+      .add({
+        name: 'rosettaStrict',
+        optional: true,
+        type: { primitive: PrimitiveType.Boolean },
+        docs: {
+          summary: 'Fail the build when a code example does not compile.',
+          remarks: 'When turned off, code examples are still compiled, but failures are only reported.',
+          default: 'true',
+        },
+      });
+  }
+
+  /**
    * Options for the LogoSystem component
    */
   public logoSystem() {

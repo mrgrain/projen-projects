@@ -35,6 +35,17 @@ test('compiles code examples in strict mode', () => {
   expect(files['.projen/tasks.json'].tasks['post-compile'].steps).toContainEqual({ spawn: 'rosetta' });
 });
 
+test('can turn off strict mode for code examples', () => {
+  const project = new ConstructProject({
+    authorName: 'Test Author',
+    repo: 'mrgrain/test',
+    cdkVersion: '2.1.0',
+    rosettaStrict: false,
+  });
+
+  expect(Testing.synth(project)['package.json'].jsiiRosetta).toEqual({ strict: false });
+});
+
 test('publishes to PyPI and NuGet with trusted publishing', () => {
   const project = new ConstructProject({
     authorName: 'Test Author',

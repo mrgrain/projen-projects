@@ -5332,6 +5332,7 @@ const constructProjectOptions: ConstructProjectOptions = { ... }
 | <code><a href="#mrpj.ConstructProjectOptions.property.repository">repository</a></code> | <code>string</code> | The repository is the location where the actual code for your package lives. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.repositoryDirectory">repositoryDirectory</a></code> | <code>string</code> | If the package.json for your package is not in the root directory (for example if it is part of a monorepo), you can specify the directory in which it lives. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.rootdir">rootdir</a></code> | <code>string</code> | *No description.* |
+| <code><a href="#mrpj.ConstructProjectOptions.property.rosettaStrict">rosettaStrict</a></code> | <code>boolean</code> | Fail the build when a code example does not compile. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.runner">runner</a></code> | <code>projen.typescript.TypeScriptRunner</code> | The TypeScript runner to use for executing TypeScript files. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.scopedPackagesOptions">scopedPackagesOptions</a></code> | <code>projen.javascript.ScopedPackagesOptions[]</code> | Options for privately hosted scoped packages. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.singletonLambdaAutoDiscover">singletonLambdaAutoDiscover</a></code> | <code>boolean</code> | Automatically adds an `awscdk.SingletonFunction` for each `.singleton-lambda.ts` handler in your source tree. If this is disabled, you can manually add an `awscdk.AutoDiscover` component to your project. |
@@ -7724,6 +7725,21 @@ public readonly rootdir: string;
 
 ---
 
+##### `rosettaStrict`<sup>Optional</sup> <a name="rosettaStrict" id="mrpj.ConstructProjectOptions.property.rosettaStrict"></a>
+
+```typescript
+public readonly rosettaStrict: boolean;
+```
+
+- *Type:* boolean
+- *Default:* true
+
+Fail the build when a code example does not compile.
+
+When turned off, code examples are still compiled, but failures are only reported.
+
+---
+
 ##### `runner`<sup>Optional</sup> <a name="runner" id="mrpj.ConstructProjectOptions.property.runner"></a>
 
 ```typescript
@@ -8710,6 +8726,7 @@ const projenProjectOptions: ProjenProjectOptions = { ... }
 | <code><a href="#mrpj.ProjenProjectOptions.property.repository">repository</a></code> | <code>string</code> | The repository is the location where the actual code for your package lives. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.repositoryDirectory">repositoryDirectory</a></code> | <code>string</code> | If the package.json for your package is not in the root directory (for example if it is part of a monorepo), you can specify the directory in which it lives. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.rootdir">rootdir</a></code> | <code>string</code> | *No description.* |
+| <code><a href="#mrpj.ProjenProjectOptions.property.rosettaStrict">rosettaStrict</a></code> | <code>boolean</code> | Fail the build when a code example does not compile. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.runner">runner</a></code> | <code>projen.typescript.TypeScriptRunner</code> | The TypeScript runner to use for executing TypeScript files. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.scopedPackagesOptions">scopedPackagesOptions</a></code> | <code>projen.javascript.ScopedPackagesOptions[]</code> | Options for privately hosted scoped packages. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.srcdir">srcdir</a></code> | <code>string</code> | Typescript sources directory. |
@@ -10919,6 +10936,21 @@ public readonly rootdir: string;
 
 - *Type:* string
 - *Default:* "."
+
+---
+
+##### `rosettaStrict`<sup>Optional</sup> <a name="rosettaStrict" id="mrpj.ProjenProjectOptions.property.rosettaStrict"></a>
+
+```typescript
+public readonly rosettaStrict: boolean;
+```
+
+- *Type:* boolean
+- *Default:* true
+
+Fail the build when a code example does not compile.
+
+When turned off, code examples are still compiled, but failures are only reported.
 
 ---
 
