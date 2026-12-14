@@ -1,25 +1,50 @@
 import { awscdk, javascript, typescript } from 'projen';
 import type { ConstructProjectOptions } from './construct-project-options';
-import { ensureUpgrades, defaultOptions, upgrades } from './features';
+import { automation, defaultOptions, dependencies, ensureDependencies, ensureUpgrades, eslint, exportMap, forceOptions, logo, nodeVersion, packageInfo, preventSelfDependency, release, trustedPublisherFix, upgrades } from './features';
+import { protectAutomationCredentials } from './features/automation';
+import type { SvgFile, Wordmark } from './logo';
 import { configureFeatures, mergeOptions } from './utils';
 
 /**
+ * A project to create new AWS CDK construct libraries
  * @pjid construct
  */
 export class ConstructProject extends awscdk.AwsCdkConstructLibrary {
+  public readonly logo?: SvgFile;
+  public readonly wordmark?: Wordmark;
+
   public constructor(options: ConstructProjectOptions) {
     const opts = mergeOptions<ConstructProjectOptions>(
+      packageInfo(),
+      release,
+      automation,
+      dependencies(),
       upgrades,
       defaultOptions<awscdk.AwsCdkConstructLibraryOptions>({
+        workflowNodeVersion: 'lts/-2',
         packageManager: javascript.NodePackageManager.NPM,
         runner: typescript.TypeScriptRunner.tsx(),
+      }),
+      forceOptions<awscdk.AwsCdkConstructLibraryOptions>({
+        author: options.authorName,
+        authorUrl: undefined,
+        sampleCode: false,
+        projenrcTs: true,
       }),
     )(options);
 
     super(opts);
 
     configureFeatures<ConstructProject>(
+      eslint,
+      exportMap({ './.jsii': './.jsii' }),
+      logo,
+      nodeVersion,
+      ensureDependencies,
+      preventSelfDependency,
+      trustedPublisherFix,
       ensureUpgrades,
+      protectAutomationCredentials,
     )(this, opts);
   }
 }

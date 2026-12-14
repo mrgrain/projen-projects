@@ -6,6 +6,8 @@
 
 - *Implements:* constructs.IConstruct, constructs.IDependable
 
+A project to create new AWS CDK construct libraries.
+
 #### Initializers <a name="Initializers" id="mrpj.ConstructProject.Initializer"></a>
 
 ```typescript
@@ -663,6 +665,8 @@ When given a project, this it the project itself.
 | <code><a href="#mrpj.ConstructProject.property.tsconfigEslint">tsconfigEslint</a></code> | <code>projen.javascript.TypescriptConfig</code> | *No description.* |
 | <code><a href="#mrpj.ConstructProject.property.cdkDeps">cdkDeps</a></code> | <code>projen.awscdk.AwsCdkDeps</code> | *No description.* |
 | <code><a href="#mrpj.ConstructProject.property.cdkVersion">cdkVersion</a></code> | <code>string</code> | The target CDK version for this library. |
+| <code><a href="#mrpj.ConstructProject.property.logo">logo</a></code> | <code>mrpj.logo.SvgFile</code> | *No description.* |
+| <code><a href="#mrpj.ConstructProject.property.wordmark">wordmark</a></code> | <code>mrpj.logo.Wordmark</code> | *No description.* |
 
 ---
 
@@ -1382,6 +1386,26 @@ public readonly cdkVersion: string;
 - *Type:* string
 
 The target CDK version for this library.
+
+---
+
+##### `logo`<sup>Optional</sup> <a name="logo" id="mrpj.ConstructProject.property.logo"></a>
+
+```typescript
+public readonly logo: SvgFile;
+```
+
+- *Type:* mrpj.logo.SvgFile
+
+---
+
+##### `wordmark`<sup>Optional</sup> <a name="wordmark" id="mrpj.ConstructProject.property.wordmark"></a>
+
+```typescript
+public readonly wordmark: Wordmark;
+```
+
+- *Type:* mrpj.logo.Wordmark
 
 ---
 
@@ -5146,24 +5170,25 @@ const constructProjectOptions: ConstructProjectOptions = { ... }
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| <code><a href="#mrpj.ConstructProjectOptions.property.author">author</a></code> | <code>string</code> | The name of the library author. |
-| <code><a href="#mrpj.ConstructProjectOptions.property.authorAddress">authorAddress</a></code> | <code>string</code> | Email or URL of the library author. |
+| <code><a href="#mrpj.ConstructProjectOptions.property.authorName">authorName</a></code> | <code>string</code> | Author's name. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.cdkVersion">cdkVersion</a></code> | <code>string</code> | Minimum version of the AWS CDK to depend on. |
-| <code><a href="#mrpj.ConstructProjectOptions.property.name">name</a></code> | <code>string</code> | This is the name of your project. |
-| <code><a href="#mrpj.ConstructProjectOptions.property.repositoryUrl">repositoryUrl</a></code> | <code>string</code> | Git repository URL. |
+| <code><a href="#mrpj.ConstructProjectOptions.property.repo">repo</a></code> | <code>string</code> | *No description.* |
+| <code><a href="#mrpj.ConstructProjectOptions.property.additionalExports">additionalExports</a></code> | <code>{[ key: string ]: any}</code> | Additional entries for the export map in package.json. Entries override the generated exports with the same subpath. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.addPackageManagerToDevEngines">addPackageManagerToDevEngines</a></code> | <code>boolean</code> | Automatically add the resolved `packageManager` to `devEngines.packageManager` in `package.json`, setting `onFail` to `ignore`. |
+| <code><a href="#mrpj.ConstructProjectOptions.property.allowedCommitTypes">allowedCommitTypes</a></code> | <code>string[]</code> | Which conventional commit types are allowed to be used Types listed in `releasableCommitTypes` are always allowed. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.allowLibraryDependencies">allowLibraryDependencies</a></code> | <code>boolean</code> | Allow the project to include `peerDependencies` and `bundledDependencies`. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.allowScripts">allowScripts</a></code> | <code>string[]</code> | List of dependency (package) names that are allowed to run lifecycle install scripts (`preinstall`, `install`, `postinstall`, `prepare`) during dependency installation. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.artifactsDirectory">artifactsDirectory</a></code> | <code>string</code> | A directory which will contain build artifacts. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.auditDeps">auditDeps</a></code> | <code>boolean</code> | Run security audit on dependencies. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.auditDepsOptions">auditDepsOptions</a></code> | <code>projen.javascript.AuditOptions</code> | Security audit options. |
+| <code><a href="#mrpj.ConstructProjectOptions.property.authorAddress">authorAddress</a></code> | <code>string</code> | Email or URL of the library author. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.authorEmail">authorEmail</a></code> | <code>string</code> | Author's e-mail. |
-| <code><a href="#mrpj.ConstructProjectOptions.property.authorName">authorName</a></code> | <code>string</code> | Author's name. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.authorOrganization">authorOrganization</a></code> | <code>boolean</code> | Is the author an organization. |
-| <code><a href="#mrpj.ConstructProjectOptions.property.authorUrl">authorUrl</a></code> | <code>string</code> | Author's URL / Website. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.autoApproveOptions">autoApproveOptions</a></code> | <code>projen.github.AutoApproveOptions</code> | Enable and configure the 'auto approve' workflow. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.autoApproveUpgrades">autoApproveUpgrades</a></code> | <code>boolean</code> | Automatically approve deps upgrade PRs, allowing them to be merged by mergify (if configured). |
 | <code><a href="#mrpj.ConstructProjectOptions.property.autoDetectBin">autoDetectBin</a></code> | <code>boolean</code> | Automatically add all executables under the `bin` directory to your `package.json` file under the `bin` section. |
+| <code><a href="#mrpj.ConstructProjectOptions.property.automationAppName">automationAppName</a></code> | <code>string</code> | Use this app for workflow automation. |
+| <code><a href="#mrpj.ConstructProjectOptions.property.automationEnvironment">automationEnvironment</a></code> | <code>string</code> | Protect any automation with this environment. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.autoMerge">autoMerge</a></code> | <code>boolean</code> | Enable automatic merging on GitHub. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.autoMergeOptions">autoMergeOptions</a></code> | <code>projen.github.AutoMergeOptions</code> | Configure options for automatic merging on GitHub. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.bin">bin</a></code> | <code>{[ key: string ]: string}</code> | Binary programs vended with your module. |
@@ -5217,6 +5242,7 @@ const constructProjectOptions: ConstructProjectOptions = { ... }
 | <code><a href="#mrpj.ConstructProjectOptions.property.eslintOptions">eslintOptions</a></code> | <code>projen.javascript.EslintOptions</code> | Eslint options. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.excludeTypescript">excludeTypescript</a></code> | <code>string[]</code> | Accepts a list of glob patterns. Files matching any of those patterns will be excluded from the TypeScript compiler input. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.experimentalIntegRunner">experimentalIntegRunner</a></code> | <code>boolean</code> | Enable experimental support for the AWS CDK integ-runner. |
+| <code><a href="#mrpj.ConstructProjectOptions.property.exportSubmodules">exportSubmodules</a></code> | <code>boolean</code> | Add submodules to the export map. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.github">github</a></code> | <code>boolean</code> | Enable GitHub integration. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.githubOptions">githubOptions</a></code> | <code>projen.github.GitHubOptions</code> | Options for GitHub integration. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.githubReleaseLatest">githubReleaseLatest</a></code> | <code>boolean</code> | Whether GitHub should explicitly mark the release from the default branch as the latest release. |
@@ -5238,10 +5264,12 @@ const constructProjectOptions: ConstructProjectOptions = { ... }
 | <code><a href="#mrpj.ConstructProjectOptions.property.license">license</a></code> | <code>string</code> | License's SPDX identifier. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.licensed">licensed</a></code> | <code>boolean</code> | Indicates if a license should be added. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.logging">logging</a></code> | <code>projen.LoggerOptions</code> | Configure logging options such as verbosity. |
+| <code><a href="#mrpj.ConstructProjectOptions.property.logo">logo</a></code> | <code>mrpj.logo.ILogo</code> | Add a logo. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.majorVersion">majorVersion</a></code> | <code>number</code> | Major version to release from the default branch. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.maxNodeVersion">maxNodeVersion</a></code> | <code>string</code> | The maximum node version supported by this package. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.minMajorVersion">minMajorVersion</a></code> | <code>number</code> | Minimal Major version to release. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.minNodeVersion">minNodeVersion</a></code> | <code>string</code> | The minimum node version required by this package to function. |
+| <code><a href="#mrpj.ConstructProjectOptions.property.name">name</a></code> | <code>string</code> | This is the name of your project. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.nextVersionCommand">nextVersionCommand</a></code> | <code>string</code> | A shell command to control the next version to release. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.npmAccess">npmAccess</a></code> | <code>projen.javascript.NpmAccess</code> | Access level of the npm package. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.npmDistTag">npmDistTag</a></code> | <code>string</code> | The npmDistTag to use when publishing from the default branch. |
@@ -5254,6 +5282,7 @@ const constructProjectOptions: ConstructProjectOptions = { ... }
 | <code><a href="#mrpj.ConstructProjectOptions.property.npmVerifyPublished">npmVerifyPublished</a></code> | <code>boolean</code> | Wait until the published package version is available from the npm registry before the publish job completes. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.npmVerifyPublishedTimeoutSeconds">npmVerifyPublishedTimeoutSeconds</a></code> | <code>number</code> | How long to wait, in seconds, for the published package version to be available. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.outdir">outdir</a></code> | <code>string</code> | The root directory of the project. Relative to this directory, all files are synthesized. |
+| <code><a href="#mrpj.ConstructProjectOptions.property.ownerCanSelfApprovePRs">ownerCanSelfApprovePRs</a></code> | <code>boolean</code> | Allow the repo owner to self approve PRs by putting a label on it. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.package">package</a></code> | <code>boolean</code> | Defines a `package` task that will produce an npm tarball under the artifacts directory (e.g. `dist`). |
 | <code><a href="#mrpj.ConstructProjectOptions.property.packageManager">packageManager</a></code> | <code>projen.javascript.NodePackageManager</code> | The Node Package Manager used to execute scripts. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.packageName">packageName</a></code> | <code>string</code> | The "name" in package.json. |
@@ -5275,7 +5304,6 @@ const constructProjectOptions: ConstructProjectOptions = { ... }
 | <code><a href="#mrpj.ConstructProjectOptions.property.projenrcJson">projenrcJson</a></code> | <code>boolean</code> | Generate (once) .projenrc.json (in JSON). Set to `false` in order to disable .projenrc.json generation. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.projenrcJsonOptions">projenrcJsonOptions</a></code> | <code>projen.ProjenrcJsonOptions</code> | Options for .projenrc.json. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.projenrcJsOptions">projenrcJsOptions</a></code> | <code>projen.javascript.ProjenrcOptions</code> | Options for .projenrc.js. |
-| <code><a href="#mrpj.ConstructProjectOptions.property.projenrcTs">projenrcTs</a></code> | <code>boolean</code> | Use TypeScript for your projenrc file (`.projenrc.ts`). |
 | <code><a href="#mrpj.ConstructProjectOptions.property.projenrcTsOptions">projenrcTsOptions</a></code> | <code>projen.typescript.ProjenrcOptions</code> | Options for .projenrc.ts. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.projenVersion">projenVersion</a></code> | <code>string</code> | Version of projen to install. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.publishDryRun">publishDryRun</a></code> | <code>boolean</code> | Instead of actually publishing to package managers, just print the publishing command. |
@@ -5287,7 +5315,7 @@ const constructProjectOptions: ConstructProjectOptions = { ... }
 | <code><a href="#mrpj.ConstructProjectOptions.property.pullRequestTemplate">pullRequestTemplate</a></code> | <code>boolean</code> | Include a GitHub pull request template. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.pullRequestTemplateContents">pullRequestTemplateContents</a></code> | <code>string[]</code> | The contents of the pull request template. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.readme">readme</a></code> | <code>projen.SampleReadmeProps</code> | The README setup. |
-| <code><a href="#mrpj.ConstructProjectOptions.property.releasableCommits">releasableCommits</a></code> | <code>projen.ReleasableCommits</code> | Find commits that should be considered releasable Used to decide if a release is required. |
+| <code><a href="#mrpj.ConstructProjectOptions.property.releasableCommitTypes">releasableCommitTypes</a></code> | <code>string[]</code> | Which conventional commit types should be released. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.release">release</a></code> | <code>boolean</code> | Add release management to this project. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.releaseBranches">releaseBranches</a></code> | <code>{[ key: string ]: projen.release.BranchOptions}</code> | Defines additional release branches. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.releaseEnvironment">releaseEnvironment</a></code> | <code>string</code> | The GitHub Actions environment used for the release. |
@@ -5305,7 +5333,6 @@ const constructProjectOptions: ConstructProjectOptions = { ... }
 | <code><a href="#mrpj.ConstructProjectOptions.property.repositoryDirectory">repositoryDirectory</a></code> | <code>string</code> | If the package.json for your package is not in the root directory (for example if it is part of a monorepo), you can specify the directory in which it lives. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.rootdir">rootdir</a></code> | <code>string</code> | *No description.* |
 | <code><a href="#mrpj.ConstructProjectOptions.property.runner">runner</a></code> | <code>projen.typescript.TypeScriptRunner</code> | The TypeScript runner to use for executing TypeScript files. |
-| <code><a href="#mrpj.ConstructProjectOptions.property.sampleCode">sampleCode</a></code> | <code>boolean</code> | Generate one-time sample in `src/` and `test/` if there are no files there. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.scopedPackagesOptions">scopedPackagesOptions</a></code> | <code>projen.javascript.ScopedPackagesOptions[]</code> | Options for privately hosted scoped packages. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.singletonLambdaAutoDiscover">singletonLambdaAutoDiscover</a></code> | <code>boolean</code> | Automatically adds an `awscdk.SingletonFunction` for each `.singleton-lambda.ts` handler in your source tree. If this is disabled, you can manually add an `awscdk.AutoDiscover` component to your project. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.srcdir">srcdir</a></code> | <code>string</code> | Typescript sources directory. |
@@ -5323,6 +5350,7 @@ const constructProjectOptions: ConstructProjectOptions = { ... }
 | <code><a href="#mrpj.ConstructProjectOptions.property.validateTsconfig">validateTsconfig</a></code> | <code>projen.cdk.ValidateTsconfig</code> | Level of tsconfig validation jsii should perform on the user-provided tsconfig. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.versionrcOptions">versionrcOptions</a></code> | <code>{[ key: string ]: any}</code> | Custom configuration used when creating changelog with commit-and-tag-version package. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.vscode">vscode</a></code> | <code>boolean</code> | Enable VSCode integration. |
+| <code><a href="#mrpj.ConstructProjectOptions.property.wordmarkOptions">wordmarkOptions</a></code> | <code>mrpj.logo.WordmarkOptions</code> | Configure how the wordmark is created from a logo. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.workflowBootstrapSteps">workflowBootstrapSteps</a></code> | <code>projen.github.workflows.JobStep[]</code> | Workflow steps to use in order to bootstrap this repo. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.workflowContainerImage">workflowContainerImage</a></code> | <code>string</code> | Container image to use for GitHub workflows. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.workflowGitIdentity">workflowGitIdentity</a></code> | <code>projen.github.GitIdentity</code> | The git identity to use in workflows. |
@@ -5333,29 +5361,15 @@ const constructProjectOptions: ConstructProjectOptions = { ... }
 
 ---
 
-##### `author`<sup>Required</sup> <a name="author" id="mrpj.ConstructProjectOptions.property.author"></a>
+##### `authorName`<sup>Required</sup> <a name="authorName" id="mrpj.ConstructProjectOptions.property.authorName"></a>
 
 ```typescript
-public readonly author: string;
+public readonly authorName: string;
 ```
 
 - *Type:* string
-- *Default:* $GIT_USER_NAME
 
-The name of the library author.
-
----
-
-##### `authorAddress`<sup>Required</sup> <a name="authorAddress" id="mrpj.ConstructProjectOptions.property.authorAddress"></a>
-
-```typescript
-public readonly authorAddress: string;
-```
-
-- *Type:* string
-- *Default:* $GIT_USER_EMAIL
-
-Email or URL of the library author.
+Author's name.
 
 ---
 
@@ -5372,29 +5386,26 @@ Minimum version of the AWS CDK to depend on.
 
 ---
 
-##### `name`<sup>Required</sup> <a name="name" id="mrpj.ConstructProjectOptions.property.name"></a>
+##### `repo`<sup>Required</sup> <a name="repo" id="mrpj.ConstructProjectOptions.property.repo"></a>
 
 ```typescript
-public readonly name: string;
+public readonly repo: string;
 ```
 
 - *Type:* string
-- *Default:* $BASEDIR
-
-This is the name of your project.
 
 ---
 
-##### `repositoryUrl`<sup>Required</sup> <a name="repositoryUrl" id="mrpj.ConstructProjectOptions.property.repositoryUrl"></a>
+##### `additionalExports`<sup>Optional</sup> <a name="additionalExports" id="mrpj.ConstructProjectOptions.property.additionalExports"></a>
 
 ```typescript
-public readonly repositoryUrl: string;
+public readonly additionalExports: {[ key: string ]: any};
 ```
 
-- *Type:* string
-- *Default:* $GIT_REMOTE
+- *Type:* {[ key: string ]: any}
+- *Default:* no additional exports
 
-Git repository URL.
+Additional entries for the export map in package.json. Entries override the generated exports with the same subpath.
 
 ---
 
@@ -5408,6 +5419,19 @@ public readonly addPackageManagerToDevEngines: boolean;
 - *Default:* true
 
 Automatically add the resolved `packageManager` to `devEngines.packageManager` in `package.json`, setting `onFail` to `ignore`.
+
+---
+
+##### `allowedCommitTypes`<sup>Optional</sup> <a name="allowedCommitTypes" id="mrpj.ConstructProjectOptions.property.allowedCommitTypes"></a>
+
+```typescript
+public readonly allowedCommitTypes: string[];
+```
+
+- *Type:* string[]
+- *Default:* ['feat', 'fix', 'chore', 'revert', 'docs', 'ci']
+
+Which conventional commit types are allowed to be used Types listed in `releasableCommitTypes` are always allowed.
 
 ---
 
@@ -5508,6 +5532,19 @@ Security audit options.
 
 ---
 
+##### `authorAddress`<sup>Optional</sup> <a name="authorAddress" id="mrpj.ConstructProjectOptions.property.authorAddress"></a>
+
+```typescript
+public readonly authorAddress: string;
+```
+
+- *Type:* string
+- *Default:* $GIT_USER_EMAIL
+
+Email or URL of the library author.
+
+---
+
 ##### `authorEmail`<sup>Optional</sup> <a name="authorEmail" id="mrpj.ConstructProjectOptions.property.authorEmail"></a>
 
 ```typescript
@@ -5520,18 +5557,6 @@ Author's e-mail.
 
 ---
 
-##### `authorName`<sup>Optional</sup> <a name="authorName" id="mrpj.ConstructProjectOptions.property.authorName"></a>
-
-```typescript
-public readonly authorName: string;
-```
-
-- *Type:* string
-
-Author's name.
-
----
-
 ##### `authorOrganization`<sup>Optional</sup> <a name="authorOrganization" id="mrpj.ConstructProjectOptions.property.authorOrganization"></a>
 
 ```typescript
@@ -5541,18 +5566,6 @@ public readonly authorOrganization: boolean;
 - *Type:* boolean
 
 Is the author an organization.
-
----
-
-##### `authorUrl`<sup>Optional</sup> <a name="authorUrl" id="mrpj.ConstructProjectOptions.property.authorUrl"></a>
-
-```typescript
-public readonly authorUrl: string;
-```
-
-- *Type:* string
-
-Author's URL / Website.
 
 ---
 
@@ -5594,6 +5607,36 @@ public readonly autoDetectBin: boolean;
 - *Default:* true
 
 Automatically add all executables under the `bin` directory to your `package.json` file under the `bin` section.
+
+---
+
+##### `automationAppName`<sup>Optional</sup> <a name="automationAppName" id="mrpj.ConstructProjectOptions.property.automationAppName"></a>
+
+```typescript
+public readonly automationAppName: string;
+```
+
+- *Type:* string
+- *Default:* none
+
+Use this app for workflow automation.
+
+Remember to install the app and to configure credentials.
+
+---
+
+##### `automationEnvironment`<sup>Optional</sup> <a name="automationEnvironment" id="mrpj.ConstructProjectOptions.property.automationEnvironment"></a>
+
+```typescript
+public readonly automationEnvironment: string;
+```
+
+- *Type:* string
+- *Default:* "automation"
+
+Protect any automation with this environment.
+
+You will need to set the environment up in GitHub. Credentials can only be used within this environment.
 
 ---
 
@@ -6384,6 +6427,21 @@ Enable experimental support for the AWS CDK integ-runner.
 
 ---
 
+##### `exportSubmodules`<sup>Optional</sup> <a name="exportSubmodules" id="mrpj.ConstructProjectOptions.property.exportSubmodules"></a>
+
+```typescript
+public readonly exportSubmodules: boolean;
+```
+
+- *Type:* boolean
+- *Default:* true
+
+Add submodules to the export map.
+
+A submodule is any directory in `srcdir` with an `index.ts` file. Directories named `private` or `internal`, or starting with `_`, are skipped.
+
+---
+
 ##### `github`<sup>Optional</sup> <a name="github" id="mrpj.ConstructProjectOptions.property.github"></a>
 
 ```typescript
@@ -6637,7 +6695,7 @@ public readonly license: string;
 ```
 
 - *Type:* string
-- *Default:* "Apache-2.0"
+- *Default:* "MIT"
 
 License's SPDX identifier.
 
@@ -6669,6 +6727,20 @@ public readonly logging: LoggerOptions;
 - *Default:* {}
 
 Configure logging options such as verbosity.
+
+---
+
+##### `logo`<sup>Optional</sup> <a name="logo" id="mrpj.ConstructProjectOptions.property.logo"></a>
+
+```typescript
+public readonly logo: ILogo;
+```
+
+- *Type:* mrpj.logo.ILogo
+
+Add a logo.
+
+Use `Logo.placeholder()` to get started.
 
 ---
 
@@ -6747,6 +6819,19 @@ Setting this option has very high impact on the consumers of your package,
 as package managers will actively prevent usage with node versions you have marked as incompatible.
 
 To change the node version of your CI/CD workflows, use `workflowNodeVersion`.
+
+---
+
+##### `name`<sup>Optional</sup> <a name="name" id="mrpj.ConstructProjectOptions.property.name"></a>
+
+```typescript
+public readonly name: string;
+```
+
+- *Type:* string
+- *Default:* $BASEDIR
+
+This is the name of your project.
 
 ---
 
@@ -6941,6 +7026,19 @@ The root directory of the project. Relative to this directory, all files are syn
 If this project has a parent, this directory is relative to the parent
 directory and it cannot be the same as the parent or any of it's other
 subprojects.
+
+---
+
+##### `ownerCanSelfApprovePRs`<sup>Optional</sup> <a name="ownerCanSelfApprovePRs" id="mrpj.ConstructProjectOptions.property.ownerCanSelfApprovePRs"></a>
+
+```typescript
+public readonly ownerCanSelfApprovePRs: boolean;
+```
+
+- *Type:* boolean
+- *Default:* true
+
+Allow the repo owner to self approve PRs by putting a label on it.
 
 ---
 
@@ -7235,19 +7333,6 @@ Options for .projenrc.js.
 
 ---
 
-##### `projenrcTs`<sup>Optional</sup> <a name="projenrcTs" id="mrpj.ConstructProjectOptions.property.projenrcTs"></a>
-
-```typescript
-public readonly projenrcTs: boolean;
-```
-
-- *Type:* boolean
-- *Default:* false
-
-Use TypeScript for your projenrc file (`.projenrc.ts`).
-
----
-
 ##### `projenrcTsOptions`<sup>Optional</sup> <a name="projenrcTsOptions" id="mrpj.ConstructProjectOptions.property.projenrcTsOptions"></a>
 
 ```typescript
@@ -7396,16 +7481,16 @@ The README setup.
 
 ---
 
-##### `releasableCommits`<sup>Optional</sup> <a name="releasableCommits" id="mrpj.ConstructProjectOptions.property.releasableCommits"></a>
+##### `releasableCommitTypes`<sup>Optional</sup> <a name="releasableCommitTypes" id="mrpj.ConstructProjectOptions.property.releasableCommitTypes"></a>
 
 ```typescript
-public readonly releasableCommits: ReleasableCommits;
+public readonly releasableCommitTypes: string[];
 ```
 
-- *Type:* projen.ReleasableCommits
-- *Default:* ReleasableCommits.everyCommit()
+- *Type:* string[]
+- *Default:* ['feat', 'fix', 'chore', 'revert']
 
-Find commits that should be considered releasable Used to decide if a release is required.
+Which conventional commit types should be released.
 
 ---
 
@@ -7416,7 +7501,7 @@ public readonly release: boolean;
 ```
 
 - *Type:* boolean
-- *Default:* true (false for subprojects)
+- *Default:* false
 
 Add release management to this project.
 
@@ -7648,19 +7733,6 @@ The TypeScript runner to use for executing TypeScript files.
 
 This is a project-level setting that components (e.g. projenrc) will
 use as their default runner.
-
----
-
-##### `sampleCode`<sup>Optional</sup> <a name="sampleCode" id="mrpj.ConstructProjectOptions.property.sampleCode"></a>
-
-```typescript
-public readonly sampleCode: boolean;
-```
-
-- *Type:* boolean
-- *Default:* true
-
-Generate one-time sample in `src/` and `test/` if there are no files there.
 
 ---
 
@@ -7906,6 +7978,21 @@ public readonly vscode: boolean;
 Enable VSCode integration.
 
 Enabled by default for root projects. Disabled for non-root projects.
+
+---
+
+##### `wordmarkOptions`<sup>Optional</sup> <a name="wordmarkOptions" id="mrpj.ConstructProjectOptions.property.wordmarkOptions"></a>
+
+```typescript
+public readonly wordmarkOptions: WordmarkOptions;
+```
+
+- *Type:* mrpj.logo.WordmarkOptions
+- *Default:* derived from logo and project
+
+Configure how the wordmark is created from a logo.
+
+Wordmarks are only created when a logo is available.
 
 ---
 
