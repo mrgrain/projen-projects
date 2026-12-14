@@ -58,6 +58,7 @@ junit.xml
 !/images/wordmark-dynamic.svg
 !/.nvmrc
 !/.node-version
+.jsii.tabl.json
 !/.github/workflows/upgrade-main.yml
 !/.github/workflows/upgrade-dev-deps-main.yml
 !/.projenrc.ts

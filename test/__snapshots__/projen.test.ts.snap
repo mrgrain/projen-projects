@@ -949,6 +949,7 @@ junit.xml
 !/API.md
 !/.nvmrc
 !/.node-version
+.jsii.tabl.json
 !/.github/workflows/upgrade-main.yml
 !/.github/workflows/upgrade-dev-deps-main.yml
 !/.projenrc.ts
@@ -993,6 +994,8 @@ tsconfig.tsbuildinfo
 !.jsii
 .nvmrc
 .node-version
+.jsii.tabl.json
+/rosetta/
 /.gitattributes
 /.projenrc.ts
 /projenrc
@@ -1418,6 +1421,9 @@ tsconfig.tsbuildinfo
         "name": "post-compile",
         "steps": [
           {
+            "spawn": "rosetta",
+          },
+          {
             "spawn": "docgen",
           },
         ],
@@ -1456,6 +1462,15 @@ tsconfig.tsbuildinfo
           },
           {
             "exec": "git diff --ignore-space-at-eol --exit-code",
+          },
+        ],
+      },
+      "rosetta": {
+        "description": "Compile code examples with jsii-rosetta",
+        "name": "rosetta",
+        "steps": [
+          {
+            "exec": "jsii-rosetta extract",
           },
         ],
       },
@@ -1717,6 +1732,9 @@ SOFTWARE.
       "tsconfig": "tsconfig.json",
       "validateTsconfig": "strict",
     },
+    "jsiiRosetta": {
+      "strict": true,
+    },
     "license": "MIT",
     "main": "lib/index.js",
     "name": "@mrgrain/test",
@@ -1750,6 +1768,7 @@ SOFTWARE.
       "pre-compile": "projen pre-compile",
       "projen": "projen",
       "release": "projen release",
+      "rosetta": "projen rosetta",
       "test": "projen test",
       "test:watch": "projen test:watch",
       "unbump": "projen unbump",
