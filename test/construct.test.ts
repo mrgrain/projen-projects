@@ -1,4 +1,5 @@
 import { Testing } from 'projen';
+import { parse } from 'yaml';
 import { ConstructProject } from '../src';
 
 test('default snapshot', () => {
@@ -20,4 +21,19 @@ test('exports the jsii assembly', () => {
   });
 
   expect(Testing.synth(project)['package.json'].exports).toHaveProperty(['./.jsii'], './.jsii');
+});
+
+test('publishes to PyPI and NuGet with trusted publishing', () => {
+  const project = new ConstructProject({
+    authorName: 'Test Author',
+    repo: 'mrgrain/test',
+    cdkVersion: '2.1.0',
+    release: true,
+    publishToPypi: { distName: 'mrgrain.test', module: 'mrgrain.test' },
+    publishToNuget: { dotNetNamespace: 'Mrgrain.Test', packageId: 'Mrgrain.Test' },
+  });
+
+  const release = parse(Testing.synth(project)['.github/workflows/release.yml']);
+  expect(release.jobs.release_pypi.steps.at(-1).env.PYPI_TRUSTED_PUBLISHER).toBe('true');
+  expect(release.jobs.release_nuget.steps.at(-1).env.NUGET_TRUSTED_PUBLISHER).toBe('true');
 });

@@ -7427,6 +7427,8 @@ public readonly publishToNuget: JsiiDotNetTarget;
 
 Publish to NuGet.
 
+Uses trusted publishing unless `trustedPublishing` is `false`. Trusted publishing needs the NuGet.org username in the `NUGET_USERNAME` secret.
+
 ---
 
 ##### `publishToPypi`<sup>Optional</sup> <a name="publishToPypi" id="mrpj.ConstructProjectOptions.property.publishToPypi"></a>
@@ -7439,6 +7441,8 @@ public readonly publishToPypi: JsiiPythonTarget;
 - *Default:* no publishing
 
 Publish to pypi.
+
+Uses trusted publishing unless `trustedPublishing` is `false`.
 
 ---
 
@@ -10621,6 +10625,8 @@ public readonly publishToNuget: JsiiDotNetTarget;
 
 Publish to NuGet.
 
+Uses trusted publishing unless `trustedPublishing` is `false`. Trusted publishing needs the NuGet.org username in the `NUGET_USERNAME` secret.
+
 ---
 
 ##### `publishToPypi`<sup>Optional</sup> <a name="publishToPypi" id="mrpj.ProjenProjectOptions.property.publishToPypi"></a>
@@ -10633,6 +10639,8 @@ public readonly publishToPypi: JsiiPythonTarget;
 - *Default:* no publishing
 
 Publish to pypi.
+
+Uses trusted publishing unless `trustedPublishing` is `false`.
 
 ---
 
