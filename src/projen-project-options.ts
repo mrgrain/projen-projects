@@ -21,12 +21,14 @@ export interface ProjenProjectOptions {
   readonly rootdir?: string;
   /**
    * Publish to pypi.
+   * Uses trusted publishing unless `trustedPublishing` is `false`.
    * @default - no publishing
    * @stability stable
    */
   readonly publishToPypi?: cdk.JsiiPythonTarget;
   /**
    * Publish to NuGet.
+   * Uses trusted publishing unless `trustedPublishing` is `false`. Trusted publishing needs the NuGet.org username in the `NUGET_USERNAME` secret.
    * @default - no publishing
    * @stability stable
    */

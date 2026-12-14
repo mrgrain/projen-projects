@@ -1,11 +1,14 @@
+import type { cdk } from 'projen';
 import { JsonPatch, ReleasableCommits, javascript, github } from 'projen';
 import type { TypeScriptProjectOptions } from '../typescript-project-options';
 import type { FeatureMiddleware, OptionsMiddleware } from '../utils';
-import { deepMerge, noEmpties } from '../utils';
+import { deepMerge, ifSet, noEmpties } from '../utils';
 
 export interface ReleaseOptionsTrait {
   readonly release?: TypeScriptProjectOptions['release'];
   readonly npmTrustedPublishing?: TypeScriptProjectOptions['npmTrustedPublishing'];
+  readonly publishToPypi?: cdk.JsiiPythonTarget;
+  readonly publishToNuget?: cdk.JsiiDotNetTarget;
   readonly releaseEnvironment?: TypeScriptProjectOptions['releaseEnvironment'];
   readonly projenrcTsOptions?: TypeScriptProjectOptions['projenrcTsOptions'];
   readonly releasableCommitTypes?: string[];
@@ -16,6 +19,8 @@ export const optionsMiddleware: OptionsMiddleware<ReleaseOptionsTrait> = (option
   defaultReleaseBranch: 'main',
   releaseToNpm: options.release ?? false,
   npmTrustedPublishing: options.npmTrustedPublishing ?? true,
+  publishToPypi: ifSet(options.publishToPypi, { trustedPublishing: true }),
+  publishToNuget: ifSet(options.publishToNuget, { trustedPublishing: true }),
   releaseEnvironment: options.releaseEnvironment ?? 'release',
   npmAccess: javascript.NpmAccess.PUBLIC,
   npmIgnoreOptions: {
