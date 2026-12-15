@@ -46,20 +46,11 @@ export interface MajorVersionBranch {
   readonly releaseSchedule?: string;
 
   /**
-   * The minimum Node.js version supported by this branch.
-   * Shown in `VERSIONS.md`.
-   * @example '20.0.0'
-   * @default - not shown
+   * Version constraints of this branch, shown in `VERSIONS.md`.
+   * Each key becomes a column, and the constraint is shown as written, for example `'Node.js': '>= 20.0.0'` or `'AWS CDK': '^2.51.0'`.
+   * @default - no constraints are shown
    */
-  readonly minNodeVersion?: string;
-
-  /**
-   * The minimum AWS CDK version supported by this branch.
-   * Shown in `VERSIONS.md` for construct projects.
-   * @example '2.51.0'
-   * @default - not shown
-   */
-  readonly cdkVersion?: string;
+  readonly constraints?: Record<string, string>;
 }
 
 /**
@@ -83,6 +74,12 @@ export interface MajorVersionsOptions {
    * @default '^chore\\(release\\):'
    */
   readonly skipReleasePattern?: string;
+
+  /**
+   * Add a `VERSIONS.md` file that lists all major versions, their version constraints, npm dist-tags and support status.
+   * @default false
+   */
+  readonly versionsFile?: boolean;
 }
 
 /**
@@ -131,7 +128,9 @@ export class MajorVersions extends Component {
     this.supportedBranches = MajorVersions.supportedBranchesOf(options);
     this.skipReleasePattern = options.skipReleasePattern ?? '^chore\\(release\\):';
 
-    new VersionsFile(project, this);
+    if (options.versionsFile) {
+      new VersionsFile(project, this);
+    }
 
     const projectRelease = project.release;
     const scheduled = this.supportedBranches.filter(branch => this.branches[branch].releaseSchedule);

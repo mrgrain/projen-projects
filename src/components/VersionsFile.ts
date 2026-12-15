@@ -1,5 +1,5 @@
 import type { javascript } from 'projen';
-import { awscdk, Component, TextFile } from 'projen';
+import { Component, TextFile } from 'projen';
 import type { MajorVersions } from './MajorVersions';
 
 /**
@@ -9,28 +9,22 @@ export class VersionsFile extends Component {
   public constructor(project: javascript.NodeProject, majorVersions: MajorVersions) {
     super(project);
 
-    const showCdk = project instanceof awscdk.AwsCdkConstructLibrary;
-    const header = [
-      'Version',
-      ...(showCdk ? ['AWS CDK'] : []),
-      'Node.js',
-      'npm dist-tags',
-      'Support',
-    ];
+    const branches = Object.entries(majorVersions.branches)
+      .sort(([, a], [, b]) => b.majorVersion - a.majorVersion);
+    // columns in the order they first appear
+    const constraints = [...new Set(branches.flatMap(([, info]) => Object.keys(info.constraints ?? {})))];
 
-    const rows = Object.entries(majorVersions.branches)
-      .sort(([, a], [, b]) => b.majorVersion - a.majorVersion)
-      .map(([branch, info]) => {
-        const supported = majorVersions.supportedBranches.includes(branch);
-        const distTags = [branch === majorVersions.current ? 'latest' : `latest-v${info.majorVersion}`, ...info.npmDistTags ?? []];
-        return [
-          `v${info.majorVersion}`,
-          ...(showCdk ? [info.cdkVersion ? `^${info.cdkVersion}` : ''] : []),
-          info.minNodeVersion ? `>= ${info.minNodeVersion}` : '',
-          distTags.map(tag => `\`${tag}\``).join(', '),
-          support(branch === majorVersions.current, supported, info.supportedUntil),
-        ];
-      });
+    const header = ['Version', ...constraints, 'npm dist-tags', 'Support'];
+    const rows = branches.map(([branch, info]) => {
+      const current = branch === majorVersions.current;
+      const distTags = [current ? 'latest' : `latest-v${info.majorVersion}`, ...info.npmDistTags ?? []];
+      return [
+        `v${info.majorVersion}`,
+        ...constraints.map(name => info.constraints?.[name] ?? ''),
+        distTags.map(tag => `\`${tag}\``).join(', '),
+        support(current, majorVersions.supportedBranches.includes(branch), info.supportedUntil),
+      ];
+    });
 
     new TextFile(project, 'VERSIONS.md', {
       lines: [

@@ -8835,8 +8835,7 @@ const majorVersionBranch: components.MajorVersionBranch = { ... }
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
 | <code><a href="#mrpj.components.MajorVersionBranch.property.majorVersion">majorVersion</a></code> | <code>number</code> | The major version released from this branch. |
-| <code><a href="#mrpj.components.MajorVersionBranch.property.cdkVersion">cdkVersion</a></code> | <code>string</code> | The minimum AWS CDK version supported by this branch. |
-| <code><a href="#mrpj.components.MajorVersionBranch.property.minNodeVersion">minNodeVersion</a></code> | <code>string</code> | The minimum Node.js version supported by this branch. Shown in `VERSIONS.md`. |
+| <code><a href="#mrpj.components.MajorVersionBranch.property.constraints">constraints</a></code> | <code>{[ key: string ]: string}</code> | Version constraints of this branch, shown in `VERSIONS.md`. Each key becomes a column, and the constraint is shown as written, for example `'Node.js': '>= 20.0.0'` or `'AWS CDK': '^2.51.0'`. |
 | <code><a href="#mrpj.components.MajorVersionBranch.property.npmDistTags">npmDistTags</a></code> | <code>string[]</code> | More npm dist-tags that point to the latest release from this branch. |
 | <code><a href="#mrpj.components.MajorVersionBranch.property.prerelease">prerelease</a></code> | <code>string</code> | Release prereleases with this identifier, e.g. `beta`. |
 | <code><a href="#mrpj.components.MajorVersionBranch.property.releaseSchedule">releaseSchedule</a></code> | <code>string</code> | Release this branch on a schedule instead of on every push, as a cron expression. |
@@ -8856,47 +8855,18 @@ The major version released from this branch.
 
 ---
 
-##### `cdkVersion`<sup>Optional</sup> <a name="cdkVersion" id="mrpj.components.MajorVersionBranch.property.cdkVersion"></a>
+##### `constraints`<sup>Optional</sup> <a name="constraints" id="mrpj.components.MajorVersionBranch.property.constraints"></a>
 
 ```typescript
-public readonly cdkVersion: string;
+public readonly constraints: {[ key: string ]: string};
 ```
 
-- *Type:* string
-- *Default:* not shown
+- *Type:* {[ key: string ]: string}
+- *Default:* no constraints are shown
 
-The minimum AWS CDK version supported by this branch.
-
-Shown in `VERSIONS.md` for construct projects.
+Version constraints of this branch, shown in `VERSIONS.md`. Each key becomes a column, and the constraint is shown as written, for example `'Node.js': '>= 20.0.0'` or `'AWS CDK': '^2.51.0'`.
 
 ---
-
-*Example*
-
-```typescript
-'2.51.0'
-```
-
-
-##### `minNodeVersion`<sup>Optional</sup> <a name="minNodeVersion" id="mrpj.components.MajorVersionBranch.property.minNodeVersion"></a>
-
-```typescript
-public readonly minNodeVersion: string;
-```
-
-- *Type:* string
-- *Default:* not shown
-
-The minimum Node.js version supported by this branch. Shown in `VERSIONS.md`.
-
----
-
-*Example*
-
-```typescript
-'20.0.0'
-```
-
 
 ##### `npmDistTags`<sup>Optional</sup> <a name="npmDistTags" id="mrpj.components.MajorVersionBranch.property.npmDistTags"></a>
 
@@ -8998,6 +8968,7 @@ const majorVersionsOptions: components.MajorVersionsOptions = { ... }
 | <code><a href="#mrpj.components.MajorVersionsOptions.property.branches">branches</a></code> | <code>{[ key: string ]: mrpj.components.MajorVersionBranch}</code> | All major version branches, including `current`. |
 | <code><a href="#mrpj.components.MajorVersionsOptions.property.current">current</a></code> | <code>string</code> | The branch of the latest major version. |
 | <code><a href="#mrpj.components.MajorVersionsOptions.property.skipReleasePattern">skipReleasePattern</a></code> | <code>string</code> | Don't release a scheduled branch when its last commit message matches this regular expression. |
+| <code><a href="#mrpj.components.MajorVersionsOptions.property.versionsFile">versionsFile</a></code> | <code>boolean</code> | Add a `VERSIONS.md` file that lists all major versions, their version constraints, npm dist-tags and support status. |
 
 ---
 
@@ -9039,6 +9010,19 @@ public readonly skipReleasePattern: string;
 - *Default:* '^chore\\(release\\):'
 
 Don't release a scheduled branch when its last commit message matches this regular expression.
+
+---
+
+##### `versionsFile`<sup>Optional</sup> <a name="versionsFile" id="mrpj.components.MajorVersionsOptions.property.versionsFile"></a>
+
+```typescript
+public readonly versionsFile: boolean;
+```
+
+- *Type:* boolean
+- *Default:* false
+
+Add a `VERSIONS.md` file that lists all major versions, their version constraints, npm dist-tags and support status.
 
 ---
 

@@ -64,27 +64,31 @@ test('adds extra npm dist-tags', () => {
 });
 
 test('lists the major versions in VERSIONS.md', () => {
-  const construct = new ConstructProject({
+  const files = Testing.synth(new TypeScriptProject({
     authorName: 'Test Author',
     repo: 'mrgrain/test',
-    cdkVersion: '2.1.0',
     release: true,
     majorVersions: {
       current: 'v3',
+      versionsFile: true,
       branches: {
-        v3: { majorVersion: 3, cdkVersion: '2.100.0', minNodeVersion: '20.0.0', npmDistTags: ['cdk-v2'] },
-        v2: { majorVersion: 2, cdkVersion: '2.1.0', minNodeVersion: '18.0.0', supportedUntil: '2999-01-01' },
-        v1: { majorVersion: 1, minNodeVersion: '14.0.0', supportedUntil: '2000-01-01' },
+        v3: { majorVersion: 3, constraints: { 'Node.js': '>= 20.0.0', 'AWS CDK': '^2.100.0' }, npmDistTags: ['cdk-v2'] },
+        v2: { majorVersion: 2, constraints: { 'Node.js': '>= 18.0.0', 'AWS CDK': '^2.1.0' }, supportedUntil: '2999-01-01' },
+        v1: { majorVersion: 1, constraints: { 'Node.js': '>= 14.0.0' }, supportedUntil: '2000-01-01' },
       },
     },
-  });
+  }));
 
-  const lines = Testing.synth(construct)['VERSIONS.md'].split('\n');
+  const lines = files['VERSIONS.md'].split('\n');
 
-  expect(lines).toContain('| Version | AWS CDK | Node.js | npm dist-tags | Support |');
-  expect(lines).toContain('| v3 | ^2.100.0 | >= 20.0.0 | `latest`, `cdk-v2` | :white_check_mark: Supported |');
-  expect(lines).toContain('| v2 | ^2.1.0 | >= 18.0.0 | `latest-v2` | :white_check_mark: Until 2999-01-01 |');
-  expect(lines).toContain('| v1 |  | >= 14.0.0 | `latest-v1` | :x: Ended on 2000-01-01 |');
+  expect(lines).toContain('| Version | Node.js | AWS CDK | npm dist-tags | Support |');
+  expect(lines).toContain('| v3 | >= 20.0.0 | ^2.100.0 | `latest`, `cdk-v2` | :white_check_mark: Supported |');
+  expect(lines).toContain('| v2 | >= 18.0.0 | ^2.1.0 | `latest-v2` | :white_check_mark: Until 2999-01-01 |');
+  expect(lines).toContain('| v1 | >= 14.0.0 |  | `latest-v1` | :x: Ended on 2000-01-01 |');
+});
+
+test('does not add VERSIONS.md by default', () => {
+  expect(Testing.synth(project())).not.toHaveProperty(['VERSIONS.md']);
 });
 
 describe('scheduled releases', () => {

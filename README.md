@@ -52,24 +52,25 @@ Settings that differ between major versions, like `cdkVersion` or `minNodeVersio
 
 #### Supported versions
 
-The project gets a `VERSIONS.md` file that lists all major versions, their npm dist-tags and how long they are supported.
-Add `minNodeVersion` to a branch to show the minimum Node.js version of each major version.
-Construct projects also show the minimum AWS CDK version from `cdkVersion`:
+Set `versionsFile` to add a `VERSIONS.md` file that lists all major versions, their npm dist-tags and how long they are supported.
+Use `constraints` to add a column for each version constraint, for example the Node.js or AWS CDK versions a major version works with.
+Constraints are shown as written, so use the full version range:
 
 ```ts
 new ConstructProject({
   // other project options
   majorVersions: {
     current: 'v5',
+    versionsFile: true,
     branches: {
-      v5: { majorVersion: 5, cdkVersion: '2.51.0', minNodeVersion: '20.0.0' },
-      v4: { majorVersion: 4, cdkVersion: '2.12.0', minNodeVersion: '14.0.0', supportedUntil: '2026-12-01' },
+      v5: { majorVersion: 5, constraints: { 'Node.js': '>= 20.0.0', 'AWS CDK': '^2.51.0' } },
+      v4: { majorVersion: 4, constraints: { 'Node.js': '>= 14.0.0', 'AWS CDK': '^2.12.0' }, supportedUntil: '2026-12-01' },
     },
   },
 });
 ```
 
-These values are only used for `VERSIONS.md`.
+The constraints are only used for `VERSIONS.md`.
 
 #### Scheduled releases
 
