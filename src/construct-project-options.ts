@@ -74,10 +74,10 @@ export interface ConstructProjectOptions {
   readonly cdkCliVersion?: string;
   /**
    * Minimum version of the AWS CDK to depend on.
-   * @default "2.189.1"
+   * @default - the `cdkVersion` of the `majorVersions.branch` entry
    * @stability stable
    */
-  readonly cdkVersion: string;
+  readonly cdkVersion?: string;
   /**
    * Libraries will be picked up by the construct catalog when they are published to npm as jsii modules and will be published under:.
    * https://awscdk.io/packages/[@SCOPE/]PACKAGE@VERSION
@@ -1326,7 +1326,7 @@ export interface ConstructProjectOptions {
   readonly releasableCommitTypes?: Array<string>;
   /**
    * Release several major versions from separate branches.
-   * Sets `defaultReleaseBranch`, `majorVersion` and `releaseBranches` from the branches that are still supported.
+   * Sets `defaultReleaseBranch`, `majorVersion` and `prerelease` from the entry of `branch`.
    * @default - only the default release branch is released
    * @stability stable
    */

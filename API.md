@@ -1653,7 +1653,7 @@ components.MajorVersions.supportedBranchesOf(options: MajorVersionsOptions)
 
 The names of all branches that are still released.
 
-The current branch is always released.
+The branch of this configuration is always released.
 
 ###### `options`<sup>Required</sup> <a name="options" id="mrpj.components.MajorVersions.supportedBranchesOf.parameter.options"></a>
 
@@ -1667,9 +1667,10 @@ The current branch is always released.
 | --- | --- | --- |
 | <code><a href="#mrpj.components.MajorVersions.property.node">node</a></code> | <code>constructs.Node</code> | The tree node. |
 | <code><a href="#mrpj.components.MajorVersions.property.project">project</a></code> | <code>projen.javascript.NodeProject</code> | *No description.* |
+| <code><a href="#mrpj.components.MajorVersions.property.branch">branch</a></code> | <code>string</code> | The branch this projen configuration is for. |
 | <code><a href="#mrpj.components.MajorVersions.property.branches">branches</a></code> | <code>{[ key: string ]: mrpj.components.MajorVersionBranch}</code> | All major version branches, including unsupported ones. |
-| <code><a href="#mrpj.components.MajorVersions.property.current">current</a></code> | <code>string</code> | The branch of the latest major version. |
 | <code><a href="#mrpj.components.MajorVersions.property.supportedBranches">supportedBranches</a></code> | <code>string[]</code> | The names of all branches that are still released. |
+| <code><a href="#mrpj.components.MajorVersions.property.latest">latest</a></code> | <code>boolean</code> | Whether this branch releases the latest major version. |
 
 ---
 
@@ -1695,6 +1696,18 @@ public readonly project: NodeProject;
 
 ---
 
+##### `branch`<sup>Required</sup> <a name="branch" id="mrpj.components.MajorVersions.property.branch"></a>
+
+```typescript
+public readonly branch: string;
+```
+
+- *Type:* string
+
+The branch this projen configuration is for.
+
+---
+
 ##### `branches`<sup>Required</sup> <a name="branches" id="mrpj.components.MajorVersions.property.branches"></a>
 
 ```typescript
@@ -1707,18 +1720,6 @@ All major version branches, including unsupported ones.
 
 ---
 
-##### `current`<sup>Required</sup> <a name="current" id="mrpj.components.MajorVersions.property.current"></a>
-
-```typescript
-public readonly current: string;
-```
-
-- *Type:* string
-
-The branch of the latest major version.
-
----
-
 ##### `supportedBranches`<sup>Required</sup> <a name="supportedBranches" id="mrpj.components.MajorVersions.property.supportedBranches"></a>
 
 ```typescript
@@ -1728,6 +1729,20 @@ public readonly supportedBranches: string[];
 - *Type:* string[]
 
 The names of all branches that are still released.
+
+---
+
+##### `latest`<sup>Optional</sup> <a name="latest" id="mrpj.components.MajorVersions.property.latest"></a>
+
+```typescript
+public readonly latest: boolean;
+```
+
+- *Type:* boolean
+
+Whether this branch releases the latest major version.
+
+Undefined if this is decided at release time.
 
 ---
 
@@ -5460,7 +5475,6 @@ const constructProjectOptions: ConstructProjectOptions = { ... }
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
 | <code><a href="#mrpj.ConstructProjectOptions.property.authorName">authorName</a></code> | <code>string</code> | Author's name. |
-| <code><a href="#mrpj.ConstructProjectOptions.property.cdkVersion">cdkVersion</a></code> | <code>string</code> | Minimum version of the AWS CDK to depend on. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.repo">repo</a></code> | <code>string</code> | *No description.* |
 | <code><a href="#mrpj.ConstructProjectOptions.property.additionalExports">additionalExports</a></code> | <code>{[ key: string ]: any}</code> | Additional entries for the export map in package.json. Entries override the generated exports with the same subpath. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.addPackageManagerToDevEngines">addPackageManagerToDevEngines</a></code> | <code>boolean</code> | Automatically add the resolved `packageManager` to `devEngines.packageManager` in `package.json`, setting `onFail` to `ignore`. |
@@ -5493,6 +5507,7 @@ const constructProjectOptions: ConstructProjectOptions = { ... }
 | <code><a href="#mrpj.ConstructProjectOptions.property.bunVersion">bunVersion</a></code> | <code>string</code> | The version of Bun to use if using Bun as a package manager. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.catalog">catalog</a></code> | <code>projen.cdk.Catalog</code> | Libraries will be picked up by the construct catalog when they are published to npm as jsii modules and will be published under:. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.cdkCliVersion">cdkCliVersion</a></code> | <code>string</code> | Version range of the AWS CDK CLI to depend on. |
+| <code><a href="#mrpj.ConstructProjectOptions.property.cdkVersion">cdkVersion</a></code> | <code>string</code> | Minimum version of the AWS CDK to depend on. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.cdkVersionPinning">cdkVersionPinning</a></code> | <code>boolean</code> | Use pinned version instead of caret version for CDK. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.checkLicenses">checkLicenses</a></code> | <code>projen.javascript.LicenseCheckerOptions</code> | Configure which licenses should be deemed acceptable for use by dependencies. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.clobber">clobber</a></code> | <code>boolean</code> | Add a `clobber` task which resets the repo to origin. |
@@ -5662,19 +5677,6 @@ public readonly authorName: string;
 - *Type:* string
 
 Author's name.
-
----
-
-##### `cdkVersion`<sup>Required</sup> <a name="cdkVersion" id="mrpj.ConstructProjectOptions.property.cdkVersion"></a>
-
-```typescript
-public readonly cdkVersion: string;
-```
-
-- *Type:* string
-- *Default:* "2.189.1"
-
-Minimum version of the AWS CDK to depend on.
 
 ---
 
@@ -6155,6 +6157,19 @@ Can be either a specific version, or an NPM version range.
 
 By default, the latest 2.x version will be installed; you can use this
 option to restrict it to a specific version or version range.
+
+---
+
+##### `cdkVersion`<sup>Optional</sup> <a name="cdkVersion" id="mrpj.ConstructProjectOptions.property.cdkVersion"></a>
+
+```typescript
+public readonly cdkVersion: string;
+```
+
+- *Type:* string
+- *Default:* the `cdkVersion` of the `majorVersions.branch` entry
+
+Minimum version of the AWS CDK to depend on.
 
 ---
 
@@ -7076,7 +7091,7 @@ public readonly majorVersions: MajorVersionsOptions;
 
 Release several major versions from separate branches.
 
-Sets `defaultReleaseBranch`, `majorVersion` and `releaseBranches` from the branches that are still supported.
+Sets `defaultReleaseBranch`, `majorVersion` and `prerelease` from the entry of `branch`.
 
 ---
 
@@ -8835,7 +8850,8 @@ const majorVersionBranch: components.MajorVersionBranch = { ... }
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
 | <code><a href="#mrpj.components.MajorVersionBranch.property.majorVersion">majorVersion</a></code> | <code>number</code> | The major version released from this branch. |
-| <code><a href="#mrpj.components.MajorVersionBranch.property.constraints">constraints</a></code> | <code>{[ key: string ]: string}</code> | Version constraints of this branch, shown in `VERSIONS.md`. Each key becomes a column, and the constraint is shown as written, for example `'Node.js': '>= 20.0.0'` or `'AWS CDK': '^2.51.0'`. |
+| <code><a href="#mrpj.components.MajorVersionBranch.property.cdkVersion">cdkVersion</a></code> | <code>string</code> | The minimum AWS CDK version of this major version, for construct projects only. |
+| <code><a href="#mrpj.components.MajorVersionBranch.property.minNodeVersion">minNodeVersion</a></code> | <code>string</code> | The minimum Node.js version of this major version. Sets `minNodeVersion` on the branch of this configuration, and is shown in `VERSIONS.md`. |
 | <code><a href="#mrpj.components.MajorVersionBranch.property.npmDistTags">npmDistTags</a></code> | <code>string[]</code> | More npm dist-tags that point to the latest release from this branch. |
 | <code><a href="#mrpj.components.MajorVersionBranch.property.prerelease">prerelease</a></code> | <code>string</code> | Release prereleases with this identifier, e.g. `beta`. |
 | <code><a href="#mrpj.components.MajorVersionBranch.property.releaseSchedule">releaseSchedule</a></code> | <code>string</code> | Release this branch on a schedule instead of on every push, as a cron expression. |
@@ -8855,18 +8871,47 @@ The major version released from this branch.
 
 ---
 
-##### `constraints`<sup>Optional</sup> <a name="constraints" id="mrpj.components.MajorVersionBranch.property.constraints"></a>
+##### `cdkVersion`<sup>Optional</sup> <a name="cdkVersion" id="mrpj.components.MajorVersionBranch.property.cdkVersion"></a>
 
 ```typescript
-public readonly constraints: {[ key: string ]: string};
+public readonly cdkVersion: string;
 ```
 
-- *Type:* {[ key: string ]: string}
-- *Default:* no constraints are shown
+- *Type:* string
+- *Default:* the `cdkVersion` project option
 
-Version constraints of this branch, shown in `VERSIONS.md`. Each key becomes a column, and the constraint is shown as written, for example `'Node.js': '>= 20.0.0'` or `'AWS CDK': '^2.51.0'`.
+The minimum AWS CDK version of this major version, for construct projects only.
+
+Sets `cdkVersion` on the branch of this configuration, and is shown in `VERSIONS.md`.
 
 ---
+
+*Example*
+
+```typescript
+'2.51.0'
+```
+
+
+##### `minNodeVersion`<sup>Optional</sup> <a name="minNodeVersion" id="mrpj.components.MajorVersionBranch.property.minNodeVersion"></a>
+
+```typescript
+public readonly minNodeVersion: string;
+```
+
+- *Type:* string
+- *Default:* the `minNodeVersion` project option
+
+The minimum Node.js version of this major version. Sets `minNodeVersion` on the branch of this configuration, and is shown in `VERSIONS.md`.
+
+---
+
+*Example*
+
+```typescript
+'20.0.0'
+```
+
 
 ##### `npmDistTags`<sup>Optional</sup> <a name="npmDistTags" id="mrpj.components.MajorVersionBranch.property.npmDistTags"></a>
 
@@ -8938,7 +8983,7 @@ public readonly supportedUntil: string;
 
 The last day this branch is supported, as an ISO 8601 date.
 
-After this day, the branch is no longer released.
+After this day, the default branch no longer releases it on a schedule.
 
 ---
 
@@ -8965,10 +9010,25 @@ const majorVersionsOptions: components.MajorVersionsOptions = { ... }
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| <code><a href="#mrpj.components.MajorVersionsOptions.property.branches">branches</a></code> | <code>{[ key: string ]: mrpj.components.MajorVersionBranch}</code> | All major version branches, including `current`. |
-| <code><a href="#mrpj.components.MajorVersionsOptions.property.current">current</a></code> | <code>string</code> | The branch of the latest major version. |
+| <code><a href="#mrpj.components.MajorVersionsOptions.property.branch">branch</a></code> | <code>string</code> | The branch this projen configuration is for. |
+| <code><a href="#mrpj.components.MajorVersionsOptions.property.branches">branches</a></code> | <code>{[ key: string ]: mrpj.components.MajorVersionBranch}</code> | Major version branches, including `branch`. |
+| <code><a href="#mrpj.components.MajorVersionsOptions.property.latest">latest</a></code> | <code>boolean</code> | Whether this branch releases the latest major version. |
 | <code><a href="#mrpj.components.MajorVersionsOptions.property.skipReleasePattern">skipReleasePattern</a></code> | <code>string</code> | Don't release a scheduled branch when its last commit message matches this regular expression. |
-| <code><a href="#mrpj.components.MajorVersionsOptions.property.versionsFile">versionsFile</a></code> | <code>boolean</code> | Add a `VERSIONS.md` file that lists all major versions, their version constraints, npm dist-tags and support status. |
+| <code><a href="#mrpj.components.MajorVersionsOptions.property.versionsFile">versionsFile</a></code> | <code>boolean</code> | Add a `VERSIONS.md` file that lists all major versions, their Node.js and AWS CDK versions, npm dist-tags and support status. |
+
+---
+
+##### `branch`<sup>Required</sup> <a name="branch" id="mrpj.components.MajorVersionsOptions.property.branch"></a>
+
+```typescript
+public readonly branch: string;
+```
+
+- *Type:* string
+
+The branch this projen configuration is for.
+
+Every major version branch sets this to its own name, and it becomes the default release branch.
 
 ---
 
@@ -8980,23 +9040,24 @@ public readonly branches: {[ key: string ]: MajorVersionBranch};
 
 - *Type:* {[ key: string ]: mrpj.components.MajorVersionBranch}
 
-All major version branches, including `current`.
+Major version branches, including `branch`.
 
-Older branches are released with the `latest-v<major>` npm dist-tag.
+The default branch needs to list every branch with a `releaseSchedule`, because scheduled workflows only run from the default branch.
 
 ---
 
-##### `current`<sup>Required</sup> <a name="current" id="mrpj.components.MajorVersionsOptions.property.current"></a>
+##### `latest`<sup>Optional</sup> <a name="latest" id="mrpj.components.MajorVersionsOptions.property.latest"></a>
 
 ```typescript
-public readonly current: string;
+public readonly latest: boolean;
 ```
 
-- *Type:* string
+- *Type:* boolean
+- *Default:* decided at release time: the latest major version is released from the repository's default branch
 
-The branch of the latest major version.
+Whether this branch releases the latest major version.
 
-This becomes the default release branch.
+Releases of the latest major version get the `latest` npm dist-tag, all others get `latest-v<major>`.
 
 ---
 
@@ -9022,7 +9083,7 @@ public readonly versionsFile: boolean;
 - *Type:* boolean
 - *Default:* false
 
-Add a `VERSIONS.md` file that lists all major versions, their version constraints, npm dist-tags and support status.
+Add a `VERSIONS.md` file that lists all major versions, their Node.js and AWS CDK versions, npm dist-tags and support status.
 
 ---
 
@@ -10528,7 +10589,7 @@ public readonly majorVersions: MajorVersionsOptions;
 
 Release several major versions from separate branches.
 
-Sets `defaultReleaseBranch`, `majorVersion` and `releaseBranches` from the branches that are still supported.
+Sets `defaultReleaseBranch`, `majorVersion` and `prerelease` from the entry of `branch`.
 
 ---
 
@@ -13483,7 +13544,7 @@ public readonly majorVersions: MajorVersionsOptions;
 
 Release several major versions from separate branches.
 
-Sets `defaultReleaseBranch`, `majorVersion` and `releaseBranches` from the branches that are still supported.
+Sets `defaultReleaseBranch`, `majorVersion` and `prerelease` from the entry of `branch`.
 
 ---
 
