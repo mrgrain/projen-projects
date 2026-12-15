@@ -46,8 +46,30 @@ Use `npmDistTags` to point more dist-tags at the latest release from a branch, f
 With trusted publishing, the npm trusted publisher must be allowed to manage dist-tags.
 Go modules are published to the branch of their major version.
 
-Use the same `majorVersions` configuration on every branch.
+Use the same `majorVersions` configuration on every branch, with `current` set to the latest major version.
 GitHub runs the release workflow from the branch that was pushed to, so each branch needs to generate the release workflows itself.
+Settings that differ between major versions, like `cdkVersion` or `minNodeVersion`, are normal project options in the projen configuration of each branch.
+
+#### Supported versions
+
+The project gets a `VERSIONS.md` file that lists all major versions, their npm dist-tags and how long they are supported.
+Add `minNodeVersion` to a branch to show the minimum Node.js version of each major version.
+Construct projects also show the minimum AWS CDK version from `cdkVersion`:
+
+```ts
+new ConstructProject({
+  // other project options
+  majorVersions: {
+    current: 'v5',
+    branches: {
+      v5: { majorVersion: 5, cdkVersion: '2.51.0', minNodeVersion: '20.0.0' },
+      v4: { majorVersion: 4, cdkVersion: '2.12.0', minNodeVersion: '14.0.0', supportedUntil: '2026-12-01' },
+    },
+  },
+});
+```
+
+These values are only used for `VERSIONS.md`.
 
 #### Scheduled releases
 

@@ -63,6 +63,30 @@ test('adds extra npm dist-tags', () => {
   expect(tags.run).toContain('dist-tag add @mrgrain/test@$version next-gen');
 });
 
+test('lists the major versions in VERSIONS.md', () => {
+  const construct = new ConstructProject({
+    authorName: 'Test Author',
+    repo: 'mrgrain/test',
+    cdkVersion: '2.1.0',
+    release: true,
+    majorVersions: {
+      current: 'v3',
+      branches: {
+        v3: { majorVersion: 3, cdkVersion: '2.100.0', minNodeVersion: '20.0.0', npmDistTags: ['cdk-v2'] },
+        v2: { majorVersion: 2, cdkVersion: '2.1.0', minNodeVersion: '18.0.0', supportedUntil: '2999-01-01' },
+        v1: { majorVersion: 1, minNodeVersion: '14.0.0', supportedUntil: '2000-01-01' },
+      },
+    },
+  });
+
+  const lines = Testing.synth(construct)['VERSIONS.md'].split('\n');
+
+  expect(lines).toContain('| Version | AWS CDK | Node.js | npm dist-tags | Support |');
+  expect(lines).toContain('| v3 | ^2.100.0 | >= 20.0.0 | `latest`, `cdk-v2` | :white_check_mark: Supported |');
+  expect(lines).toContain('| v2 | ^2.1.0 | >= 18.0.0 | `latest-v2` | :white_check_mark: Until 2999-01-01 |');
+  expect(lines).toContain('| v1 |  | >= 14.0.0 | `latest-v1` | :x: Ended on 2000-01-01 |');
+});
+
 describe('scheduled releases', () => {
   function scheduled() {
     return Testing.synth(new TypeScriptProject({

@@ -8835,6 +8835,8 @@ const majorVersionBranch: components.MajorVersionBranch = { ... }
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
 | <code><a href="#mrpj.components.MajorVersionBranch.property.majorVersion">majorVersion</a></code> | <code>number</code> | The major version released from this branch. |
+| <code><a href="#mrpj.components.MajorVersionBranch.property.cdkVersion">cdkVersion</a></code> | <code>string</code> | The minimum AWS CDK version supported by this branch. |
+| <code><a href="#mrpj.components.MajorVersionBranch.property.minNodeVersion">minNodeVersion</a></code> | <code>string</code> | The minimum Node.js version supported by this branch. Shown in `VERSIONS.md`. |
 | <code><a href="#mrpj.components.MajorVersionBranch.property.npmDistTags">npmDistTags</a></code> | <code>string[]</code> | More npm dist-tags that point to the latest release from this branch. |
 | <code><a href="#mrpj.components.MajorVersionBranch.property.prerelease">prerelease</a></code> | <code>string</code> | Release prereleases with this identifier, e.g. `beta`. |
 | <code><a href="#mrpj.components.MajorVersionBranch.property.releaseSchedule">releaseSchedule</a></code> | <code>string</code> | Release this branch on a schedule instead of on every push, as a cron expression. |
@@ -8853,6 +8855,48 @@ public readonly majorVersion: number;
 The major version released from this branch.
 
 ---
+
+##### `cdkVersion`<sup>Optional</sup> <a name="cdkVersion" id="mrpj.components.MajorVersionBranch.property.cdkVersion"></a>
+
+```typescript
+public readonly cdkVersion: string;
+```
+
+- *Type:* string
+- *Default:* not shown
+
+The minimum AWS CDK version supported by this branch.
+
+Shown in `VERSIONS.md` for construct projects.
+
+---
+
+*Example*
+
+```typescript
+'2.51.0'
+```
+
+
+##### `minNodeVersion`<sup>Optional</sup> <a name="minNodeVersion" id="mrpj.components.MajorVersionBranch.property.minNodeVersion"></a>
+
+```typescript
+public readonly minNodeVersion: string;
+```
+
+- *Type:* string
+- *Default:* not shown
+
+The minimum Node.js version supported by this branch. Shown in `VERSIONS.md`.
+
+---
+
+*Example*
+
+```typescript
+'20.0.0'
+```
+
 
 ##### `npmDistTags`<sup>Optional</sup> <a name="npmDistTags" id="mrpj.components.MajorVersionBranch.property.npmDistTags"></a>
 

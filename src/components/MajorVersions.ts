@@ -1,5 +1,6 @@
 import type { javascript, Task } from 'projen';
 import { Component, github, JsonPatch, release } from 'projen';
+import { VersionsFile } from './VersionsFile';
 
 /**
  * A branch that releases one major version.
@@ -43,6 +44,22 @@ export interface MajorVersionBranch {
    * @default - released on every push
    */
   readonly releaseSchedule?: string;
+
+  /**
+   * The minimum Node.js version supported by this branch.
+   * Shown in `VERSIONS.md`.
+   * @example '20.0.0'
+   * @default - not shown
+   */
+  readonly minNodeVersion?: string;
+
+  /**
+   * The minimum AWS CDK version supported by this branch.
+   * Shown in `VERSIONS.md` for construct projects.
+   * @example '2.51.0'
+   * @default - not shown
+   */
+  readonly cdkVersion?: string;
 }
 
 /**
@@ -113,6 +130,8 @@ export class MajorVersions extends Component {
     this.branches = options.branches;
     this.supportedBranches = MajorVersions.supportedBranchesOf(options);
     this.skipReleasePattern = options.skipReleasePattern ?? '^chore\\(release\\):';
+
+    new VersionsFile(project, this);
 
     const projectRelease = project.release;
     const scheduled = this.supportedBranches.filter(branch => this.branches[branch].releaseSchedule);
