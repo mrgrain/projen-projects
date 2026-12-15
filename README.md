@@ -49,4 +49,32 @@ Go modules are published to the branch of their major version.
 Use the same `majorVersions` configuration on every branch.
 GitHub runs the release workflow from the branch that was pushed to, so each branch needs to generate the release workflows itself.
 
+#### Scheduled releases
+
+By default, every push to a branch is released.
+Use `releaseSchedule` to release a branch on a schedule instead, for example for a maintenance branch that only gets occasional fixes:
+
+```ts
+new ProjenProject({
+  // other project options
+  majorVersions: {
+    current: 'v5',
+    branches: {
+      v5: { majorVersion: 5 },
+      v4: { majorVersion: 4, releaseSchedule: '0 5 1 * *' },
+    },
+  },
+});
+```
+
+On schedule, the `auto-tag-v4` workflow checks out the branch, bumps the version and pushes a `chore(release): v4.x.y` commit with the updated `CHANGELOG.md` and its version tag.
+The tag then starts the release workflow for the branch.
+GitHub only runs scheduled workflows from the default branch, which is why the tagging happens in a separate workflow.
+
+The workflow pushes with the projen credentials, because tags pushed with `GITHUB_TOKEN` don't start other workflows.
+Make sure the credentials are allowed to push to the branch, if it is protected.
+
+A branch is not released if its last commit message matches `skipReleasePattern`.
+The default `^chore\(release\):` skips branches without changes since the last release.
+
 To add your own settings for each branch, read the branches and which of them are still supported from the `MajorVersions` component.

@@ -8837,6 +8837,7 @@ const majorVersionBranch: components.MajorVersionBranch = { ... }
 | <code><a href="#mrpj.components.MajorVersionBranch.property.majorVersion">majorVersion</a></code> | <code>number</code> | The major version released from this branch. |
 | <code><a href="#mrpj.components.MajorVersionBranch.property.npmDistTags">npmDistTags</a></code> | <code>string[]</code> | More npm dist-tags that point to the latest release from this branch. |
 | <code><a href="#mrpj.components.MajorVersionBranch.property.prerelease">prerelease</a></code> | <code>string</code> | Release prereleases with this identifier, e.g. `beta`. |
+| <code><a href="#mrpj.components.MajorVersionBranch.property.releaseSchedule">releaseSchedule</a></code> | <code>string</code> | Release this branch on a schedule instead of on every push, as a cron expression. |
 | <code><a href="#mrpj.components.MajorVersionBranch.property.supportedUntil">supportedUntil</a></code> | <code>string</code> | The last day this branch is supported, as an ISO 8601 date. |
 
 ---
@@ -8888,6 +8889,30 @@ Release prereleases with this identifier, e.g. `beta`.
 
 ---
 
+##### `releaseSchedule`<sup>Optional</sup> <a name="releaseSchedule" id="mrpj.components.MajorVersionBranch.property.releaseSchedule"></a>
+
+```typescript
+public readonly releaseSchedule: string;
+```
+
+- *Type:* string
+- *Default:* released on every push
+
+Release this branch on a schedule instead of on every push, as a cron expression.
+
+A scheduled workflow on the default branch tags the next version and pushes the changelog to the branch.
+The release workflow then runs for the new tag.
+Pushing the tag needs the projen credentials, because tags pushed with `GITHUB_TOKEN` don't start workflows.
+
+---
+
+*Example*
+
+```typescript
+'0 5 1,15 * *'
+```
+
+
 ##### `supportedUntil`<sup>Optional</sup> <a name="supportedUntil" id="mrpj.components.MajorVersionBranch.property.supportedUntil"></a>
 
 ```typescript
@@ -8928,6 +8953,7 @@ const majorVersionsOptions: components.MajorVersionsOptions = { ... }
 | --- | --- | --- |
 | <code><a href="#mrpj.components.MajorVersionsOptions.property.branches">branches</a></code> | <code>{[ key: string ]: mrpj.components.MajorVersionBranch}</code> | All major version branches, including `current`. |
 | <code><a href="#mrpj.components.MajorVersionsOptions.property.current">current</a></code> | <code>string</code> | The branch of the latest major version. |
+| <code><a href="#mrpj.components.MajorVersionsOptions.property.skipReleasePattern">skipReleasePattern</a></code> | <code>string</code> | Don't release a scheduled branch when its last commit message matches this regular expression. |
 
 ---
 
@@ -8956,6 +8982,19 @@ public readonly current: string;
 The branch of the latest major version.
 
 This becomes the default release branch.
+
+---
+
+##### `skipReleasePattern`<sup>Optional</sup> <a name="skipReleasePattern" id="mrpj.components.MajorVersionsOptions.property.skipReleasePattern"></a>
+
+```typescript
+public readonly skipReleasePattern: string;
+```
+
+- *Type:* string
+- *Default:* '^chore\\(release\\):'
+
+Don't release a scheduled branch when its last commit message matches this regular expression.
 
 ---
 
