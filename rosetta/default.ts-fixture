@@ -1,0 +1,23 @@
+// Fixture with packages imported, but nothing else
+import { javascript } from 'projen';
+import * as mrpj from 'mrpj';
+import { components, features, logo } from 'mrpj';
+
+// Project types with all options optional, so examples only need to show the options they are about
+class ConstructProject extends mrpj.ConstructProject {
+  constructor(options: Partial<mrpj.ConstructProjectOptions>) {
+    super(options as mrpj.ConstructProjectOptions);
+  }
+}
+class ProjenProject extends mrpj.ProjenProject {
+  constructor(options: Partial<mrpj.ProjenProjectOptions>) {
+    super(options as mrpj.ProjenProjectOptions);
+  }
+}
+class TypeScriptProject extends mrpj.TypeScriptProject {
+  constructor(options: Partial<mrpj.TypeScriptProjectOptions>) {
+    super(options as mrpj.TypeScriptProjectOptions);
+  }
+}
+
+/// here
