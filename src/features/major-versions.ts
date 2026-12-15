@@ -13,19 +13,13 @@ export const optionsMiddleware: OptionsMiddleware<MajorVersionsTrait> = (options
     return options;
   }
 
-  const { current, branches } = options.majorVersions;
+  const { branch, branches } = options.majorVersions;
 
+  // every branch only releases itself, see MajorVersions
   return deepMerge({
-    defaultReleaseBranch: current,
-    majorVersion: branches[current]?.majorVersion,
-    prerelease: branches[current]?.prerelease,
-    releaseBranches: Object.fromEntries(MajorVersions.supportedBranchesOf(options.majorVersions)
-      .filter(branch => branch !== current)
-      .map(branch => [branch, {
-        majorVersion: branches[branch].majorVersion,
-        prerelease: branches[branch].prerelease,
-        npmDistTag: `latest-v${branches[branch].majorVersion}`,
-      }])),
+    defaultReleaseBranch: branch,
+    majorVersion: branches[branch]?.majorVersion,
+    prerelease: branches[branch]?.prerelease,
   }, options);
 };
 

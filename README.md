@@ -22,13 +22,13 @@ projen new --from mrpj ts
 ### Major versions
 
 Use `majorVersions` to keep releasing older major versions from their own branches.
-List every major version branch and pick the `current` one, which becomes the default release branch:
+Every major version branch has its own projen configuration, which sets `branch` to its own name and lists the major version branches:
 
 ```ts
 new ProjenProject({
   // other project options
   majorVersions: {
-    current: 'v5',
+    branch: 'v5',
     branches: {
       v5: { majorVersion: 5, npmDistTags: ['cdk-v2'] },
       v4: { majorVersion: 4, supportedUntil: '2026-12-01' },
@@ -37,17 +37,18 @@ new ProjenProject({
 });
 ```
 
-Older branches are released with the `latest-v<major>` npm dist-tag, so `latest` always points at the current major version.
-A branch is released until the end of its `supportedUntil` day.
-After that, its release workflow is removed, and you can delete the branch whenever you like.
-Branches without `supportedUntil` are supported indefinitely.
+`branch` becomes the default release branch, and its entry sets the major version.
+Each branch only generates its own release workflow, because GitHub runs the release workflow from the branch that was pushed to.
+Settings that differ between major versions, like `cdkVersion` or `minNodeVersion`, are normal project options in the projen configuration of each branch.
+
+The latest major version is released with the `latest` npm dist-tag, all others with `latest-v<major>`.
+By default, the release workflow decides this when it runs: the branch is the latest major version if it is the repository's default branch.
+When you start a new major version, change the default branch on GitHub and `latest` moves with it.
+Set `latest` to `true` or `false` if the latest major version isn't released from the default branch.
 
 Use `npmDistTags` to point more dist-tags at the latest release from a branch, for example `cdk-v2` for all releases compatible with AWS CDK v2.
 With trusted publishing, the npm trusted publisher must be allowed to manage dist-tags.
 Go modules are published to the branch of their major version.
-
-Use the same `majorVersions` configuration on every branch.
-GitHub runs the release workflow from the branch that was pushed to, so each branch needs to generate the release workflows itself.
 
 #### Scheduled releases
 
@@ -58,18 +59,19 @@ Use `releaseSchedule` to release a branch on a schedule instead, for example for
 new ProjenProject({
   // other project options
   majorVersions: {
-    current: 'v5',
+    branch: 'v5',
     branches: {
       v5: { majorVersion: 5 },
-      v4: { majorVersion: 4, releaseSchedule: '0 5 1 * *' },
+      v4: { majorVersion: 4, releaseSchedule: '0 5 1 * *', supportedUntil: '2026-12-01' },
     },
   },
 });
 ```
 
 On schedule, the `auto-tag-v4` workflow checks out the branch, bumps the version and pushes a `chore(release): v4.x.y` commit with the updated `CHANGELOG.md` and its version tag.
-The tag then starts the release workflow for the branch.
-GitHub only runs scheduled workflows from the default branch, which is why the tagging happens in a separate workflow.
+The tag then starts the release workflow on the branch.
+GitHub only runs scheduled workflows from the default branch, so its configuration needs to list every branch with a `releaseSchedule`.
+A branch is scheduled until the end of its `supportedUntil` day.
 
 The workflow pushes with the projen credentials, because tags pushed with `GITHUB_TOKEN` don't start other workflows.
 Make sure the credentials are allowed to push to the branch, if it is protected.
