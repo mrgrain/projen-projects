@@ -174,7 +174,7 @@ export class MajorVersions extends Component {
     });
     workflow.addJob('tag', {
       name: `Tag the next ${branch} release`,
-      runsOn: ['ubuntu-latest'],
+      ...gh.runsOnConfig(),
       environment: credentials.environment,
       permissions: { contents: github.workflows.JobPermission.READ },
       env: { CI: 'true' },

@@ -89,6 +89,24 @@ describe('scheduled releases', () => {
     expect(steps.find((step: any) => step.name === 'Push changelog and tag').run).toBe('npx projen publish:git:v2');
   });
 
+  test('runs on the project runners', () => {
+    const files = Testing.synth(new TypeScriptProject({
+      authorName: 'Test Author',
+      repo: 'mrgrain/test',
+      release: true,
+      githubOptions: { workflowRunsOn: ['self-hosted'] },
+      majorVersions: {
+        current: 'v3',
+        branches: {
+          v3: { majorVersion: 3 },
+          v2: { majorVersion: 2, releaseSchedule: '0 5 1 * *' },
+        },
+      },
+    }));
+
+    expect(parse(files['.github/workflows/auto-tag-v2.yml']).jobs.tag['runs-on']).toBe('self-hosted');
+  });
+
   test('releases the branch for its version tags', () => {
     const workflow = parse(scheduled()['.github/workflows/release-v2.yml']);
     const release = workflow.jobs.release.steps.find((step: any) => step.name === 'release:v2');
