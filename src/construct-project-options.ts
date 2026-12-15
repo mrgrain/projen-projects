@@ -1325,6 +1325,13 @@ export interface ConstructProjectOptions {
    */
   readonly releasableCommitTypes?: Array<string>;
   /**
+   * Release several major versions from separate branches.
+   * Sets `defaultReleaseBranch`, `majorVersion` and `releaseBranches` from the branches that are still supported.
+   * @default - only the default release branch is released
+   * @stability stable
+   */
+  readonly majorVersions?: components.MajorVersionsOptions;
+  /**
    * Which conventional commit types are allowed to be used
    * Types listed in `releasableCommitTypes` are always allowed
    * @default ['feat', 'fix', 'chore', 'revert', 'docs', 'ci']

@@ -184,6 +184,23 @@ export class ExtendedStruct extends ProjenStruct {
   }
 
   /**
+   * Options for releasing several major versions from separate branches
+   */
+  public majorVersionsConfig() {
+    return this
+      .add({
+        name: 'majorVersions',
+        optional: true,
+        type: { fqn: 'mrpj.components.MajorVersionsOptions' },
+        docs: {
+          summary: 'Release several major versions from separate branches.',
+          remarks: 'Sets `defaultReleaseBranch`, `majorVersion` and `releaseBranches` from the branches that are still supported.',
+          default: '- only the default release branch is released',
+        },
+      });
+  }
+
+  /**
    * Options for the LogoSystem component
    */
   public logoSystem() {

@@ -1,6 +1,6 @@
 import { awscdk, javascript, typescript } from 'projen';
 import type { ConstructProjectOptions } from './construct-project-options';
-import { automation, defaultOptions, dependencies, ensureDependencies, ensureUpgrades, eslint, exportMap, forceOptions, logo, nodeVersion, packageInfo, preventSelfDependency, release, trustedPublisherFix, upgrades } from './features';
+import { automation, defaultOptions, dependencies, ensureDependencies, ensureMajorVersions, ensureUpgrades, eslint, exportMap, forceOptions, logo, majorVersions, nodeVersion, packageInfo, preventSelfDependency, release, trustedPublisherFix, upgrades } from './features';
 import { protectAutomationCredentials } from './features/automation';
 import type { SvgFile, Wordmark } from './logo';
 import { configureFeatures, mergeOptions } from './utils';
@@ -16,6 +16,7 @@ export class ConstructProject extends awscdk.AwsCdkConstructLibrary {
   public constructor(options: ConstructProjectOptions) {
     const opts = mergeOptions<ConstructProjectOptions>(
       packageInfo(),
+      majorVersions,
       release,
       automation,
       dependencies(),
@@ -44,6 +45,7 @@ export class ConstructProject extends awscdk.AwsCdkConstructLibrary {
       preventSelfDependency,
       trustedPublisherFix,
       ensureUpgrades,
+      ensureMajorVersions,
       protectAutomationCredentials,
     )(this, opts);
   }

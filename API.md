@@ -1443,6 +1443,295 @@ public readonly DEFAULT_TS_JEST_TRANFORM_PATTERN: string;
 
 ---
 
+### MajorVersions <a name="MajorVersions" id="mrpj.components.MajorVersions"></a>
+
+- *Implements:* constructs.IConstruct, constructs.IDependable
+
+Release several major versions from separate branches.
+
+#### Initializers <a name="Initializers" id="mrpj.components.MajorVersions.Initializer"></a>
+
+```typescript
+import { components } from 'mrpj'
+
+new components.MajorVersions(project: NodeProject, options: MajorVersionsOptions)
+```
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#mrpj.components.MajorVersions.Initializer.parameter.project">project</a></code> | <code>projen.javascript.NodeProject</code> | *No description.* |
+| <code><a href="#mrpj.components.MajorVersions.Initializer.parameter.options">options</a></code> | <code>mrpj.components.MajorVersionsOptions</code> | *No description.* |
+
+---
+
+##### `project`<sup>Required</sup> <a name="project" id="mrpj.components.MajorVersions.Initializer.parameter.project"></a>
+
+- *Type:* projen.javascript.NodeProject
+
+---
+
+##### `options`<sup>Required</sup> <a name="options" id="mrpj.components.MajorVersions.Initializer.parameter.options"></a>
+
+- *Type:* mrpj.components.MajorVersionsOptions
+
+---
+
+#### Methods <a name="Methods" id="Methods"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#mrpj.components.MajorVersions.toString">toString</a></code> | Returns a string representation of this construct. |
+| <code><a href="#mrpj.components.MajorVersions.with">with</a></code> | Applies one or more mixins to this construct. |
+| <code><a href="#mrpj.components.MajorVersions.postProjectCreation">postProjectCreation</a></code> | Called once, right after `postSynthesize()`, only when the project is created for the first time. |
+| <code><a href="#mrpj.components.MajorVersions.postSynthesize">postSynthesize</a></code> | Called after synthesis. |
+| <code><a href="#mrpj.components.MajorVersions.preSynthesize">preSynthesize</a></code> | Called before synthesis. |
+| <code><a href="#mrpj.components.MajorVersions.projectCreation">projectCreation</a></code> | Called once, right after `synthesize()`, only when the project is created for the first time. |
+| <code><a href="#mrpj.components.MajorVersions.synthesize">synthesize</a></code> | Synthesizes files to the project output directory. |
+
+---
+
+##### `toString` <a name="toString" id="mrpj.components.MajorVersions.toString"></a>
+
+```typescript
+public toString(): string
+```
+
+Returns a string representation of this construct.
+
+##### `with` <a name="with" id="mrpj.components.MajorVersions.with"></a>
+
+```typescript
+public with(mixins: ...IMixin[]): IConstruct
+```
+
+Applies one or more mixins to this construct.
+
+Mixins are applied in order. The list of constructs is captured at the
+start of the call, so constructs added by a mixin will not be visited.
+Use multiple `with()` calls if subsequent mixins should apply to added
+constructs.
+
+###### `mixins`<sup>Required</sup> <a name="mixins" id="mrpj.components.MajorVersions.with.parameter.mixins"></a>
+
+- *Type:* ...constructs.IMixin[]
+
+The mixins to apply.
+
+---
+
+##### `postProjectCreation` <a name="postProjectCreation" id="mrpj.components.MajorVersions.postProjectCreation"></a>
+
+```typescript
+public postProjectCreation(initProject: InitProject): void
+```
+
+Called once, right after `postSynthesize()`, only when the project is created for the first time.
+
+It does not run on later `projen` invocations. It only fires for `projen new` (or `Projects.createProject`).
+It is also skipped when post-synthesis steps are disabled, e.g. `--no-post` or `PROJEN_DISABLE_POST`.
+Use it for one-off setup that can be turned off by the user, like running a task to give the user immediate
+feedback on their new project. Order across components is not guaranteed.
+
+###### `initProject`<sup>Required</sup> <a name="initProject" id="mrpj.components.MajorVersions.postProjectCreation.parameter.initProject"></a>
+
+- *Type:* projen.InitProject
+
+Details about how the project was created, e.g. its type and the original CLI args.
+
+---
+
+##### `postSynthesize` <a name="postSynthesize" id="mrpj.components.MajorVersions.postSynthesize"></a>
+
+```typescript
+public postSynthesize(): void
+```
+
+Called after synthesis.
+
+Order is *not* guaranteed.
+
+##### `preSynthesize` <a name="preSynthesize" id="mrpj.components.MajorVersions.preSynthesize"></a>
+
+```typescript
+public preSynthesize(): void
+```
+
+Called before synthesis.
+
+##### `projectCreation` <a name="projectCreation" id="mrpj.components.MajorVersions.projectCreation"></a>
+
+```typescript
+public projectCreation(initProject: InitProject): void
+```
+
+Called once, right after `synthesize()`, only when the project is created for the first time.
+
+It does not run on later `projen` invocations. It only fires for `projen new` (or `Projects.createProject`).
+Use it for deterministic, one-off file generation. Order across components is not guaranteed.
+
+###### `initProject`<sup>Required</sup> <a name="initProject" id="mrpj.components.MajorVersions.projectCreation.parameter.initProject"></a>
+
+- *Type:* projen.InitProject
+
+Details about how the project was created, e.g. its type and the original CLI args.
+
+---
+
+##### `synthesize` <a name="synthesize" id="mrpj.components.MajorVersions.synthesize"></a>
+
+```typescript
+public synthesize(): void
+```
+
+Synthesizes files to the project output directory.
+
+#### Static Functions <a name="Static Functions" id="Static Functions"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#mrpj.components.MajorVersions.isConstruct">isConstruct</a></code> | Checks if `x` is a construct. |
+| <code><a href="#mrpj.components.MajorVersions.isComponent">isComponent</a></code> | Test whether the given construct is a component. |
+| <code><a href="#mrpj.components.MajorVersions.supportedBranchesOf">supportedBranchesOf</a></code> | The names of all branches that are still released. |
+
+---
+
+##### `isConstruct` <a name="isConstruct" id="mrpj.components.MajorVersions.isConstruct"></a>
+
+```typescript
+import { components } from 'mrpj'
+
+components.MajorVersions.isConstruct(x: any)
+```
+
+Checks if `x` is a construct.
+
+Use this method instead of `instanceof` to properly detect `Construct`
+instances, even when the construct library is symlinked.
+
+Explanation: in JavaScript, multiple copies of the `constructs` library on
+disk are seen as independent, completely different libraries. As a
+consequence, the class `Construct` in each copy of the `constructs` library
+is seen as a different class, and an instance of one class will not test as
+`instanceof` the other class. `npm install` will not create installations
+like this, but users may manually symlink construct libraries together or
+use a monorepo tool: in those cases, multiple copies of the `constructs`
+library can be accidentally installed, and `instanceof` will behave
+unpredictably. It is safest to avoid using `instanceof`, and using
+this type-testing method instead.
+
+###### `x`<sup>Required</sup> <a name="x" id="mrpj.components.MajorVersions.isConstruct.parameter.x"></a>
+
+- *Type:* any
+
+Any object.
+
+---
+
+##### `isComponent` <a name="isComponent" id="mrpj.components.MajorVersions.isComponent"></a>
+
+```typescript
+import { components } from 'mrpj'
+
+components.MajorVersions.isComponent(x: any)
+```
+
+Test whether the given construct is a component.
+
+###### `x`<sup>Required</sup> <a name="x" id="mrpj.components.MajorVersions.isComponent.parameter.x"></a>
+
+- *Type:* any
+
+---
+
+##### `supportedBranchesOf` <a name="supportedBranchesOf" id="mrpj.components.MajorVersions.supportedBranchesOf"></a>
+
+```typescript
+import { components } from 'mrpj'
+
+components.MajorVersions.supportedBranchesOf(options: MajorVersionsOptions)
+```
+
+The names of all branches that are still released.
+
+The current branch is always released.
+
+###### `options`<sup>Required</sup> <a name="options" id="mrpj.components.MajorVersions.supportedBranchesOf.parameter.options"></a>
+
+- *Type:* mrpj.components.MajorVersionsOptions
+
+---
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#mrpj.components.MajorVersions.property.node">node</a></code> | <code>constructs.Node</code> | The tree node. |
+| <code><a href="#mrpj.components.MajorVersions.property.project">project</a></code> | <code>projen.javascript.NodeProject</code> | *No description.* |
+| <code><a href="#mrpj.components.MajorVersions.property.branches">branches</a></code> | <code>{[ key: string ]: mrpj.components.MajorVersionBranch}</code> | All major version branches, including unsupported ones. |
+| <code><a href="#mrpj.components.MajorVersions.property.current">current</a></code> | <code>string</code> | The branch of the latest major version. |
+| <code><a href="#mrpj.components.MajorVersions.property.supportedBranches">supportedBranches</a></code> | <code>string[]</code> | The names of all branches that are still released. |
+
+---
+
+##### `node`<sup>Required</sup> <a name="node" id="mrpj.components.MajorVersions.property.node"></a>
+
+```typescript
+public readonly node: Node;
+```
+
+- *Type:* constructs.Node
+
+The tree node.
+
+---
+
+##### `project`<sup>Required</sup> <a name="project" id="mrpj.components.MajorVersions.property.project"></a>
+
+```typescript
+public readonly project: NodeProject;
+```
+
+- *Type:* projen.javascript.NodeProject
+
+---
+
+##### `branches`<sup>Required</sup> <a name="branches" id="mrpj.components.MajorVersions.property.branches"></a>
+
+```typescript
+public readonly branches: {[ key: string ]: MajorVersionBranch};
+```
+
+- *Type:* {[ key: string ]: mrpj.components.MajorVersionBranch}
+
+All major version branches, including unsupported ones.
+
+---
+
+##### `current`<sup>Required</sup> <a name="current" id="mrpj.components.MajorVersions.property.current"></a>
+
+```typescript
+public readonly current: string;
+```
+
+- *Type:* string
+
+The branch of the latest major version.
+
+---
+
+##### `supportedBranches`<sup>Required</sup> <a name="supportedBranches" id="mrpj.components.MajorVersions.property.supportedBranches"></a>
+
+```typescript
+public readonly supportedBranches: string[];
+```
+
+- *Type:* string[]
+
+The names of all branches that are still released.
+
+---
+
+
 ### NodeVersion <a name="NodeVersion" id="mrpj.components.NodeVersion"></a>
 
 - *Implements:* constructs.IConstruct, constructs.IDependable
@@ -5266,6 +5555,7 @@ const constructProjectOptions: ConstructProjectOptions = { ... }
 | <code><a href="#mrpj.ConstructProjectOptions.property.logging">logging</a></code> | <code>projen.LoggerOptions</code> | Configure logging options such as verbosity. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.logo">logo</a></code> | <code>mrpj.logo.ILogo</code> | Add a logo. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.majorVersion">majorVersion</a></code> | <code>number</code> | Major version to release from the default branch. |
+| <code><a href="#mrpj.ConstructProjectOptions.property.majorVersions">majorVersions</a></code> | <code>mrpj.components.MajorVersionsOptions</code> | Release several major versions from separate branches. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.maxNodeVersion">maxNodeVersion</a></code> | <code>string</code> | The maximum node version supported by this package. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.minMajorVersion">minMajorVersion</a></code> | <code>number</code> | Minimal Major version to release. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.minNodeVersion">minNodeVersion</a></code> | <code>string</code> | The minimum node version required by this package to function. |
@@ -6757,6 +7047,21 @@ Major version to release from the default branch.
 
 If this is specified, we bump the latest version of this major version line.
 If not specified, we bump the global latest version.
+
+---
+
+##### `majorVersions`<sup>Optional</sup> <a name="majorVersions" id="mrpj.ConstructProjectOptions.property.majorVersions"></a>
+
+```typescript
+public readonly majorVersions: MajorVersionsOptions;
+```
+
+- *Type:* mrpj.components.MajorVersionsOptions
+- *Default:* only the default release branch is released
+
+Release several major versions from separate branches.
+
+Sets `defaultReleaseBranch`, `majorVersion` and `releaseBranches` from the branches that are still supported.
 
 ---
 
@@ -8483,6 +8788,147 @@ The SVG content of the logo as a string.
 
 ---
 
+### MajorVersionBranch <a name="MajorVersionBranch" id="mrpj.components.MajorVersionBranch"></a>
+
+A branch that releases one major version.
+
+#### Initializer <a name="Initializer" id="mrpj.components.MajorVersionBranch.Initializer"></a>
+
+```typescript
+import { components } from 'mrpj'
+
+const majorVersionBranch: components.MajorVersionBranch = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#mrpj.components.MajorVersionBranch.property.majorVersion">majorVersion</a></code> | <code>number</code> | The major version released from this branch. |
+| <code><a href="#mrpj.components.MajorVersionBranch.property.npmDistTags">npmDistTags</a></code> | <code>string[]</code> | More npm dist-tags that point to the latest release from this branch. |
+| <code><a href="#mrpj.components.MajorVersionBranch.property.prerelease">prerelease</a></code> | <code>string</code> | Release prereleases with this identifier, e.g. `beta`. |
+| <code><a href="#mrpj.components.MajorVersionBranch.property.supportedUntil">supportedUntil</a></code> | <code>string</code> | The last day this branch is supported, as an ISO 8601 date. |
+
+---
+
+##### `majorVersion`<sup>Required</sup> <a name="majorVersion" id="mrpj.components.MajorVersionBranch.property.majorVersion"></a>
+
+```typescript
+public readonly majorVersion: number;
+```
+
+- *Type:* number
+
+The major version released from this branch.
+
+---
+
+##### `npmDistTags`<sup>Optional</sup> <a name="npmDistTags" id="mrpj.components.MajorVersionBranch.property.npmDistTags"></a>
+
+```typescript
+public readonly npmDistTags: string[];
+```
+
+- *Type:* string[]
+- *Default:* no extra dist-tags
+
+More npm dist-tags that point to the latest release from this branch.
+
+The npm trusted publisher must be allowed to manage dist-tags.
+
+---
+
+*Example*
+
+```typescript
+['cdk-v2']
+```
+
+
+##### `prerelease`<sup>Optional</sup> <a name="prerelease" id="mrpj.components.MajorVersionBranch.property.prerelease"></a>
+
+```typescript
+public readonly prerelease: string;
+```
+
+- *Type:* string
+- *Default:* normal releases
+
+Release prereleases with this identifier, e.g. `beta`.
+
+---
+
+##### `supportedUntil`<sup>Optional</sup> <a name="supportedUntil" id="mrpj.components.MajorVersionBranch.property.supportedUntil"></a>
+
+```typescript
+public readonly supportedUntil: string;
+```
+
+- *Type:* string
+- *Default:* supported indefinitely
+
+The last day this branch is supported, as an ISO 8601 date.
+
+After this day, the branch is no longer released.
+
+---
+
+*Example*
+
+```typescript
+'2026-12-31'
+```
+
+
+### MajorVersionsOptions <a name="MajorVersionsOptions" id="mrpj.components.MajorVersionsOptions"></a>
+
+Release several major versions from separate branches.
+
+#### Initializer <a name="Initializer" id="mrpj.components.MajorVersionsOptions.Initializer"></a>
+
+```typescript
+import { components } from 'mrpj'
+
+const majorVersionsOptions: components.MajorVersionsOptions = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#mrpj.components.MajorVersionsOptions.property.branches">branches</a></code> | <code>{[ key: string ]: mrpj.components.MajorVersionBranch}</code> | All major version branches, including `current`. |
+| <code><a href="#mrpj.components.MajorVersionsOptions.property.current">current</a></code> | <code>string</code> | The branch of the latest major version. |
+
+---
+
+##### `branches`<sup>Required</sup> <a name="branches" id="mrpj.components.MajorVersionsOptions.property.branches"></a>
+
+```typescript
+public readonly branches: {[ key: string ]: MajorVersionBranch};
+```
+
+- *Type:* {[ key: string ]: mrpj.components.MajorVersionBranch}
+
+All major version branches, including `current`.
+
+Older branches are released with the `latest-v<major>` npm dist-tag.
+
+---
+
+##### `current`<sup>Required</sup> <a name="current" id="mrpj.components.MajorVersionsOptions.property.current"></a>
+
+```typescript
+public readonly current: string;
+```
+
+- *Type:* string
+
+The branch of the latest major version.
+
+This becomes the default release branch.
+
+---
+
 ### NodeVersionOptions <a name="NodeVersionOptions" id="mrpj.components.NodeVersionOptions"></a>
 
 #### Initializer <a name="Initializer" id="mrpj.components.NodeVersionOptions.Initializer"></a>
@@ -8644,6 +9090,7 @@ const projenProjectOptions: ProjenProjectOptions = { ... }
 | <code><a href="#mrpj.ProjenProjectOptions.property.logging">logging</a></code> | <code>projen.LoggerOptions</code> | Configure logging options such as verbosity. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.logo">logo</a></code> | <code>mrpj.logo.ILogo</code> | Add a logo. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.majorVersion">majorVersion</a></code> | <code>number</code> | Major version to release from the default branch. |
+| <code><a href="#mrpj.ProjenProjectOptions.property.majorVersions">majorVersions</a></code> | <code>mrpj.components.MajorVersionsOptions</code> | Release several major versions from separate branches. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.maxNodeVersion">maxNodeVersion</a></code> | <code>string</code> | The maximum node version supported by this package. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.minMajorVersion">minMajorVersion</a></code> | <code>number</code> | Minimal Major version to release. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.minNodeVersion">minNodeVersion</a></code> | <code>string</code> | The minimum node version required by this package to function. |
@@ -9955,6 +10402,21 @@ Major version to release from the default branch.
 
 If this is specified, we bump the latest version of this major version line.
 If not specified, we bump the global latest version.
+
+---
+
+##### `majorVersions`<sup>Optional</sup> <a name="majorVersions" id="mrpj.ProjenProjectOptions.property.majorVersions"></a>
+
+```typescript
+public readonly majorVersions: MajorVersionsOptions;
+```
+
+- *Type:* mrpj.components.MajorVersionsOptions
+- *Default:* only the default release branch is released
+
+Release several major versions from separate branches.
+
+Sets `defaultReleaseBranch`, `majorVersion` and `releaseBranches` from the branches that are still supported.
 
 ---
 
@@ -11633,6 +12095,7 @@ const typeScriptProjectOptions: TypeScriptProjectOptions = { ... }
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.logging">logging</a></code> | <code>projen.LoggerOptions</code> | Configure logging options such as verbosity. |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.logo">logo</a></code> | <code>mrpj.logo.ILogo</code> | Add a logo. |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.majorVersion">majorVersion</a></code> | <code>number</code> | Major version to release from the default branch. |
+| <code><a href="#mrpj.TypeScriptProjectOptions.property.majorVersions">majorVersions</a></code> | <code>mrpj.components.MajorVersionsOptions</code> | Release several major versions from separate branches. |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.maxNodeVersion">maxNodeVersion</a></code> | <code>string</code> | The maximum node version supported by this package. |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.minMajorVersion">minMajorVersion</a></code> | <code>number</code> | Minimal Major version to release. |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.minNodeVersion">minNodeVersion</a></code> | <code>string</code> | The minimum node version required by this package to function. |
@@ -12865,6 +13328,21 @@ Major version to release from the default branch.
 
 If this is specified, we bump the latest version of this major version line.
 If not specified, we bump the global latest version.
+
+---
+
+##### `majorVersions`<sup>Optional</sup> <a name="majorVersions" id="mrpj.TypeScriptProjectOptions.property.majorVersions"></a>
+
+```typescript
+public readonly majorVersions: MajorVersionsOptions;
+```
+
+- *Type:* mrpj.components.MajorVersionsOptions
+- *Default:* only the default release branch is released
+
+Release several major versions from separate branches.
+
+Sets `defaultReleaseBranch`, `majorVersion` and `releaseBranches` from the branches that are still supported.
 
 ---
 

@@ -21,6 +21,7 @@ export class TypeScriptProjectOptionsBuilder extends Component {
       .forcedDefaults('projenrcTs', 'sampleCode')
       .packageInfo()
       .releaseConfig()
+      .majorVersionsConfig()
       .automationConfig()
       .logoSystem()
       .exportMapConfig()

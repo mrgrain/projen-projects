@@ -22,6 +22,7 @@ export class ConstructProjectOptionsBuilder extends Component {
         isJsii: true,
       })
       .releaseConfig()
+      .majorVersionsConfig()
       .automationConfig()
       .logoSystem()
       .exportMapConfig()
