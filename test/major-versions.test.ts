@@ -113,6 +113,7 @@ describe('scheduled releases', () => {
 
     expect(workflow.on).toEqual({ push: { tags: ['v2.*'] } });
     expect(release.run).toBe('npx projen release:tag');
+    expect(release.env.MAJOR).toBe('2');
   });
 
   test('keeps releasing other branches on push', () => {

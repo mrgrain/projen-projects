@@ -151,7 +151,7 @@ export class MajorVersions extends Component {
   private addAutoTagWorkflow(projectRelease: release.Release, branch: string) {
     const gh = github.GitHub.of(this.project);
     const bump = this.project.tasks.tryFind('bump');
-    const { majorVersion, prerelease, releaseSchedule } = this.branches[branch];
+    const { releaseSchedule } = this.branches[branch];
     if (!gh || !bump || !releaseSchedule) {
       return;
     }
@@ -196,10 +196,7 @@ export class MajorVersions extends Component {
         {
           name: 'Bump version',
           if: shouldRelease,
-          env: {
-            MAJOR: majorVersion.toString(),
-            ...(prerelease ? { PRERELEASE: prerelease } : {}),
-          },
+          env: this.versionEnv(branch),
           run: this.project.runTaskCommand(bump),
         },
         {
@@ -213,7 +210,7 @@ export class MajorVersions extends Component {
 
   /**
    * Run the release workflow of a branch for its version tags instead of for pushes.
-   * The version is taken from the tag, because the tag already exists when the workflow runs.
+   * The tag already exists when the workflow runs, so the release re-releases the version of that tag.
    */
   private releaseFromTag(workflow: github.GithubWorkflow, branch: string) {
     const job = workflow.getJob('release');
@@ -233,7 +230,7 @@ export class MajorVersions extends Component {
         .filter(step => step.id !== 'check_tag_exists')
         .map(step => {
           if (step.run === `npx projen ${releaseTask}`) {
-            return { ...step, env: { ...step.env, RELEASE_TAG: '${{ github.ref_name }}' }, run: this.project.runTaskCommand(task) };
+            return { ...step, env: { ...step.env, ...this.versionEnv(branch), RELEASE_TAG: '${{ github.ref_name }}' }, run: this.project.runTaskCommand(task) };
           }
           if (step.id === 'git_remote') {
             // annotated tags need to be resolved to their commit
@@ -245,15 +242,22 @@ export class MajorVersions extends Component {
   }
 
   private addReleaseFromTagTask(artifacts: string): Task {
+    const bump = this.project.tasks.tryFind('bump');
     const task = this.project.addTask('release:tag', {
       description: 'Prepare a release for the version tag in $RELEASE_TAG',
+      env: {
+        ...bump?.envVars,
+        RELEASE: 'true',
+        // re-release the latest version, which is the tag on HEAD
+        BUMP_TYPE: 'none',
+      },
     });
     task.exec(`rm -fr ${artifacts}`);
-    task.exec(`mkdir -p ${artifacts}`);
-    task.exec(`echo "\${RELEASE_TAG#v}" > ${artifacts}/version.txt`);
-    task.exec(`echo "$RELEASE_TAG" > ${artifacts}/releasetag.txt`);
-    task.exec(`git tag -l --format='%(contents)' "$RELEASE_TAG" > ${artifacts}/changelog.md`);
-    task.exec('npm pkg set version="${RELEASE_TAG#v}"');
+    task.addSteps(
+      { builtin: 'release/resolve-latest-tag', outputEnv: 'LATEST_TAG' },
+      { builtin: 'release/apply-version-bump' },
+    );
+    task.exec(`[ "$(cat ${artifacts}/releasetag.txt)" = "$RELEASE_TAG" ] || (echo "$RELEASE_TAG is not the latest tag of this major version" && exit 1)`);
     task.spawn(this.project.buildTask);
     const unbump = this.project.tasks.tryFind('unbump');
     if (unbump) {
@@ -261,6 +265,17 @@ export class MajorVersions extends Component {
     }
     task.exec(release.Release.ANTI_TAMPER_CMD);
     return task;
+  }
+
+  /**
+   * Environment for projen's version tasks to work on the given branch.
+   */
+  private versionEnv(branch: string): Record<string, string> {
+    const { majorVersion, prerelease } = this.branches[branch];
+    return {
+      MAJOR: majorVersion.toString(),
+      ...(prerelease ? { PRERELEASE: prerelease } : {}),
+    };
   }
 
   private addNpmDistTags(workflow: github.GithubWorkflow, tags: string[]) {
