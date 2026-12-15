@@ -204,7 +204,7 @@ export class ExtendedStruct extends ProjenStruct {
         type: { fqn: 'mrpj.components.MajorVersionsOptions' },
         docs: {
           summary: 'Release several major versions from separate branches.',
-          remarks: 'Sets `defaultReleaseBranch`, `majorVersion` and `releaseBranches` from the branches that are still supported.',
+          remarks: 'Sets `defaultReleaseBranch`, `majorVersion` and `prerelease` from the entry of `branch`.',
           default: '- only the default release branch is released',
         },
       });

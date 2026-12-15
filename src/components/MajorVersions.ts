@@ -26,7 +26,7 @@ export interface MajorVersionBranch {
 
   /**
    * The last day this branch is supported, as an ISO 8601 date.
-   * After this day, the branch is no longer released.
+   * After this day, the default branch no longer releases it on a schedule.
    * @example '2026-12-31'
    * @default - supported indefinitely
    */
@@ -50,14 +50,23 @@ export interface MajorVersionBranch {
  */
 export interface MajorVersionsOptions {
   /**
-   * The branch of the latest major version.
-   * This becomes the default release branch.
+   * The branch this projen configuration is for.
+   * Every major version branch sets this to its own name, and it becomes the default release branch.
    */
-  readonly current: string;
+  readonly branch: string;
 
   /**
-   * All major version branches, including `current`.
-   * Older branches are released with the `latest-v<major>` npm dist-tag.
+   * Whether this branch releases the latest major version.
+   *
+   * Releases of the latest major version get the `latest` npm dist-tag, all others get `latest-v<major>`.
+   *
+   * @default - decided at release time: the latest major version is released from the repository's default branch
+   */
+  readonly latest?: boolean;
+
+  /**
+   * Major version branches, including `branch`.
+   * The default branch needs to list every branch with a `releaseSchedule`, because scheduled workflows only run from the default branch.
    */
   readonly branches: Record<string, MajorVersionBranch>;
 
@@ -74,20 +83,26 @@ export interface MajorVersionsOptions {
 export class MajorVersions extends Component {
   /**
    * The names of all branches that are still released.
-   * The current branch is always released.
+   * The branch of this configuration is always released.
    */
   public static supportedBranchesOf(options: MajorVersionsOptions): string[] {
     return Object.entries(options.branches)
-      .filter(([branch, { supportedUntil }]) => branch === options.current || !supportedUntil
+      .filter(([branch, { supportedUntil }]) => branch === options.branch || !supportedUntil
         // supported until the end of that day
         || Date.now() < Date.parse(supportedUntil) + 86_400_000)
       .map(([branch]) => branch);
   }
 
   /**
-   * The branch of the latest major version.
+   * The branch this projen configuration is for.
    */
-  public readonly current: string;
+  public readonly branch: string;
+
+  /**
+   * Whether this branch releases the latest major version.
+   * Undefined if this is decided at release time.
+   */
+  public readonly latest?: boolean;
 
   /**
    * All major version branches, including unsupported ones.
@@ -105,11 +120,12 @@ export class MajorVersions extends Component {
   public constructor(public readonly project: javascript.NodeProject, options: MajorVersionsOptions) {
     super(project);
 
-    if (!options.branches[options.current]) {
-      throw new Error(`Current branch must be one of the branches. Got: ${options.current}. Available: ${Object.keys(options.branches).sort().join(', ')}`);
+    if (!options.branches[options.branch]) {
+      throw new Error(`Branch must be one of the branches. Got: ${options.branch}. Available: ${Object.keys(options.branches).sort().join(', ')}`);
     }
 
-    this.current = options.current;
+    this.branch = options.branch;
+    this.latest = options.latest;
     this.branches = options.branches;
     this.supportedBranches = MajorVersions.supportedBranchesOf(options);
     this.skipReleasePattern = options.skipReleasePattern ?? '^chore\\(release\\):';
@@ -125,23 +141,19 @@ export class MajorVersions extends Component {
   }
 
   public preSynthesize(): void {
-    for (const branch of this.supportedBranches) {
-      const workflow = this.releaseWorkflow(branch);
-      if (!workflow) {
-        continue;
-      }
-
-      this.addNpmDistTags(workflow, this.branches[branch].npmDistTags ?? []);
-      this.setGoBranch(workflow, branch);
-
-      if (this.branches[branch].releaseSchedule) {
-        this.releaseFromTag(workflow, branch);
-      }
+    // GitHub runs the release workflow from the branch that was pushed to, so each branch only needs its own
+    const workflow = github.GitHub.of(this.project)?.tryFindWorkflow('release');
+    if (!workflow) {
+      return;
     }
-  }
 
-  private releaseWorkflow(branch: string): github.GithubWorkflow | undefined {
-    return github.GitHub.of(this.project)?.tryFindWorkflow(branch === this.current ? 'release' : `release-${branch}`);
+    this.setNpmDistTag(workflow);
+    this.addNpmDistTags(workflow, this.branches[this.branch].npmDistTags ?? []);
+    this.setGoBranch(workflow, this.branch);
+
+    if (this.branches[this.branch].releaseSchedule) {
+      this.releaseFromTag(workflow, this.branch);
+    }
   }
 
   /**
@@ -276,6 +288,27 @@ export class MajorVersions extends Component {
       MAJOR: majorVersion.toString(),
       ...(prerelease ? { PRERELEASE: prerelease } : {}),
     };
+  }
+
+  /**
+   * Publish the latest major version with `latest` and all others with `latest-v<major>`.
+   */
+  private setNpmDistTag(workflow: github.GithubWorkflow) {
+    const job = workflow.getJob('release_npm');
+    if (!job || !('steps' in job)) {
+      return;
+    }
+
+    const own = `latest-v${this.branches[this.branch].majorVersion}`;
+    const distTag = this.latest === undefined
+      ? `\${{ github.event.repository.default_branch == '${this.branch}' && 'latest' || '${own}' }}`
+      : this.latest ? 'latest' : own;
+    workflow.updateJob('release_npm', {
+      ...job,
+      steps: job.steps.map(step => step.env && 'NPM_DIST_TAG' in step.env
+        ? { ...step, env: { ...step.env, NPM_DIST_TAG: distTag } }
+        : step),
+    });
   }
 
   private addNpmDistTags(workflow: github.GithubWorkflow, tags: string[]) {

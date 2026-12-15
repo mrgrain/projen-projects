@@ -1,124 +1,102 @@
 import { Testing } from 'projen';
 import { parse } from 'yaml';
+import type { components } from '../src';
 import { ConstructProject, TypeScriptProject } from '../src';
 
-function project() {
-  return new TypeScriptProject({
+const BRANCHES: Record<string, components.MajorVersionBranch> = {
+  v3: { majorVersion: 3, npmDistTags: ['next-gen'] },
+  v2: { majorVersion: 2, releaseSchedule: '0 5 1 * *' },
+  v1: { majorVersion: 1, releaseSchedule: '0 5 1 * *', supportedUntil: '2000-01-01' },
+};
+
+function synth(majorVersions: Partial<components.MajorVersionsOptions>, options: Record<string, any> = {}) {
+  return Testing.synth(new TypeScriptProject({
     authorName: 'Test Author',
     repo: 'mrgrain/test',
     release: true,
-    majorVersions: {
-      current: 'v3',
-      branches: {
-        v3: { majorVersion: 3, npmDistTags: ['next-gen'] },
-        v2: { majorVersion: 2, supportedUntil: '2999-01-01' },
-        v1: { majorVersion: 1, supportedUntil: '2000-01-01' },
-      },
-    },
-  });
+    ...options,
+    majorVersions: { branch: 'v3', branches: BRANCHES, ...majorVersions },
+  }));
 }
 
-test('releases supported major versions from their branches', () => {
-  const workflows = Object.keys(Testing.synth(project())).filter(file => file.startsWith('.github/workflows/release'));
+function workflow(files: Record<string, any>, name: string) {
+  return parse(files[`.github/workflows/${name}.yml`]);
+}
 
-  expect(workflows).toEqual([
-    '.github/workflows/release-v2.yml',
-    '.github/workflows/release.yml',
-  ]);
+function step(job: any, name: string) {
+  return job.steps.find((s: any) => s.name === name);
+}
+
+test('only releases the branch of this configuration', () => {
+  const files = synth({ branch: 'v2' });
+  const release = workflow(files, 'release');
+
+  expect(Object.keys(files).filter(file => file.startsWith('.github/workflows/release'))).toEqual(['.github/workflows/release.yml']);
+  expect(step(release.jobs.release, 'release:v2')).toBeDefined();
 });
 
-test('tags older major versions on npm', () => {
-  const workflow = parse(Testing.synth(project())['.github/workflows/release-v2.yml']);
-  const publish = workflow.jobs.release_npm.steps.find((step: any) => step.name === 'Release');
+test('decides the npm dist-tag from the default branch at release time', () => {
+  const publish = step(workflow(synth({ branch: 'v2' }), 'release').jobs.release_npm, 'Release');
 
-  expect(publish.env.NPM_DIST_TAG).toBe('latest-v2');
+  expect(publish.env.NPM_DIST_TAG).toBe("${{ github.event.repository.default_branch == 'v2' && 'latest' || 'latest-v2' }}");
+});
+
+test.each([
+  [true, 'latest'],
+  [false, 'latest-v2'],
+])('uses the npm dist-tag for latest: %s', (latest, distTag) => {
+  const publish = step(workflow(synth({ branch: 'v2', latest }), 'release').jobs.release_npm, 'Release');
+
+  expect(publish.env.NPM_DIST_TAG).toBe(distTag);
+});
+
+test('adds extra npm dist-tags', () => {
+  const tags = step(workflow(synth({}), 'release').jobs.release_npm, 'Add npm dist-tags');
+
+  expect(tags.run).toContain('dist-tag add @mrgrain/test@$version next-gen');
 });
 
 test('publishes Go modules to the branch of the major version', () => {
-  const construct = new ConstructProject({
+  const files = Testing.synth(new ConstructProject({
     authorName: 'Test Author',
     repo: 'mrgrain/test',
     cdkVersion: '2.1.0',
     release: true,
     publishToGo: { moduleName: 'github.com/mrgrain/test-go' },
-    majorVersions: {
-      current: 'v3',
-      branches: {
-        v3: { majorVersion: 3 },
-        v2: { majorVersion: 2 },
-      },
-    },
-  });
+    majorVersions: { branch: 'v2', branches: { v2: { majorVersion: 2 } } },
+  }));
 
-  const workflow = parse(Testing.synth(construct)['.github/workflows/release-v2.yml']);
-  const publish = workflow.jobs.release_golang.steps.find((step: any) => step.name === 'Release');
-
-  expect(publish.env.GIT_BRANCH).toBe('v2');
-});
-
-test('adds extra npm dist-tags', () => {
-  const workflow = parse(Testing.synth(project())['.github/workflows/release.yml']);
-  const tags = workflow.jobs.release_npm.steps.find((step: any) => step.name === 'Add npm dist-tags');
-
-  expect(tags.run).toContain('dist-tag add @mrgrain/test@$version next-gen');
+  expect(step(workflow(files, 'release').jobs.release_golang, 'Release').env.GIT_BRANCH).toBe('v2');
 });
 
 describe('scheduled releases', () => {
-  function scheduled() {
-    return Testing.synth(new TypeScriptProject({
-      authorName: 'Test Author',
-      repo: 'mrgrain/test',
-      release: true,
-      majorVersions: {
-        current: 'v3',
-        branches: {
-          v3: { majorVersion: 3 },
-          v2: { majorVersion: 2, releaseSchedule: '0 5 1 * *' },
-        },
-      },
-    }));
-  }
+  test('tags the next version of supported branches on a schedule', () => {
+    const files = synth({});
+    const tag = workflow(files, 'auto-tag-v2');
 
-  test('tags the next version of the branch on a schedule', () => {
-    const workflow = parse(scheduled()['.github/workflows/auto-tag-v2.yml']);
-    const steps = workflow.jobs.tag.steps;
-
-    expect(workflow.on.schedule).toEqual([{ cron: '0 5 1 * *' }]);
-    expect(steps.find((step: any) => step.name === 'Checkout').with.ref).toBe('v2');
-    expect(steps.find((step: any) => step.name === 'Bump version').env.MAJOR).toBe('2');
-    expect(steps.find((step: any) => step.name === 'Push changelog and tag').run).toBe('npx projen publish:git:v2');
+    expect(files).not.toHaveProperty(['.github/workflows/auto-tag-v1.yml']);
+    expect(tag.on.schedule).toEqual([{ cron: '0 5 1 * *' }]);
+    expect(step(tag.jobs.tag, 'Checkout').with.ref).toBe('v2');
+    expect(step(tag.jobs.tag, 'Bump version').env.MAJOR).toBe('2');
+    expect(step(tag.jobs.tag, 'Push changelog and tag').run).toBe('npx projen publish:git:v2');
   });
 
   test('runs on the project runners', () => {
-    const files = Testing.synth(new TypeScriptProject({
-      authorName: 'Test Author',
-      repo: 'mrgrain/test',
-      release: true,
-      githubOptions: { workflowRunsOn: ['self-hosted'] },
-      majorVersions: {
-        current: 'v3',
-        branches: {
-          v3: { majorVersion: 3 },
-          v2: { majorVersion: 2, releaseSchedule: '0 5 1 * *' },
-        },
-      },
-    }));
+    const tag = workflow(synth({}, { githubOptions: { workflowRunsOn: ['self-hosted'] } }), 'auto-tag-v2');
 
-    expect(parse(files['.github/workflows/auto-tag-v2.yml']).jobs.tag['runs-on']).toBe('self-hosted');
+    expect(tag.jobs.tag['runs-on']).toBe('self-hosted');
   });
 
-  test('releases the branch for its version tags', () => {
-    const workflow = parse(scheduled()['.github/workflows/release-v2.yml']);
-    const release = workflow.jobs.release.steps.find((step: any) => step.name === 'release:v2');
+  test('releases a scheduled branch for its version tags', () => {
+    const release = workflow(synth({ branch: 'v2' }), 'release');
+    const releaseStep = step(release.jobs.release, 'release:v2');
 
-    expect(workflow.on).toEqual({ push: { tags: ['v2.*'] } });
-    expect(release.run).toBe('npx projen release:tag');
-    expect(release.env.MAJOR).toBe('2');
+    expect(release.on).toEqual({ push: { tags: ['v2.*'] } });
+    expect(releaseStep.run).toBe('npx projen release:tag');
+    expect(releaseStep.env.MAJOR).toBe('2');
   });
 
-  test('keeps releasing other branches on push', () => {
-    const workflow = parse(scheduled()['.github/workflows/release.yml']);
-
-    expect(workflow.on.push).toEqual({ branches: ['v3'] });
+  test('releases other branches on push', () => {
+    expect(workflow(synth({}), 'release').on.push).toEqual({ branches: ['v3'] });
   });
 });

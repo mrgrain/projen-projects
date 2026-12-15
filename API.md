@@ -1653,7 +1653,7 @@ components.MajorVersions.supportedBranchesOf(options: MajorVersionsOptions)
 
 The names of all branches that are still released.
 
-The current branch is always released.
+The branch of this configuration is always released.
 
 ###### `options`<sup>Required</sup> <a name="options" id="mrpj.components.MajorVersions.supportedBranchesOf.parameter.options"></a>
 
@@ -1667,9 +1667,10 @@ The current branch is always released.
 | --- | --- | --- |
 | <code><a href="#mrpj.components.MajorVersions.property.node">node</a></code> | <code>constructs.Node</code> | The tree node. |
 | <code><a href="#mrpj.components.MajorVersions.property.project">project</a></code> | <code>projen.javascript.NodeProject</code> | *No description.* |
+| <code><a href="#mrpj.components.MajorVersions.property.branch">branch</a></code> | <code>string</code> | The branch this projen configuration is for. |
 | <code><a href="#mrpj.components.MajorVersions.property.branches">branches</a></code> | <code>{[ key: string ]: mrpj.components.MajorVersionBranch}</code> | All major version branches, including unsupported ones. |
-| <code><a href="#mrpj.components.MajorVersions.property.current">current</a></code> | <code>string</code> | The branch of the latest major version. |
 | <code><a href="#mrpj.components.MajorVersions.property.supportedBranches">supportedBranches</a></code> | <code>string[]</code> | The names of all branches that are still released. |
+| <code><a href="#mrpj.components.MajorVersions.property.latest">latest</a></code> | <code>boolean</code> | Whether this branch releases the latest major version. |
 
 ---
 
@@ -1695,6 +1696,18 @@ public readonly project: NodeProject;
 
 ---
 
+##### `branch`<sup>Required</sup> <a name="branch" id="mrpj.components.MajorVersions.property.branch"></a>
+
+```typescript
+public readonly branch: string;
+```
+
+- *Type:* string
+
+The branch this projen configuration is for.
+
+---
+
 ##### `branches`<sup>Required</sup> <a name="branches" id="mrpj.components.MajorVersions.property.branches"></a>
 
 ```typescript
@@ -1707,18 +1720,6 @@ All major version branches, including unsupported ones.
 
 ---
 
-##### `current`<sup>Required</sup> <a name="current" id="mrpj.components.MajorVersions.property.current"></a>
-
-```typescript
-public readonly current: string;
-```
-
-- *Type:* string
-
-The branch of the latest major version.
-
----
-
 ##### `supportedBranches`<sup>Required</sup> <a name="supportedBranches" id="mrpj.components.MajorVersions.property.supportedBranches"></a>
 
 ```typescript
@@ -1728,6 +1729,20 @@ public readonly supportedBranches: string[];
 - *Type:* string[]
 
 The names of all branches that are still released.
+
+---
+
+##### `latest`<sup>Optional</sup> <a name="latest" id="mrpj.components.MajorVersions.property.latest"></a>
+
+```typescript
+public readonly latest: boolean;
+```
+
+- *Type:* boolean
+
+Whether this branch releases the latest major version.
+
+Undefined if this is decided at release time.
 
 ---
 
@@ -7076,7 +7091,7 @@ public readonly majorVersions: MajorVersionsOptions;
 
 Release several major versions from separate branches.
 
-Sets `defaultReleaseBranch`, `majorVersion` and `releaseBranches` from the branches that are still supported.
+Sets `defaultReleaseBranch`, `majorVersion` and `prerelease` from the entry of `branch`.
 
 ---
 
@@ -8924,7 +8939,7 @@ public readonly supportedUntil: string;
 
 The last day this branch is supported, as an ISO 8601 date.
 
-After this day, the branch is no longer released.
+After this day, the default branch no longer releases it on a schedule.
 
 ---
 
@@ -8951,9 +8966,24 @@ const majorVersionsOptions: components.MajorVersionsOptions = { ... }
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| <code><a href="#mrpj.components.MajorVersionsOptions.property.branches">branches</a></code> | <code>{[ key: string ]: mrpj.components.MajorVersionBranch}</code> | All major version branches, including `current`. |
-| <code><a href="#mrpj.components.MajorVersionsOptions.property.current">current</a></code> | <code>string</code> | The branch of the latest major version. |
+| <code><a href="#mrpj.components.MajorVersionsOptions.property.branch">branch</a></code> | <code>string</code> | The branch this projen configuration is for. |
+| <code><a href="#mrpj.components.MajorVersionsOptions.property.branches">branches</a></code> | <code>{[ key: string ]: mrpj.components.MajorVersionBranch}</code> | Major version branches, including `branch`. |
+| <code><a href="#mrpj.components.MajorVersionsOptions.property.latest">latest</a></code> | <code>boolean</code> | Whether this branch releases the latest major version. |
 | <code><a href="#mrpj.components.MajorVersionsOptions.property.skipReleasePattern">skipReleasePattern</a></code> | <code>string</code> | Don't release a scheduled branch when its last commit message matches this regular expression. |
+
+---
+
+##### `branch`<sup>Required</sup> <a name="branch" id="mrpj.components.MajorVersionsOptions.property.branch"></a>
+
+```typescript
+public readonly branch: string;
+```
+
+- *Type:* string
+
+The branch this projen configuration is for.
+
+Every major version branch sets this to its own name, and it becomes the default release branch.
 
 ---
 
@@ -8965,23 +8995,24 @@ public readonly branches: {[ key: string ]: MajorVersionBranch};
 
 - *Type:* {[ key: string ]: mrpj.components.MajorVersionBranch}
 
-All major version branches, including `current`.
+Major version branches, including `branch`.
 
-Older branches are released with the `latest-v<major>` npm dist-tag.
+The default branch needs to list every branch with a `releaseSchedule`, because scheduled workflows only run from the default branch.
 
 ---
 
-##### `current`<sup>Required</sup> <a name="current" id="mrpj.components.MajorVersionsOptions.property.current"></a>
+##### `latest`<sup>Optional</sup> <a name="latest" id="mrpj.components.MajorVersionsOptions.property.latest"></a>
 
 ```typescript
-public readonly current: string;
+public readonly latest: boolean;
 ```
 
-- *Type:* string
+- *Type:* boolean
+- *Default:* decided at release time: the latest major version is released from the repository's default branch
 
-The branch of the latest major version.
+Whether this branch releases the latest major version.
 
-This becomes the default release branch.
+Releases of the latest major version get the `latest` npm dist-tag, all others get `latest-v<major>`.
 
 ---
 
@@ -10500,7 +10531,7 @@ public readonly majorVersions: MajorVersionsOptions;
 
 Release several major versions from separate branches.
 
-Sets `defaultReleaseBranch`, `majorVersion` and `releaseBranches` from the branches that are still supported.
+Sets `defaultReleaseBranch`, `majorVersion` and `prerelease` from the entry of `branch`.
 
 ---
 
@@ -13455,7 +13486,7 @@ public readonly majorVersions: MajorVersionsOptions;
 
 Release several major versions from separate branches.
 
-Sets `defaultReleaseBranch`, `majorVersion` and `releaseBranches` from the branches that are still supported.
+Sets `defaultReleaseBranch`, `majorVersion` and `prerelease` from the entry of `branch`.
 
 ---
 

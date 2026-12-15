@@ -1326,7 +1326,7 @@ export interface ConstructProjectOptions {
   readonly releasableCommitTypes?: Array<string>;
   /**
    * Release several major versions from separate branches.
-   * Sets `defaultReleaseBranch`, `majorVersion` and `releaseBranches` from the branches that are still supported.
+   * Sets `defaultReleaseBranch`, `majorVersion` and `prerelease` from the entry of `branch`.
    * @default - only the default release branch is released
    * @stability stable
    */
