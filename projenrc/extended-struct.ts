@@ -156,6 +156,16 @@ export class ExtendedStruct extends ProjenStruct {
   public exportMapConfig() {
     return this
       .add({
+        name: 'exportMap',
+        optional: true,
+        type: { primitive: PrimitiveType.Boolean },
+        docs: {
+          summary: 'Add an export map to package.json that only allows importing the entrypoint and submodules.',
+          remarks: 'Turn this off to allow deep imports into the package.',
+          default: 'true',
+        },
+      })
+      .add({
         name: 'exportSubmodules',
         optional: true,
         type: { primitive: PrimitiveType.Boolean },
@@ -196,6 +206,23 @@ export class ExtendedStruct extends ProjenStruct {
           summary: 'Release several major versions from separate branches.',
           remarks: 'Sets `defaultReleaseBranch`, `majorVersion` and `releaseBranches` from the branches that are still supported.',
           default: '- only the default release branch is released',
+        },
+      });
+  }
+
+  /**
+   * Options for compiling code examples with jsii-rosetta
+   */
+  public rosettaConfig() {
+    return this
+      .add({
+        name: 'rosettaStrict',
+        optional: true,
+        type: { primitive: PrimitiveType.Boolean },
+        docs: {
+          summary: 'Fail the build when a code example does not compile.',
+          remarks: 'When turned off, code examples are still compiled, but failures are only reported.',
+          default: 'true',
         },
       });
   }

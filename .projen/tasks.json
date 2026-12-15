@@ -295,6 +295,9 @@
       "description": "Runs after successful compilation",
       "steps": [
         {
+          "spawn": "rosetta"
+        },
+        {
           "spawn": "docgen"
         }
       ]
@@ -340,6 +343,15 @@
         }
       ],
       "condition": "git log --oneline -1 | grep -v \"chore(release):\" > /dev/null"
+    },
+    "rosetta": {
+      "name": "rosetta",
+      "description": "Compile code examples with jsii-rosetta",
+      "steps": [
+        {
+          "exec": "jsii-rosetta extract"
+        }
+      ]
     },
     "test": {
       "name": "test",

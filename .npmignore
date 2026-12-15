@@ -38,6 +38,8 @@ images/wordmark-dynamic.svg
 images/wordmark-dynamic.png
 .nvmrc
 .node-version
+.jsii.tabl.json
+/rosetta/
 /.gitattributes
 /.projenrc.ts
 /projenrc

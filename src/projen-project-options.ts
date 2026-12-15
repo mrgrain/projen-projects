@@ -1257,6 +1257,13 @@ export interface ProjenProjectOptions {
    */
   readonly wordmarkOptions?: logo.WordmarkOptions;
   /**
+   * Add an export map to package.json that only allows importing the entrypoint and submodules.
+   * Turn this off to allow deep imports into the package.
+   * @default true
+   * @stability stable
+   */
+  readonly exportMap?: boolean;
+  /**
    * Add submodules to the export map.
    * A submodule is any directory in `srcdir` with an `index.ts` file. Directories named `private` or `internal`, or starting with `_`, are skipped.
    * @default true
@@ -1270,6 +1277,13 @@ export interface ProjenProjectOptions {
    * @stability stable
    */
   readonly additionalExports?: Record<string, any>;
+  /**
+   * Fail the build when a code example does not compile.
+   * When turned off, code examples are still compiled, but failures are only reported.
+   * @default true
+   * @stability stable
+   */
+  readonly rosettaStrict?: boolean;
   /**
    * How dependencies are upgraded.
    * @default DependencyUpgrades.split()
