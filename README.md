@@ -25,12 +25,8 @@ Use `majorVersions` to keep releasing older major versions from their own branch
 List every major version branch and pick the `current` one, which becomes the default release branch:
 
 ```ts
-import { ProjenProject } from 'mrpj';
-
-const project = new ProjenProject({
-  authorName: 'Jane Doe',
-  repo: 'jane/my-project',
-  release: true,
+new ProjenProject({
+  // other project options
   majorVersions: {
     current: 'v5',
     branches: {
@@ -50,5 +46,7 @@ Use `npmDistTags` to point more dist-tags at the latest release from a branch, f
 With trusted publishing, the npm trusted publisher must be allowed to manage dist-tags.
 Go modules are published to the branch of their major version.
 
-Each branch keeps its own projen configuration, because its release workflow runs from that branch.
-The `MajorVersions` component knows all branches and which of them are still supported, so you can build your own per-branch settings on top of it.
+Use the same `majorVersions` configuration on every branch.
+GitHub runs the release workflow from the branch that was pushed to, so each branch needs to generate the release workflows itself.
+
+To add your own settings for each branch, read the branches and which of them are still supported from the `MajorVersions` component.
