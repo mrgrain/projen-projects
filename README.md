@@ -25,8 +25,12 @@ Use `majorVersions` to keep releasing older major versions from their own branch
 List every major version branch and pick the `current` one, which becomes the default release branch:
 
 ```ts
+import { ProjenProject } from 'mrpj';
+
 const project = new ProjenProject({
-  // ...
+  authorName: 'Jane Doe',
+  repo: 'jane/my-project',
+  release: true,
   majorVersions: {
     current: 'v5',
     branches: {
