@@ -1,5 +1,5 @@
-import { Component, github } from 'projen';
-import type { javascript } from 'projen';
+import type { javascript, Task } from 'projen';
+import { Component, github, JsonPatch, release } from 'projen';
 
 /**
  * A branch that releases one major version.
@@ -31,6 +31,18 @@ export interface MajorVersionBranch {
    * @default - supported indefinitely
    */
   readonly supportedUntil?: string;
+
+  /**
+   * Release this branch on a schedule instead of on every push, as a cron expression.
+   *
+   * A scheduled workflow on the default branch tags the next version and pushes the changelog to the branch.
+   * The release workflow then runs for the new tag.
+   * Pushing the tag needs the projen credentials, because tags pushed with `GITHUB_TOKEN` don't start workflows.
+   *
+   * @example '0 5 1,15 * *'
+   * @default - released on every push
+   */
+  readonly releaseSchedule?: string;
 }
 
 /**
@@ -48,6 +60,12 @@ export interface MajorVersionsOptions {
    * Older branches are released with the `latest-v<major>` npm dist-tag.
    */
   readonly branches: Record<string, MajorVersionBranch>;
+
+  /**
+   * Don't release a scheduled branch when its last commit message matches this regular expression.
+   * @default '^chore\\(release\\):'
+   */
+  readonly skipReleasePattern?: string;
 }
 
 /**
@@ -81,6 +99,9 @@ export class MajorVersions extends Component {
    */
   public readonly supportedBranches: string[];
 
+  private readonly skipReleasePattern: string;
+  private readonly releaseFromTagTask?: Task;
+
   public constructor(public readonly project: javascript.NodeProject, options: MajorVersionsOptions) {
     super(project);
 
@@ -91,18 +112,155 @@ export class MajorVersions extends Component {
     this.current = options.current;
     this.branches = options.branches;
     this.supportedBranches = MajorVersions.supportedBranchesOf(options);
+    this.skipReleasePattern = options.skipReleasePattern ?? '^chore\\(release\\):';
+
+    const projectRelease = project.release;
+    const scheduled = this.supportedBranches.filter(branch => this.branches[branch].releaseSchedule);
+    if (projectRelease && scheduled.length > 0) {
+      this.releaseFromTagTask = this.addReleaseFromTagTask(projectRelease.artifactsDirectory);
+      for (const branch of scheduled) {
+        this.addAutoTagWorkflow(projectRelease, branch);
+      }
+    }
   }
 
   public preSynthesize(): void {
     for (const branch of this.supportedBranches) {
-      const workflow = github.GitHub.of(this.project)?.tryFindWorkflow(branch === this.current ? 'release' : `release-${branch}`);
+      const workflow = this.releaseWorkflow(branch);
       if (!workflow) {
         continue;
       }
 
       this.addNpmDistTags(workflow, this.branches[branch].npmDistTags ?? []);
       this.setGoBranch(workflow, branch);
+
+      if (this.branches[branch].releaseSchedule) {
+        this.releaseFromTag(workflow, branch);
+      }
     }
+  }
+
+  private releaseWorkflow(branch: string): github.GithubWorkflow | undefined {
+    return github.GitHub.of(this.project)?.tryFindWorkflow(branch === this.current ? 'release' : `release-${branch}`);
+  }
+
+  /**
+   * A scheduled workflow that bumps the version of a branch, pushes the changelog commit and tags it.
+   * The workflow only runs from the default branch, but checks out the release branch.
+   */
+  private addAutoTagWorkflow(projectRelease: release.Release, branch: string) {
+    const gh = github.GitHub.of(this.project);
+    const bump = this.project.tasks.tryFind('bump');
+    const { majorVersion, prerelease, releaseSchedule } = this.branches[branch];
+    if (!gh || !bump || !releaseSchedule) {
+      return;
+    }
+
+    const artifacts = projectRelease.artifactsDirectory;
+    const tagRelease = projectRelease.publisher.publishToGit({
+      changelogFile: `${artifacts}/changelog.md`,
+      versionFile: `${artifacts}/version.txt`,
+      releaseTagFile: `${artifacts}/releasetag.txt`,
+      projectChangelogFile: 'CHANGELOG.md',
+      gitBranch: branch,
+    });
+
+    const credentials = gh.projenCredentials;
+    const shouldRelease = "steps.last_commit.outputs.skip != 'true'";
+    const workflow = gh.addWorkflow(`auto-tag-${branch}`);
+    workflow.on({
+      schedule: [{ cron: releaseSchedule }],
+      workflowDispatch: {},
+    });
+    workflow.addJob('tag', {
+      name: `Tag the next ${branch} release`,
+      runsOn: ['ubuntu-latest'],
+      environment: credentials.environment,
+      permissions: { contents: github.workflows.JobPermission.READ },
+      env: { CI: 'true' },
+      steps: [
+        ...credentials.setupSteps,
+        github.WorkflowSteps.checkout({
+          with: { ref: branch, fetchDepth: 0, token: credentials.tokenRef },
+        }),
+        github.WorkflowSteps.setupGitIdentity({
+          gitIdentity: { name: 'github-actions[bot]', email: '41898282+github-actions[bot]@users.noreply.github.com' },
+        }),
+        ...this.project.renderWorkflowSetup(),
+        {
+          name: 'Check last commit',
+          id: 'last_commit',
+          env: { SKIP_RELEASE_PATTERN: this.skipReleasePattern },
+          run: 'if git log -1 --format=%s | grep -qE "$SKIP_RELEASE_PATTERN"; then echo "skip=true" >> $GITHUB_OUTPUT; fi',
+        },
+        {
+          name: 'Bump version',
+          if: shouldRelease,
+          env: {
+            MAJOR: majorVersion.toString(),
+            ...(prerelease ? { PRERELEASE: prerelease } : {}),
+          },
+          run: this.project.runTaskCommand(bump),
+        },
+        {
+          name: 'Push changelog and tag',
+          if: shouldRelease,
+          run: this.project.runTaskCommand(tagRelease),
+        },
+      ],
+    });
+  }
+
+  /**
+   * Run the release workflow of a branch for its version tags instead of for pushes.
+   * The version is taken from the tag, because the tag already exists when the workflow runs.
+   */
+  private releaseFromTag(workflow: github.GithubWorkflow, branch: string) {
+    const job = workflow.getJob('release');
+    const task = this.releaseFromTagTask;
+    if (!job || !('steps' in job) || !task) {
+      return;
+    }
+
+    const releaseTask = ['main', 'master'].includes(branch) ? 'release' : `release:${branch}`;
+    workflow.file?.patch(JsonPatch.replace('/on', {
+      push: { tags: [`v${this.branches[branch].majorVersion}.*`] },
+    }));
+    workflow.updateJob('release', {
+      ...job,
+      steps: job.steps
+        // the tag that started the workflow always exists
+        .filter(step => step.id !== 'check_tag_exists')
+        .map(step => {
+          if (step.run === `npx projen ${releaseTask}`) {
+            return { ...step, env: { ...step.env, RELEASE_TAG: '${{ github.ref_name }}' }, run: this.project.runTaskCommand(task) };
+          }
+          if (step.id === 'git_remote') {
+            // annotated tags need to be resolved to their commit
+            return { ...step, run: 'echo "latest_commit=$(git ls-remote origin "$GITHUB_REF^{}" | cut -f1)" >> $GITHUB_OUTPUT\ncat $GITHUB_OUTPUT' };
+          }
+          return step;
+        }),
+    });
+  }
+
+  private addReleaseFromTagTask(artifacts: string): Task {
+    const task = this.project.addTask('release:tag', {
+      description: 'Prepare a release for the version tag in $RELEASE_TAG',
+    });
+    task.exec(`rm -fr ${artifacts}`);
+    task.exec(`mkdir -p ${artifacts}`);
+    task.exec(`echo "\${RELEASE_TAG#v}" > ${artifacts}/version.txt`);
+    task.exec(`echo "$RELEASE_TAG" > ${artifacts}/releasetag.txt`);
+    task.exec(`git tag -l --format='%(contents)' "$RELEASE_TAG" > ${artifacts}/changelog.md`);
+    task.exec('npm pkg set version="${RELEASE_TAG#v}"');
+    task.spawn(this.project.buildTask);
+    const unbump = this.project.tasks.tryFind('unbump');
+    if (unbump) {
+      task.spawn(unbump);
+    }
+    task.exec(release.Release.ANTI_TAMPER_CMD);
+    return task;
   }
 
   private addNpmDistTags(workflow: github.GithubWorkflow, tags: string[]) {
