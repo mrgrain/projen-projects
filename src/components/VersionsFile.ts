@@ -33,7 +33,7 @@ export class VersionsFile extends Component {
    * Columns are shown after the major version, in the order they are added.
    *
    * @param heading the column heading
-   * @param values the cell for each branch, by branch name, shown as written
+   * @param values the cell for each branch, by branch name, shown as written. Use `\n` or `<br>` for a line break.
    */
   public addColumn(heading: string, values: Record<string, string>) {
     this.columns.push({ heading, values });
@@ -56,7 +56,8 @@ export class VersionsFile extends Component {
     const header = ['Version', ...this.columns.map(c => c.heading), 'Support'];
     const rows = branches.map(([branch, info]) => [
       `v${info.majorVersion}`,
-      ...this.columns.map(c => c.values[branch] ?? ''),
+      // Markdown table cells can't contain line breaks
+      ...this.columns.map(c => (c.values[branch] ?? '').replace(/\r?\n/g, '<br>')),
       support(this.majorVersions.supportedBranches.includes(branch), info.supportedUntil),
     ]);
 
@@ -65,9 +66,7 @@ export class VersionsFile extends Component {
       '',
       'Only the latest release of each major version is supported.',
       '',
-      tableRow(header),
-      tableRow(header.map(() => '---')),
-      ...rows.map(tableRow),
+      ...table(header, rows),
       ...this.content.flatMap(markdown => ['', ...markdown.split('\n')]),
     ]) {
       this.file.addLine(line);
@@ -76,15 +75,30 @@ export class VersionsFile extends Component {
 }
 
 function support(supported: boolean, supportedUntil?: string): string {
-  if (!supported) {
-    return `:x: Ended on ${supportedUntil}`;
-  }
   if (!supportedUntil) {
     return ':white_check_mark: Supported';
   }
-  return `:white_check_mark: Until ${supportedUntil}`;
+  const date = formatDate(supportedUntil);
+  return supported ? `:white_check_mark: Until ${date}` : `:x: Ended on ${date}`;
 }
 
-function tableRow(cells: string[]): string {
-  return `| ${cells.join(' | ')} |`;
+/**
+ * A date like `21 November 2021`.
+ */
+function formatDate(isoDate: string): string {
+  return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+    .format(new Date(isoDate));
+}
+
+/**
+ * A Markdown table with every column padded to its widest cell, so it also reads well as plain text.
+ */
+function table(header: string[], rows: string[][]): string[] {
+  const widths = header.map((cell, i) => Math.max(cell.length, 3, ...rows.map(row => row[i].length)));
+  const line = (cells: string[]) => `| ${cells.map((cell, i) => cell.padEnd(widths[i])).join(' | ')} |`;
+  return [
+    line(header),
+    line(widths.map(width => '-'.repeat(width))),
+    ...rows.map(line),
+  ];
 }
