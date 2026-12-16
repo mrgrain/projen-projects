@@ -6152,6 +6152,7 @@ const constructProjectOptions: ConstructProjectOptions = { ... }
 | <code><a href="#mrpj.ConstructProjectOptions.property.repository">repository</a></code> | <code>string</code> | The repository is the location where the actual code for your package lives. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.repositoryDirectory">repositoryDirectory</a></code> | <code>string</code> | If the package.json for your package is not in the root directory (for example if it is part of a monorepo), you can specify the directory in which it lives. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.rootdir">rootdir</a></code> | <code>string</code> | *No description.* |
+| <code><a href="#mrpj.ConstructProjectOptions.property.rosettaExampleDependencies">rosettaExampleDependencies</a></code> | <code>{[ key: string ]: string}</code> | More packages that code examples can import, with their version ranges. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.rosettaStrict">rosettaStrict</a></code> | <code>boolean</code> | Fail the build when a code example does not compile. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.runner">runner</a></code> | <code>projen.typescript.TypeScriptRunner</code> | The TypeScript runner to use for executing TypeScript files. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.scopedPackagesOptions">scopedPackagesOptions</a></code> | <code>projen.javascript.ScopedPackagesOptions[]</code> | Options for privately hosted scoped packages. |
@@ -8591,6 +8592,21 @@ public readonly rootdir: string;
 
 ---
 
+##### `rosettaExampleDependencies`<sup>Optional</sup> <a name="rosettaExampleDependencies" id="mrpj.ConstructProjectOptions.property.rosettaExampleDependencies"></a>
+
+```typescript
+public readonly rosettaExampleDependencies: {[ key: string ]: string};
+```
+
+- *Type:* {[ key: string ]: string}
+- *Default:* no more packages
+
+More packages that code examples can import, with their version ranges.
+
+Examples can always import the package itself and its dependencies and peer dependencies. Add packages that only the examples use, for example `@types/node`.
+
+---
+
 ##### `rosettaStrict`<sup>Optional</sup> <a name="rosettaStrict" id="mrpj.ConstructProjectOptions.property.rosettaStrict"></a>
 
 ```typescript
@@ -9957,6 +9973,7 @@ const projenProjectOptions: ProjenProjectOptions = { ... }
 | <code><a href="#mrpj.ProjenProjectOptions.property.repository">repository</a></code> | <code>string</code> | The repository is the location where the actual code for your package lives. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.repositoryDirectory">repositoryDirectory</a></code> | <code>string</code> | If the package.json for your package is not in the root directory (for example if it is part of a monorepo), you can specify the directory in which it lives. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.rootdir">rootdir</a></code> | <code>string</code> | *No description.* |
+| <code><a href="#mrpj.ProjenProjectOptions.property.rosettaExampleDependencies">rosettaExampleDependencies</a></code> | <code>{[ key: string ]: string}</code> | More packages that code examples can import, with their version ranges. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.rosettaStrict">rosettaStrict</a></code> | <code>boolean</code> | Fail the build when a code example does not compile. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.runner">runner</a></code> | <code>projen.typescript.TypeScriptRunner</code> | The TypeScript runner to use for executing TypeScript files. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.scopedPackagesOptions">scopedPackagesOptions</a></code> | <code>projen.javascript.ScopedPackagesOptions[]</code> | Options for privately hosted scoped packages. |
@@ -12198,6 +12215,21 @@ public readonly rootdir: string;
 
 - *Type:* string
 - *Default:* "."
+
+---
+
+##### `rosettaExampleDependencies`<sup>Optional</sup> <a name="rosettaExampleDependencies" id="mrpj.ProjenProjectOptions.property.rosettaExampleDependencies"></a>
+
+```typescript
+public readonly rosettaExampleDependencies: {[ key: string ]: string};
+```
+
+- *Type:* {[ key: string ]: string}
+- *Default:* no more packages
+
+More packages that code examples can import, with their version ranges.
+
+Examples can always import the package itself and its dependencies and peer dependencies. Add packages that only the examples use, for example `@types/node`.
 
 ---
 

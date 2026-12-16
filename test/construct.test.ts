@@ -45,6 +45,17 @@ test('can turn off strict mode for code examples', () => {
   expect(Testing.snapshot(project).files['package.json'].jsiiRosetta).toEqual({ strict: false });
 });
 
+test('can add packages for code examples', () => {
+  const project = new ConstructProject({
+    authorName: 'Test Author',
+    repo: 'mrgrain/test',
+    cdkVersion: '2.1.0',
+    rosettaExampleDependencies: { '@types/node': '^20' },
+  });
+
+  expect(Testing.snapshot(project).files['package.json'].jsiiRosetta.exampleDependencies).toEqual({ '@types/node': '^20' });
+});
+
 test('publishes to PyPI and NuGet with trusted publishing', () => {
   const project = new ConstructProject({
     authorName: 'Test Author',

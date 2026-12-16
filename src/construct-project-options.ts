@@ -1413,6 +1413,13 @@ export interface ConstructProjectOptions {
    */
   readonly rosettaStrict?: boolean;
   /**
+   * More packages that code examples can import, with their version ranges.
+   * Examples can always import the package itself and its dependencies and peer dependencies. Add packages that only the examples use, for example `@types/node`.
+   * @default - no more packages
+   * @stability stable
+   */
+  readonly rosettaExampleDependencies?: Record<string, string>;
+  /**
    * How dependencies are upgraded.
    * @default DependencyUpgrades.split()
    * @stability stable
