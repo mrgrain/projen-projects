@@ -162,7 +162,7 @@ export class ExtendedStruct extends ProjenStruct {
         docs: {
           summary: 'Also build and test pull requests against the latest versions of all peer dependencies.',
           remarks: 'Catches new releases of peer dependencies that break the project, because users can install any version in the peer dependency range.',
-          default: 'true',
+          default: 'false',
         },
       });
   }

@@ -8476,7 +8476,7 @@ public readonly testLatestPeerDependencies: boolean;
 ```
 
 - *Type:* boolean
-- *Default:* true
+- *Default:* false
 
 Also build and test pull requests against the latest versions of all peer dependencies.
 
@@ -11933,7 +11933,7 @@ public readonly testLatestPeerDependencies: boolean;
 ```
 
 - *Type:* boolean
-- *Default:* true
+- *Default:* false
 
 Also build and test pull requests against the latest versions of all peer dependencies.
 
@@ -14819,7 +14819,7 @@ public readonly testLatestPeerDependencies: boolean;
 ```
 
 - *Type:* boolean
-- *Default:* true
+- *Default:* false
 
 Also build and test pull requests against the latest versions of all peer dependencies.
 

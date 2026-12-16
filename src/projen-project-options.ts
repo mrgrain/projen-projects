@@ -1280,7 +1280,7 @@ export interface ProjenProjectOptions {
   /**
    * Also build and test pull requests against the latest versions of all peer dependencies.
    * Catches new releases of peer dependencies that break the project, because users can install any version in the peer dependency range.
-   * @default true
+   * @default false
    * @stability stable
    */
   readonly testLatestPeerDependencies?: boolean;

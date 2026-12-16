@@ -71,11 +71,12 @@ test('does not publish the API reference', () => {
   expect(Testing.synth(project)['.npmignore'].split('\n')).toContain('/API.md');
 });
 
-test('tests against the latest peer dependencies', () => {
+test('can test against the latest peer dependencies', () => {
   const project = new ConstructProject({
     authorName: 'Test Author',
     repo: 'mrgrain/test',
     cdkVersion: '2.1.0',
+    testLatestPeerDependencies: true,
   });
 
   const job = parse(Testing.synth(project)['.github/workflows/build.yml']).jobs['test-latest-peer-deps'];
@@ -85,12 +86,11 @@ test('tests against the latest peer dependencies', () => {
   expect(commands).toContain('npx projen test');
 });
 
-test('can turn off testing against the latest peer dependencies', () => {
+test('does not test against the latest peer dependencies by default', () => {
   const project = new ConstructProject({
     authorName: 'Test Author',
     repo: 'mrgrain/test',
     cdkVersion: '2.1.0',
-    testLatestPeerDependencies: false,
   });
 
   expect(parse(Testing.synth(project)['.github/workflows/build.yml']).jobs).not.toHaveProperty(['test-latest-peer-deps']);

@@ -40,7 +40,7 @@ class LatestPeerDependencies extends Component {
 }
 
 export const featureMiddleware: FeatureMiddleware<javascript.NodeProject, LatestPeerDependenciesTrait> = (project, options) => {
-  if (options.testLatestPeerDependencies ?? true) {
+  if (options.testLatestPeerDependencies ?? false) {
     new LatestPeerDependencies(project, options.workflowNodeVersion);
   }
 
