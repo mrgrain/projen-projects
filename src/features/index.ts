@@ -6,6 +6,7 @@ export { makeMiddleware as defaultOptions } from './default-options';
 export { makeMiddleware as exportMap } from './export-map';
 export { featureMiddleware as logo } from './logo';
 export { featureMiddleware as nodeVersion } from './node-version';
+export { featureMiddleware as latestPeerDependencies } from './latest-peer-deps';
 export { optionsMiddleware as majorVersions, featureMiddleware as ensureMajorVersions } from './major-versions';
 export { featureMiddleware as rosetta } from './rosetta';
 export { makeMiddleware as packageInfo } from './package-info';

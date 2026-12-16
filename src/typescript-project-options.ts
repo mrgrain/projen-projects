@@ -1212,6 +1212,13 @@ export interface TypeScriptProjectOptions {
    */
   readonly additionalExports?: Record<string, any>;
   /**
+   * Also build and test pull requests against the latest versions of all peer dependencies.
+   * Catches new releases of peer dependencies that break the project, because users can install any version in the peer dependency range.
+   * @default true
+   * @stability stable
+   */
+  readonly testLatestPeerDependencies?: boolean;
+  /**
    * How dependencies are upgraded.
    * @default DependencyUpgrades.split()
    * @stability stable
