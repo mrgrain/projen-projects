@@ -1,5 +1,5 @@
 import type { javascript, Task } from 'projen';
-import { awscdk, Component, github, JsonPatch, release } from 'projen';
+import { Component, github, JsonPatch, release } from 'projen';
 import { VersionsFile } from './VersionsFile';
 
 /**
@@ -44,22 +44,6 @@ export interface MajorVersionBranch {
    * @default - released on every push
    */
   readonly releaseSchedule?: string;
-
-  /**
-   * The minimum Node.js version of this major version.
-   * Sets `minNodeVersion` on the branch of this configuration, and is shown in `VERSIONS.md`.
-   * @example '20.0.0'
-   * @default - the `minNodeVersion` project option
-   */
-  readonly minNodeVersion?: string;
-
-  /**
-   * The minimum AWS CDK version of this major version, for construct projects only.
-   * Sets `cdkVersion` on the branch of this configuration, and is shown in `VERSIONS.md`.
-   * @example '2.51.0'
-   * @default - the `cdkVersion` project option
-   */
-  readonly cdkVersion?: string;
 }
 
 /**
@@ -94,7 +78,8 @@ export interface MajorVersionsOptions {
   readonly skipReleasePattern?: string;
 
   /**
-   * Add a `VERSIONS.md` file that lists all major versions, their Node.js and AWS CDK versions, npm dist-tags and support status.
+   * Add a `VERSIONS.md` file that lists all major versions and how long they are supported.
+   * Use `VersionsFile.of(project)` to add more columns.
    * @default false
    */
   readonly versionsFile?: boolean;
@@ -146,11 +131,6 @@ export class MajorVersions extends Component {
     if (!options.branches[options.branch]) {
       throw new Error(`Branch must be one of the branches. Got: ${options.branch}. Available: ${Object.keys(options.branches).sort().join(', ')}`);
     }
-    const isConstructProject = project instanceof awscdk.AwsCdkConstructLibrary;
-    const withCdkVersion = Object.keys(options.branches).filter(branch => options.branches[branch].cdkVersion);
-    if (!isConstructProject && withCdkVersion.length > 0) {
-      throw new Error(`cdkVersion can only be set for construct projects. Got it for: ${withCdkVersion.sort().join(', ')}`);
-    }
 
     this.branch = options.branch;
     this.latest = options.latest;
@@ -159,7 +139,7 @@ export class MajorVersions extends Component {
     this.skipReleasePattern = options.skipReleasePattern ?? '^chore\\(release\\):';
 
     if (options.versionsFile) {
-      new VersionsFile(project, this, isConstructProject);
+      new VersionsFile(project, this);
     }
 
     const projectRelease = project.release;

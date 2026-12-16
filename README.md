@@ -51,25 +51,24 @@ Go modules are published to the branch of their major version.
 
 #### Supported versions
 
-Use `minNodeVersion` and, for construct projects, `cdkVersion` to record the versions each major version works with.
-The entry of `branch` sets these project options, unless the project sets them itself.
-Set `versionsFile` to add a `VERSIONS.md` file that lists all major versions with these versions, their npm dist-tags and how long they are supported:
+Set `versionsFile` to add a `VERSIONS.md` file that lists all major versions and how long they are supported.
+Use `VersionsFile.of(project)` to add more columns, for example the AWS CDK version each major version works with:
 
 ```ts
-new ConstructProject({
+const project = new ConstructProject({
   // other project options
   majorVersions: {
     branch: 'v5',
     versionsFile: true,
     branches: {
-      v5: { majorVersion: 5, minNodeVersion: '20.0.0', cdkVersion: '2.51.0' },
-      v4: { majorVersion: 4, minNodeVersion: '14.0.0', cdkVersion: '2.12.0', supportedUntil: '2026-12-01' },
+      v5: { majorVersion: 5 },
+      v4: { majorVersion: 4, supportedUntil: '2026-12-01' },
     },
   },
 });
-```
 
-The table shows the same version ranges projen writes into `package.json`, for example `>= 20.0.0` for Node.js and `^2.51.0` for the AWS CDK.
+components.VersionsFile.of(project)?.addColumn('AWS CDK', { v5: '^2.51.0', v4: '^2.12.0' });
+```
 
 #### Scheduled releases
 

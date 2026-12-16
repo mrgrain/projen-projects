@@ -20,8 +20,6 @@ export const optionsMiddleware: OptionsMiddleware<MajorVersionsTrait> = (options
     defaultReleaseBranch: branch,
     majorVersion: branches[branch]?.majorVersion,
     prerelease: branches[branch]?.prerelease,
-    minNodeVersion: branches[branch]?.minNodeVersion,
-    cdkVersion: branches[branch]?.cdkVersion,
   }, options);
 };
 

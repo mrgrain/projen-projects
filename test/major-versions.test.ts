@@ -1,7 +1,6 @@
 import { Testing } from 'projen';
 import { parse } from 'yaml';
-import type { components } from '../src';
-import { ConstructProject, TypeScriptProject } from '../src';
+import { ConstructProject, TypeScriptProject, components } from '../src';
 
 const BRANCHES: Record<string, components.MajorVersionBranch> = {
   v3: { majorVersion: 3, npmDistTags: ['next-gen'] },
@@ -69,52 +68,47 @@ test('publishes Go modules to the branch of the major version', () => {
   expect(step(workflow(files, 'release').jobs.release_golang, 'Release').env.GIT_BRANCH).toBe('v2');
 });
 
-describe('per-branch settings', () => {
-  function construct(majorVersions: Partial<components.MajorVersionsOptions>, cdkVersion?: string) {
-    return Testing.synth(new ConstructProject({
+describe('VERSIONS.md', () => {
+  function versions(columns = false) {
+    const project = new TypeScriptProject({
       authorName: 'Test Author',
       repo: 'mrgrain/test',
       release: true,
-      cdkVersion,
       majorVersions: {
         branch: 'v3',
+        versionsFile: true,
         branches: {
-          v3: { majorVersion: 3, cdkVersion: '2.100.0', minNodeVersion: '20.0.0', npmDistTags: ['cdk-v2'] },
-          v2: { majorVersion: 2, cdkVersion: '2.1.0', minNodeVersion: '18.0.0', supportedUntil: '2999-01-01' },
-          v1: { majorVersion: 1, minNodeVersion: '14.0.0', supportedUntil: '2000-01-01' },
+          v3: { majorVersion: 3 },
+          v2: { majorVersion: 2, supportedUntil: '2999-01-01' },
+          v1: { majorVersion: 1, supportedUntil: '2000-01-01' },
         },
-        ...majorVersions,
       },
-    }));
+    });
+    if (columns) {
+      components.VersionsFile.of(project)?.addColumn('Node.js', { v3: '>= 20.0.0', v2: '>= 18.0.0' });
+    }
+    return Testing.synth(project)['VERSIONS.md'].split('\n');
   }
 
-  test('sets the project options from the entry of this branch', () => {
-    const pkg = construct({ branch: 'v2' })['package.json'];
+  test('lists the major versions and their support', () => {
+    const lines = versions();
 
-    expect(pkg.engines.node).toBe('>= 18.0.0');
-    expect(pkg.peerDependencies['aws-cdk-lib']).toBe('^2.1.0');
+    expect(lines).toContain('| Version | Support |');
+    expect(lines).toContain('| v3 | :white_check_mark: Supported |');
+    expect(lines).toContain('| v2 | :white_check_mark: Until 2999-01-01 |');
+    expect(lines).toContain('| v1 | :x: Ended on 2000-01-01 |');
   });
 
-  test('project options win over the entry of this branch', () => {
-    expect(construct({}, '2.200.0')['package.json'].peerDependencies['aws-cdk-lib']).toBe('^2.200.0');
+  test('can add columns', () => {
+    const lines = versions(true);
+
+    expect(lines).toContain('| Version | Node.js | Support |');
+    expect(lines).toContain('| v3 | >= 20.0.0 | :white_check_mark: Supported |');
+    expect(lines).toContain('| v1 |  | :x: Ended on 2000-01-01 |');
   });
 
-  test('lists the major versions in VERSIONS.md', () => {
-    const lines = construct({ versionsFile: true })['VERSIONS.md'].split('\n');
-
-    expect(lines).toContain('| Version | AWS CDK | Node.js | npm dist-tags | Support |');
-    expect(lines).toContain('| v3 | ^2.100.0 | >= 20.0.0 | `latest`, `cdk-v2` | :white_check_mark: Supported |');
-    expect(lines).toContain('| v2 | ^2.1.0 | >= 18.0.0 | `latest-v2` | :white_check_mark: Until 2999-01-01 |');
-    expect(lines).toContain('| v1 |  | >= 14.0.0 | `latest-v1` | :x: Ended on 2000-01-01 |');
-  });
-
-  test('does not add VERSIONS.md by default', () => {
-    expect(construct({})).not.toHaveProperty(['VERSIONS.md']);
-  });
-
-  test('cdkVersion is only allowed for construct projects', () => {
-    expect(() => synth({ branches: { v3: { majorVersion: 3, cdkVersion: '2.1.0' } } }))
-      .toThrow('cdkVersion can only be set for construct projects. Got it for: v3');
+  test('is not added by default', () => {
+    expect(synth({})).not.toHaveProperty(['VERSIONS.md']);
   });
 });
 
