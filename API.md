@@ -5562,6 +5562,8 @@ the column heading.
 
 the cell for each branch, by branch name, shown as written.
 
+Use `\n` or `<br>` for a line break.
+
 ---
 
 ##### `addContent` <a name="addContent" id="mrpj.components.VersionsFile.addContent"></a>

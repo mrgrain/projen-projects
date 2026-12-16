@@ -84,7 +84,7 @@ describe('VERSIONS.md', () => {
       },
     });
     if (columns) {
-      components.VersionsFile.of(project)?.addColumn('Node.js', { v3: '>= 20.0.0', v2: '>= 18.0.0' });
+      components.VersionsFile.of(project)?.addColumn('Node.js', { v3: 'lts/-2\n(currently >= 22)', v2: '>= 18.0.0' });
     }
     return Testing.snapshot(project).files['VERSIONS.md'].split('\n');
   }
@@ -92,18 +92,21 @@ describe('VERSIONS.md', () => {
   test('lists the major versions and their support', () => {
     const lines = versions();
 
-    expect(lines).toContain('| Version | Support |');
-    expect(lines).toContain('| v3 | :white_check_mark: Supported |');
-    expect(lines).toContain('| v2 | :white_check_mark: Until 2999-01-01 |');
-    expect(lines).toContain('| v1 | :x: Ended on 2000-01-01 |');
+    expect(lines.slice(lines.indexOf('') + 3)).toEqual([
+      '| Version | Support                                 |',
+      '| ------- | --------------------------------------- |',
+      '| v3      | :white_check_mark: Supported            |',
+      '| v2      | :white_check_mark: Until 1 January 2999 |',
+      '| v1      | :x: Ended on 1 January 2000             |',
+    ]);
   });
 
   test('can add columns', () => {
     const lines = versions(true);
 
-    expect(lines).toContain('| Version | Node.js | Support |');
-    expect(lines).toContain('| v3 | >= 20.0.0 | :white_check_mark: Supported |');
-    expect(lines).toContain('| v1 |  | :x: Ended on 2000-01-01 |');
+    expect(lines).toContain('| Version | Node.js                     | Support                                 |');
+    expect(lines).toContain('| v3      | lts/-2<br>(currently >= 22) | :white_check_mark: Supported            |');
+    expect(lines).toContain('| v1      |                             | :x: Ended on 1 January 2000             |');
   });
 
   test('can add content after the table', () => {
@@ -115,7 +118,7 @@ describe('VERSIONS.md', () => {
     components.VersionsFile.of(project)?.addContent('## Tags on npm\n\nUse `latest`.');
 
     const lines = Testing.snapshot(project).files['VERSIONS.md'].split('\n');
-    expect(lines.slice(lines.indexOf('| v3 | :white_check_mark: Supported |') + 1)).toEqual(['', '## Tags on npm', '', 'Use `latest`.']);
+    expect(lines.slice(lines.indexOf('| v3      | :white_check_mark: Supported |') + 1)).toEqual(['', '## Tags on npm', '', 'Use `latest`.']);
   });
 
   test('is not added by default', () => {
