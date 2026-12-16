@@ -122,6 +122,26 @@ test('can add additional exports', () => {
   expect(synthSnapshot(project)['package.json'].exports).toHaveProperty(['./cli'], './lib/cli.js');
 });
 
+test('formats code with eslint in VS Code', () => {
+  const files = synthSnapshot(new TypeScriptProject({
+    authorName: 'Test Author',
+    repo: 'mrgrain/test',
+  }));
+
+  expect(files['.vscode/extensions.json'].recommendations).toEqual(['dbaeumer.vscode-eslint', 'orta.vscode-jest']);
+  expect(files['.vscode/settings.json']['[typescript]']['editor.defaultFormatter']).toBe('dbaeumer.vscode-eslint');
+});
+
+test('can turn off VS Code settings', () => {
+  const files = synthSnapshot(new TypeScriptProject({
+    authorName: 'Test Author',
+    repo: 'mrgrain/test',
+    vscode: false,
+  }));
+
+  expect(files).not.toHaveProperty(['.vscode/settings.json']);
+});
+
 test('does not allow console output outside of tests and projen scripts', () => {
   const project = new TypeScriptProject({
     authorName: 'Test Author',
