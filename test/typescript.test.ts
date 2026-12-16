@@ -45,10 +45,26 @@ test('does not have a projen peer dep', () => {
   expect(Testing.snapshot(project).files['package.json'].peerDependencies?.projen).toBeUndefined();
 });
 
-test('auto-approves dependabot PRs', () => {
+test('Kodiak approves pull requests from the automation and dependabot, or with a label', () => {
   const project = new TypeScriptProject({
     authorName: 'Test Author',
     repo: 'mrgrain/test',
+    automationAppName: 'my-app',
+  });
+
+  const { files } = Testing.snapshot(project);
+  expect(files['.kodiak.toml'].approve).toEqual({
+    auto_approve_usernames: ['my-app', 'dependabot'],
+    auto_approve_labels: ['auto-approve'],
+  });
+  expect(files).not.toHaveProperty(['.github/workflows/auto-approve.yml']);
+});
+
+test('approves pull requests with a workflow without Kodiak', () => {
+  const project = new TypeScriptProject({
+    authorName: 'Test Author',
+    repo: 'mrgrain/test',
+    githubOptions: { kodiak: false },
   });
 
   expect(Testing.snapshot(project).files['.github/workflows/auto-approve.yml'].jobs.approve.if).toContain("github.event.pull_request.user.login == 'dependabot[bot]'");

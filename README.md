@@ -19,6 +19,21 @@ projen new --from mrpj ts
 
 ## Features
 
+### Pull request approvals
+
+Pull requests from the automation app (`automationAppName`) and from Dependabot are approved automatically, so dependency upgrades can be merged without waiting for a review.
+The repo owner can get their own pull request approved by adding the `auto-approve` label.
+Set `ownerCanSelfApprovePRs` to `false` to always require a review for the owner's pull requests.
+
+By default, Kodiak merges pull requests and also approves them.
+Kodiak approves a pull request if it is opened by one of the automation users, or if it has the `auto-approve` label.
+Kodiak can't require both, so any pull request with the label is approved, not only the owner's.
+Only users with triage or write access to the repository can add labels, so in practice this means maintainers.
+Dependency upgrade pull requests also get the label, which covers upgrades opened with a personal access token instead of an app.
+
+Without Kodiak (`githubOptions: { kodiak: false }`), projen's `auto-approve` workflow approves pull requests instead.
+It only approves pull requests that have the label and are opened by one of the allowed users, including the owner.
+
 ### Major versions
 
 Use `majorVersions` to keep releasing older major versions from their own branches.

@@ -6,6 +6,7 @@ import type { FeatureMiddleware, OptionsMiddleware } from '../utils';
 import { deepMerge, ifSet, noEmpties } from '../utils';
 
 export interface AutomationOptionsTrait extends RepoInfoTrait {
+  readonly githubOptions?: github.GitHubOptions;
   readonly automationAppName?: string;
   readonly automationEnvironment?: string;
   readonly ownerCanSelfApprovePRs?: boolean;
@@ -13,8 +14,42 @@ export interface AutomationOptionsTrait extends RepoInfoTrait {
   readonly releasableCommitTypes?: string[];
 }
 
+/**
+ * The label that gets a pull request approved by Kodiak, if Kodiak approves pull requests.
+ */
+export function kodiakAutoApproveLabel(options: Pick<AutomationOptionsTrait, 'githubOptions' | 'ownerCanSelfApprovePRs'>): string | undefined {
+  const kodiak = options.githubOptions?.kodiak ?? true;
+  return ifSet(kodiak && (options.ownerCanSelfApprovePRs ?? true), AUTO_APPROVE_LABEL);
+}
+
+const AUTO_APPROVE_LABEL = 'auto-approve';
+
 export const optionsMiddleware: OptionsMiddleware<AutomationOptionsTrait> = (options) => {
   const automationEnvironment = options.automationEnvironment ?? 'automation';
+  const kodiak = options.githubOptions?.kodiak ?? true;
+
+  // Kodiak approves pull requests itself, the auto-approve workflow is only needed without it
+  const approval = kodiak ? {
+    githubOptions: {
+      kodiakOptions: {
+        approve: {
+          // Kodiak expects bot users without the [bot] suffix
+          autoApproveUsernames: noEmpties([options.automationAppName, 'dependabot']),
+        },
+      },
+    },
+  } : {
+    autoApproveUpgrades: true,
+    autoApproveOptions: {
+      label: AUTO_APPROVE_LABEL,
+      allowedUsernames: noEmpties([
+        ifSet(options.automationAppName, `${options.automationAppName}[bot]`),
+        'dependabot[bot]',
+        ifSet(options.ownerCanSelfApprovePRs ?? true, githubUser(options)),
+      ]),
+    },
+  };
+
   return deepMerge({
     automationEnvironment,
     buildWorkflowOptions: {
@@ -43,18 +78,23 @@ export const optionsMiddleware: OptionsMiddleware<AutomationOptionsTrait> = (opt
         },
       },
     },
-    autoApproveUpgrades: true,
-    autoApproveOptions: {
-      allowedUsernames: noEmpties([
-        ifSet(options.automationAppName, `${options.automationAppName}[bot]`),
-        'dependabot[bot]',
-        ifSet(options.ownerCanSelfApprovePRs ?? true, githubUser(options)),
-      ]),
-    },
-  }, options);
+  }, approval, options);
 };
 
 export const ALLOWED_COMMIT_TYPES_DEFAULT = ['feat', 'fix', 'chore', 'revert', 'docs', 'ci'];
+
+/**
+ * Let Kodiak approve pull requests with the auto-approve label.
+ */
+export const kodiakAutoApproveLabels: FeatureMiddleware<javascript.NodeProject, AutomationOptionsTrait> = (project, options) => {
+  const label = kodiakAutoApproveLabel(options);
+  if (label) {
+    // projen's Kodiak options don't support labels yet
+    project.tryFindObjectFile('.kodiak.toml')?.addOverride('approve.auto_approve_labels', [label]);
+  }
+
+  return project;
+};
 
 export const protectAutomationCredentials: FeatureMiddleware<javascript.NodeProject, AutomationOptionsTrait> = (project, options) => {
   if (options.automationEnvironment) {

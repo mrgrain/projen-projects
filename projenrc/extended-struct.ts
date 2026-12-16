@@ -120,6 +120,7 @@ export class ExtendedStruct extends ProjenStruct {
         type: { primitive: PrimitiveType.Boolean },
         docs: {
           summary: 'Allow the repo owner to self approve PRs by putting a label on it.',
+          remarks: 'With Kodiak, any pull request with the `auto-approve` label is approved, because Kodiak cannot check the author and the label together. Only users with triage or write access can add labels.',
           default: 'true',
         },
       });

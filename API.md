@@ -7654,6 +7654,8 @@ public readonly ownerCanSelfApprovePRs: boolean;
 
 Allow the repo owner to self approve PRs by putting a label on it.
 
+With Kodiak, any pull request with the `auto-approve` label is approved, because Kodiak cannot check the author and the label together. Only users with triage or write access can add labels.
+
 ---
 
 ##### `package`<sup>Optional</sup> <a name="package" id="mrpj.ConstructProjectOptions.property.package"></a>
@@ -11124,6 +11126,8 @@ public readonly ownerCanSelfApprovePRs: boolean;
 
 Allow the repo owner to self approve PRs by putting a label on it.
 
+With Kodiak, any pull request with the `auto-approve` label is approved, because Kodiak cannot check the author and the label together. Only users with triage or write access can add labels.
+
 ---
 
 ##### `package`<sup>Optional</sup> <a name="package" id="mrpj.ProjenProjectOptions.property.package"></a>
@@ -14094,6 +14098,8 @@ public readonly ownerCanSelfApprovePRs: boolean;
 - *Default:* true
 
 Allow the repo owner to self approve PRs by putting a label on it.
+
+With Kodiak, any pull request with the `auto-approve` label is approved, because Kodiak cannot check the author and the label together. Only users with triage or write access can add labels.
 
 ---
 
