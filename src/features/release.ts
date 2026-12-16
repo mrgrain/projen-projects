@@ -29,12 +29,24 @@ export const optionsMiddleware: OptionsMiddleware<ReleaseOptionsTrait> = (option
       options.projenrcTsOptions?.projenCodeDir ?? 'projenrc',
       '.gitattributes',
       '.kodiak.toml',
+      '/CONTRIBUTING.md',
+      '/SECURITY.md',
     ]),
   },
   releasableCommits: ReleasableCommits.ofType((options.releasableCommitTypes ?? RELEASABLE_COMMIT_TYPES_DEFAULT).sort(), '.'),
 }, options);
 
 export const RELEASABLE_COMMIT_TYPES_DEFAULT = ['feat', 'fix', 'revert'];
+
+/**
+ * The API reference is generated for the repository, the package has the jsii assembly for that.
+ */
+export const ignoreApiDocs: FeatureMiddleware<cdk.JsiiProject, Pick<cdk.JsiiProjectOptions, 'docgen' | 'docgenFilePath'>> = (project, options) => {
+  if (options.docgen ?? true) {
+    project.addPackageIgnore(`/${options.docgenFilePath ?? 'API.md'}`);
+  }
+  return project;
+};
 
 export const trustedPublisherFix: FeatureMiddleware<javascript.NodeProject, ReleaseOptionsTrait> = (project, options) => {
   if (options.release && options.npmTrustedPublishing) {

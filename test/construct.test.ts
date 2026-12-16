@@ -60,3 +60,13 @@ test('publishes to PyPI and NuGet with trusted publishing', () => {
   expect(release.jobs.release_pypi.steps.at(-1).env.PYPI_TRUSTED_PUBLISHER).toBe('true');
   expect(release.jobs.release_nuget.steps.at(-1).env.NUGET_TRUSTED_PUBLISHER).toBe('true');
 });
+
+test('does not publish the API reference', () => {
+  const project = new ConstructProject({
+    authorName: 'Test Author',
+    repo: 'mrgrain/test',
+    cdkVersion: '2.1.0',
+  });
+
+  expect(Testing.synth(project)['.npmignore'].split('\n')).toContain('/API.md');
+});

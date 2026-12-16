@@ -1,5 +1,5 @@
 import { cdk, javascript, typescript } from 'projen';
-import { automation, defaultOptions, dependencies, ensureDependencies, eslint, exportMap, forceOptions, logo, nodeVersion, packageInfo, preventSelfDependency, release, rosetta, trustedPublisherFix, upgrades, ensureUpgrades, majorVersions, ensureMajorVersions, vscode } from './features';
+import { automation, defaultOptions, dependencies, ensureDependencies, eslint, exportMap, forceOptions, logo, nodeVersion, packageInfo, preventSelfDependency, release, rosetta, trustedPublisherFix, ignoreApiDocs, upgrades, ensureUpgrades, majorVersions, ensureMajorVersions, vscode } from './features';
 import { protectAutomationCredentials } from './features/automation';
 import type { SvgFile, Wordmark } from './logo';
 import type { ProjenProjectOptions } from './projen-project-options';
@@ -59,6 +59,7 @@ export class ProjenProject extends cdk.JsiiProject {
       ensureDependencies,
       preventSelfDependency,
       trustedPublisherFix,
+      ignoreApiDocs,
       ensureUpgrades,
       ensureMajorVersions,
       protectAutomationCredentials,
