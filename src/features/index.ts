@@ -10,5 +10,5 @@ export { optionsMiddleware as majorVersions, featureMiddleware as ensureMajorVer
 export { featureMiddleware as rosetta } from './rosetta';
 export { makeMiddleware as packageInfo } from './package-info';
 export { optionsMiddleware as release } from './release';
-export { trustedPublisherFix as trustedPublisherFix } from './release';
+export { trustedPublisherFix as trustedPublisherFix, ignoreApiDocs } from './release';
 export { optionsMiddleware as upgrades, featureMiddleware as ensureUpgrades } from './upgrades';

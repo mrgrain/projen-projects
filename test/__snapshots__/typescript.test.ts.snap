@@ -22,6 +22,16 @@ exports[`can set dependency with version constraint 1`] = `
     "overrides": [
       {
         "files": [
+          "test/**",
+          "projenrc/**",
+          ".projenrc.ts",
+        ],
+        "rules": {
+          "no-console": "off",
+        },
+      },
+      {
+        "files": [
           ".projenrc.ts",
         ],
         "rules": {
@@ -217,6 +227,7 @@ exports[`can set dependency with version constraint 1`] = `
       "no-bitwise": [
         "error",
       ],
+      "no-console": "error",
       "no-return-await": [
         "off",
       ],
@@ -891,6 +902,8 @@ method = "squash"
 projenrc
 .gitattributes
 .kodiak.toml
+/CONTRIBUTING.md
+/SECURITY.md
 /.projen/
 /test-reports/
 junit.xml
@@ -1657,6 +1670,16 @@ exports[`default snapshot 1`] = `
     "overrides": [
       {
         "files": [
+          "test/**",
+          "projenrc/**",
+          ".projenrc.ts",
+        ],
+        "rules": {
+          "no-console": "off",
+        },
+      },
+      {
+        "files": [
           ".projenrc.ts",
         ],
         "rules": {
@@ -1852,6 +1875,7 @@ exports[`default snapshot 1`] = `
       "no-bitwise": [
         "error",
       ],
+      "no-console": "error",
       "no-return-await": [
         "off",
       ],
@@ -2526,6 +2550,8 @@ method = "squash"
 projenrc
 .gitattributes
 .kodiak.toml
+/CONTRIBUTING.md
+/SECURITY.md
 /.projen/
 /test-reports/
 junit.xml

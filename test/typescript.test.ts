@@ -121,3 +121,17 @@ test('can add additional exports', () => {
 
   expect(synthSnapshot(project)['package.json'].exports).toHaveProperty(['./cli'], './lib/cli.js');
 });
+
+test('does not allow console output outside of tests and projen scripts', () => {
+  const project = new TypeScriptProject({
+    authorName: 'Test Author',
+    repo: 'mrgrain/test',
+  });
+
+  const eslint = synthSnapshot(project)['.eslintrc.json'];
+  expect(eslint.rules['no-console']).toBe('error');
+  expect(eslint.overrides).toContainEqual({
+    files: ['test/**', 'projenrc/**', '.projenrc.ts'],
+    rules: { 'no-console': 'off' },
+  });
+});
