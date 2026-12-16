@@ -151,6 +151,23 @@ export class ExtendedStruct extends ProjenStruct {
   }
 
   /**
+   * Options for testing against the latest peer dependencies
+   */
+  public latestPeerDependenciesConfig() {
+    return this
+      .add({
+        name: 'testLatestPeerDependencies',
+        optional: true,
+        type: { primitive: PrimitiveType.Boolean },
+        docs: {
+          summary: 'Also build and test pull requests against the latest versions of all peer dependencies.',
+          remarks: 'Catches new releases of peer dependencies that break the project, because users can install any version in the peer dependency range.',
+          default: 'false',
+        },
+      });
+  }
+
+  /**
    * Options for the export map
    */
   public exportMapConfig() {

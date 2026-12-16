@@ -1278,6 +1278,13 @@ export interface ProjenProjectOptions {
    */
   readonly additionalExports?: Record<string, any>;
   /**
+   * Also build and test pull requests against the latest versions of all peer dependencies.
+   * Catches new releases of peer dependencies that break the project, because users can install any version in the peer dependency range.
+   * @default false
+   * @stability stable
+   */
+  readonly testLatestPeerDependencies?: boolean;
+  /**
    * Fail the build when a code example does not compile.
    * When turned off, code examples are still compiled, but failures are only reported.
    * @default true

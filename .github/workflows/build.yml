@@ -102,3 +102,39 @@ jobs:
       - name: Collect js artifact
         id: collect_js_artifact
         run: mv .repo/dist dist
+  test-latest-peer-deps:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    if: ${{ !needs.build.outputs.self_mutation_happened }}
+    steps:
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: lts/-1
+          package-manager-cache: false
+      - name: Download build artifacts
+        id: download_build_artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact_id }}
+          path: dist
+      - name: Restore build artifact permissions
+        id: restore_build_artifact_permissions
+        run: cd dist && setfacl --restore=permissions-backup.acl
+        continue-on-error: true
+      - name: Checkout
+        id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+      - name: Install dependencies
+        id: install_dependencies
+        run: npm ci
+      - id: auto_39579365
+        run: |-
+          npx npm-check-updates@22 --upgrade --target=latest --dep=dev,peer --filter=constructs,projen
+          npm install
+          npx projen compile
+          npx projen test
