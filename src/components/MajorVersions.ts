@@ -1,5 +1,6 @@
 import type { javascript, Task } from 'projen';
 import { Component, github, JsonPatch, release } from 'projen';
+import { VersionsFile } from './VersionsFile';
 
 /**
  * A branch that releases one major version.
@@ -75,6 +76,13 @@ export interface MajorVersionsOptions {
    * @default '^chore\\(release\\):'
    */
   readonly skipReleasePattern?: string;
+
+  /**
+   * Add a `VERSIONS.md` file that lists all major versions and how long they are supported.
+   * Use `VersionsFile.of(project)` to add more columns.
+   * @default false
+   */
+  readonly versionsFile?: boolean;
 }
 
 /**
@@ -129,6 +137,10 @@ export class MajorVersions extends Component {
     this.branches = options.branches;
     this.supportedBranches = MajorVersions.supportedBranchesOf(options);
     this.skipReleasePattern = options.skipReleasePattern ?? '^chore\\(release\\):';
+
+    if (options.versionsFile) {
+      new VersionsFile(project, this);
+    }
 
     const projectRelease = project.release;
     const scheduled = this.supportedBranches.filter(branch => this.branches[branch].releaseSchedule);

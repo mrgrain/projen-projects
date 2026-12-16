@@ -5155,6 +5155,284 @@ public readonly DEFAULT_TS_JEST_TRANFORM_PATTERN: string;
 
 ---
 
+### VersionsFile <a name="VersionsFile" id="mrpj.components.VersionsFile"></a>
+
+- *Implements:* constructs.IConstruct, constructs.IDependable
+
+A `VERSIONS.md` file with the supported major versions.
+
+Lists every major version and how long it is supported.
+Use `addColumn()` to show more information for each major version.
+
+#### Initializers <a name="Initializers" id="mrpj.components.VersionsFile.Initializer"></a>
+
+```typescript
+import { components } from 'mrpj'
+
+new components.VersionsFile(scope: IConstruct, majorVersions: MajorVersions)
+```
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#mrpj.components.VersionsFile.Initializer.parameter.scope">scope</a></code> | <code>constructs.IConstruct</code> | *No description.* |
+| <code><a href="#mrpj.components.VersionsFile.Initializer.parameter.majorVersions">majorVersions</a></code> | <code>mrpj.components.MajorVersions</code> | *No description.* |
+
+---
+
+##### `scope`<sup>Required</sup> <a name="scope" id="mrpj.components.VersionsFile.Initializer.parameter.scope"></a>
+
+- *Type:* constructs.IConstruct
+
+---
+
+##### `majorVersions`<sup>Required</sup> <a name="majorVersions" id="mrpj.components.VersionsFile.Initializer.parameter.majorVersions"></a>
+
+- *Type:* mrpj.components.MajorVersions
+
+---
+
+#### Methods <a name="Methods" id="Methods"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#mrpj.components.VersionsFile.toString">toString</a></code> | Returns a string representation of this construct. |
+| <code><a href="#mrpj.components.VersionsFile.with">with</a></code> | Applies one or more mixins to this construct. |
+| <code><a href="#mrpj.components.VersionsFile.postProjectCreation">postProjectCreation</a></code> | Called once, right after `postSynthesize()`, only when the project is created for the first time. |
+| <code><a href="#mrpj.components.VersionsFile.postSynthesize">postSynthesize</a></code> | Called after synthesis. |
+| <code><a href="#mrpj.components.VersionsFile.preSynthesize">preSynthesize</a></code> | Called before synthesis. |
+| <code><a href="#mrpj.components.VersionsFile.projectCreation">projectCreation</a></code> | Called once, right after `synthesize()`, only when the project is created for the first time. |
+| <code><a href="#mrpj.components.VersionsFile.synthesize">synthesize</a></code> | Synthesizes files to the project output directory. |
+| <code><a href="#mrpj.components.VersionsFile.addColumn">addColumn</a></code> | Add a column to the table. |
+
+---
+
+##### `toString` <a name="toString" id="mrpj.components.VersionsFile.toString"></a>
+
+```typescript
+public toString(): string
+```
+
+Returns a string representation of this construct.
+
+##### `with` <a name="with" id="mrpj.components.VersionsFile.with"></a>
+
+```typescript
+public with(mixins: ...IMixin[]): IConstruct
+```
+
+Applies one or more mixins to this construct.
+
+Mixins are applied in order. The list of constructs is captured at the
+start of the call, so constructs added by a mixin will not be visited.
+Use multiple `with()` calls if subsequent mixins should apply to added
+constructs.
+
+###### `mixins`<sup>Required</sup> <a name="mixins" id="mrpj.components.VersionsFile.with.parameter.mixins"></a>
+
+- *Type:* ...constructs.IMixin[]
+
+The mixins to apply.
+
+---
+
+##### `postProjectCreation` <a name="postProjectCreation" id="mrpj.components.VersionsFile.postProjectCreation"></a>
+
+```typescript
+public postProjectCreation(initProject: InitProject): void
+```
+
+Called once, right after `postSynthesize()`, only when the project is created for the first time.
+
+It does not run on later `projen` invocations. It only fires for `projen new` (or `Projects.createProject`).
+It is also skipped when post-synthesis steps are disabled, e.g. `--no-post` or `PROJEN_DISABLE_POST`.
+Use it for one-off setup that can be turned off by the user, like running a task to give the user immediate
+feedback on their new project. Order across components is not guaranteed.
+
+###### `initProject`<sup>Required</sup> <a name="initProject" id="mrpj.components.VersionsFile.postProjectCreation.parameter.initProject"></a>
+
+- *Type:* projen.InitProject
+
+Details about how the project was created, e.g. its type and the original CLI args.
+
+---
+
+##### `postSynthesize` <a name="postSynthesize" id="mrpj.components.VersionsFile.postSynthesize"></a>
+
+```typescript
+public postSynthesize(): void
+```
+
+Called after synthesis.
+
+Order is *not* guaranteed.
+
+##### `preSynthesize` <a name="preSynthesize" id="mrpj.components.VersionsFile.preSynthesize"></a>
+
+```typescript
+public preSynthesize(): void
+```
+
+Called before synthesis.
+
+##### `projectCreation` <a name="projectCreation" id="mrpj.components.VersionsFile.projectCreation"></a>
+
+```typescript
+public projectCreation(initProject: InitProject): void
+```
+
+Called once, right after `synthesize()`, only when the project is created for the first time.
+
+It does not run on later `projen` invocations. It only fires for `projen new` (or `Projects.createProject`).
+Use it for deterministic, one-off file generation. Order across components is not guaranteed.
+
+###### `initProject`<sup>Required</sup> <a name="initProject" id="mrpj.components.VersionsFile.projectCreation.parameter.initProject"></a>
+
+- *Type:* projen.InitProject
+
+Details about how the project was created, e.g. its type and the original CLI args.
+
+---
+
+##### `synthesize` <a name="synthesize" id="mrpj.components.VersionsFile.synthesize"></a>
+
+```typescript
+public synthesize(): void
+```
+
+Synthesizes files to the project output directory.
+
+##### `addColumn` <a name="addColumn" id="mrpj.components.VersionsFile.addColumn"></a>
+
+```typescript
+public addColumn(heading: string, values: {[ key: string ]: string}): void
+```
+
+Add a column to the table.
+
+Columns are shown after the major version, in the order they are added.
+
+###### `heading`<sup>Required</sup> <a name="heading" id="mrpj.components.VersionsFile.addColumn.parameter.heading"></a>
+
+- *Type:* string
+
+the column heading.
+
+---
+
+###### `values`<sup>Required</sup> <a name="values" id="mrpj.components.VersionsFile.addColumn.parameter.values"></a>
+
+- *Type:* {[ key: string ]: string}
+
+the cell for each branch, by branch name, shown as written.
+
+---
+
+#### Static Functions <a name="Static Functions" id="Static Functions"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#mrpj.components.VersionsFile.isConstruct">isConstruct</a></code> | Checks if `x` is a construct. |
+| <code><a href="#mrpj.components.VersionsFile.isComponent">isComponent</a></code> | Test whether the given construct is a component. |
+| <code><a href="#mrpj.components.VersionsFile.of">of</a></code> | The `VERSIONS.md` file of a project, if it has one. |
+
+---
+
+##### `isConstruct` <a name="isConstruct" id="mrpj.components.VersionsFile.isConstruct"></a>
+
+```typescript
+import { components } from 'mrpj'
+
+components.VersionsFile.isConstruct(x: any)
+```
+
+Checks if `x` is a construct.
+
+Use this method instead of `instanceof` to properly detect `Construct`
+instances, even when the construct library is symlinked.
+
+Explanation: in JavaScript, multiple copies of the `constructs` library on
+disk are seen as independent, completely different libraries. As a
+consequence, the class `Construct` in each copy of the `constructs` library
+is seen as a different class, and an instance of one class will not test as
+`instanceof` the other class. `npm install` will not create installations
+like this, but users may manually symlink construct libraries together or
+use a monorepo tool: in those cases, multiple copies of the `constructs`
+library can be accidentally installed, and `instanceof` will behave
+unpredictably. It is safest to avoid using `instanceof`, and using
+this type-testing method instead.
+
+###### `x`<sup>Required</sup> <a name="x" id="mrpj.components.VersionsFile.isConstruct.parameter.x"></a>
+
+- *Type:* any
+
+Any object.
+
+---
+
+##### `isComponent` <a name="isComponent" id="mrpj.components.VersionsFile.isComponent"></a>
+
+```typescript
+import { components } from 'mrpj'
+
+components.VersionsFile.isComponent(x: any)
+```
+
+Test whether the given construct is a component.
+
+###### `x`<sup>Required</sup> <a name="x" id="mrpj.components.VersionsFile.isComponent.parameter.x"></a>
+
+- *Type:* any
+
+---
+
+##### `of` <a name="of" id="mrpj.components.VersionsFile.of"></a>
+
+```typescript
+import { components } from 'mrpj'
+
+components.VersionsFile.of(project: Project)
+```
+
+The `VERSIONS.md` file of a project, if it has one.
+
+###### `project`<sup>Required</sup> <a name="project" id="mrpj.components.VersionsFile.of.parameter.project"></a>
+
+- *Type:* projen.Project
+
+---
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#mrpj.components.VersionsFile.property.node">node</a></code> | <code>constructs.Node</code> | The tree node. |
+| <code><a href="#mrpj.components.VersionsFile.property.project">project</a></code> | <code>projen.Project</code> | *No description.* |
+
+---
+
+##### `node`<sup>Required</sup> <a name="node" id="mrpj.components.VersionsFile.property.node"></a>
+
+```typescript
+public readonly node: Node;
+```
+
+- *Type:* constructs.Node
+
+The tree node.
+
+---
+
+##### `project`<sup>Required</sup> <a name="project" id="mrpj.components.VersionsFile.property.project"></a>
+
+```typescript
+public readonly project: Project;
+```
+
+- *Type:* projen.Project
+
+---
+
+
 ### Wordmark <a name="Wordmark" id="mrpj.logo.Wordmark"></a>
 
 - *Implements:* constructs.IConstruct, constructs.IDependable
@@ -8970,6 +9248,7 @@ const majorVersionsOptions: components.MajorVersionsOptions = { ... }
 | <code><a href="#mrpj.components.MajorVersionsOptions.property.branches">branches</a></code> | <code>{[ key: string ]: mrpj.components.MajorVersionBranch}</code> | Major version branches, including `branch`. |
 | <code><a href="#mrpj.components.MajorVersionsOptions.property.latest">latest</a></code> | <code>boolean</code> | Whether this branch releases the latest major version. |
 | <code><a href="#mrpj.components.MajorVersionsOptions.property.skipReleasePattern">skipReleasePattern</a></code> | <code>string</code> | Don't release a scheduled branch when its last commit message matches this regular expression. |
+| <code><a href="#mrpj.components.MajorVersionsOptions.property.versionsFile">versionsFile</a></code> | <code>boolean</code> | Add a `VERSIONS.md` file that lists all major versions and how long they are supported. Use `VersionsFile.of(project)` to add more columns. |
 
 ---
 
@@ -9026,6 +9305,19 @@ public readonly skipReleasePattern: string;
 - *Default:* '^chore\\(release\\):'
 
 Don't release a scheduled branch when its last commit message matches this regular expression.
+
+---
+
+##### `versionsFile`<sup>Optional</sup> <a name="versionsFile" id="mrpj.components.MajorVersionsOptions.property.versionsFile"></a>
+
+```typescript
+public readonly versionsFile: boolean;
+```
+
+- *Type:* boolean
+- *Default:* false
+
+Add a `VERSIONS.md` file that lists all major versions and how long they are supported. Use `VersionsFile.of(project)` to add more columns.
 
 ---
 

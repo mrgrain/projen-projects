@@ -39,7 +39,6 @@ new ProjenProject({
 
 `branch` becomes the default release branch, and its entry sets the major version.
 Each branch only generates its own release workflow, because GitHub runs the release workflow from the branch that was pushed to.
-Settings that differ between major versions, like `cdkVersion` or `minNodeVersion`, are normal project options in the projen configuration of each branch.
 
 The latest major version is released with the `latest` npm dist-tag, all others with `latest-v<major>`.
 By default, the release workflow decides this when it runs: the branch is the latest major version if it is the repository's default branch.
@@ -49,6 +48,27 @@ Set `latest` to `true` or `false` if the latest major version isn't released fro
 Use `npmDistTags` to point more dist-tags at the latest release from a branch, for example `cdk-v2` for all releases compatible with AWS CDK v2.
 With trusted publishing, the npm trusted publisher must be allowed to manage dist-tags.
 Go modules are published to the branch of their major version.
+
+#### Supported versions
+
+Set `versionsFile` to add a `VERSIONS.md` file that lists all major versions and how long they are supported.
+Use `VersionsFile.of(project)` to add more columns, for example the AWS CDK version each major version works with:
+
+```ts
+const project = new ConstructProject({
+  // other project options
+  majorVersions: {
+    branch: 'v5',
+    versionsFile: true,
+    branches: {
+      v5: { majorVersion: 5 },
+      v4: { majorVersion: 4, supportedUntil: '2026-12-01' },
+    },
+  },
+});
+
+components.VersionsFile.of(project)?.addColumn('AWS CDK', { v5: '^2.51.0', v4: '^2.12.0' });
+```
 
 #### Scheduled releases
 

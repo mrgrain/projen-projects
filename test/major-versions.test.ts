@@ -1,7 +1,6 @@
 import { Testing } from 'projen';
 import { parse } from 'yaml';
-import type { components } from '../src';
-import { ConstructProject, TypeScriptProject } from '../src';
+import { ConstructProject, TypeScriptProject, components } from '../src';
 
 const BRANCHES: Record<string, components.MajorVersionBranch> = {
   v3: { majorVersion: 3, npmDistTags: ['next-gen'] },
@@ -67,6 +66,50 @@ test('publishes Go modules to the branch of the major version', () => {
   }));
 
   expect(step(workflow(files, 'release').jobs.release_golang, 'Release').env.GIT_BRANCH).toBe('v2');
+});
+
+describe('VERSIONS.md', () => {
+  function versions(columns = false) {
+    const project = new TypeScriptProject({
+      authorName: 'Test Author',
+      repo: 'mrgrain/test',
+      release: true,
+      majorVersions: {
+        branch: 'v3',
+        versionsFile: true,
+        branches: {
+          v3: { majorVersion: 3 },
+          v2: { majorVersion: 2, supportedUntil: '2999-01-01' },
+          v1: { majorVersion: 1, supportedUntil: '2000-01-01' },
+        },
+      },
+    });
+    if (columns) {
+      components.VersionsFile.of(project)?.addColumn('Node.js', { v3: '>= 20.0.0', v2: '>= 18.0.0' });
+    }
+    return Testing.synth(project)['VERSIONS.md'].split('\n');
+  }
+
+  test('lists the major versions and their support', () => {
+    const lines = versions();
+
+    expect(lines).toContain('| Version | Support |');
+    expect(lines).toContain('| v3 | :white_check_mark: Supported |');
+    expect(lines).toContain('| v2 | :white_check_mark: Until 2999-01-01 |');
+    expect(lines).toContain('| v1 | :x: Ended on 2000-01-01 |');
+  });
+
+  test('can add columns', () => {
+    const lines = versions(true);
+
+    expect(lines).toContain('| Version | Node.js | Support |');
+    expect(lines).toContain('| v3 | >= 20.0.0 | :white_check_mark: Supported |');
+    expect(lines).toContain('| v1 |  | :x: Ended on 2000-01-01 |');
+  });
+
+  test('is not added by default', () => {
+    expect(synth({})).not.toHaveProperty(['VERSIONS.md']);
+  });
 });
 
 describe('scheduled releases', () => {
