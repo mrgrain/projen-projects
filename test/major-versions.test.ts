@@ -135,6 +135,13 @@ describe('scheduled releases', () => {
     expect(step(tag.jobs.tag, 'Push changelog and tag').run).toBe('npx projen publish:git:v2');
   });
 
+  test('does not tag a branch without releasable changes again', () => {
+    const tag = workflow(synth({}), 'auto-tag-v2');
+
+    expect(step(tag.jobs.tag, 'Check if version has already been tagged').run).toContain('git ls-remote -q --exit-code --tags origin $TAG');
+    expect(step(tag.jobs.tag, 'Push changelog and tag').if).toContain("steps.tag_exists.outputs.exists != 'true'");
+  });
+
   test('runs on the project runners', () => {
     const tag = workflow(synth({}, { githubOptions: { workflowRunsOn: ['self-hosted'] } }), 'auto-tag-v2');
 
