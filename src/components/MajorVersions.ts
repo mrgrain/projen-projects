@@ -223,9 +223,15 @@ export class MajorVersions extends Component {
           env: this.versionEnv(branch),
           run: this.project.runTaskCommand(bump),
         },
+        // without releasable changes, the bump keeps the version of the last release
+        github.WorkflowSteps.tagExists(`$(cat ${artifacts}/releasetag.txt)`, {
+          name: 'Check if version has already been tagged',
+          id: 'tag_exists',
+          if: shouldRelease,
+        }),
         {
           name: 'Push changelog and tag',
-          if: shouldRelease,
+          if: `${shouldRelease} && steps.tag_exists.outputs.exists != 'true'`,
           run: this.project.runTaskCommand(tagRelease),
         },
       ],
