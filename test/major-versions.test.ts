@@ -106,6 +106,18 @@ describe('VERSIONS.md', () => {
     expect(lines).toContain('| v1 |  | :x: Ended on 2000-01-01 |');
   });
 
+  test('can add content after the table', () => {
+    const project = new TypeScriptProject({
+      authorName: 'Test Author',
+      repo: 'mrgrain/test',
+      majorVersions: { branch: 'v3', versionsFile: true, branches: { v3: { majorVersion: 3 } } },
+    });
+    components.VersionsFile.of(project)?.addContent('## Tags on npm\n\nUse `latest`.');
+
+    const lines = Testing.snapshot(project).files['VERSIONS.md'].split('\n');
+    expect(lines.slice(lines.indexOf('| v3 | :white_check_mark: Supported |') + 1)).toEqual(['', '## Tags on npm', '', 'Use `latest`.']);
+  });
+
   test('is not added by default', () => {
     expect(synth({})).not.toHaveProperty(['VERSIONS.md']);
   });
