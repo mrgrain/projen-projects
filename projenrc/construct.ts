@@ -26,6 +26,7 @@ export class ConstructProjectOptionsBuilder extends Component {
       .automationConfig()
       .logoSystem()
       .exportMapConfig()
+      .integrationTestsConfig()
       .latestPeerDependenciesConfig()
       .rosettaConfig()
       .withoutDeprecated()

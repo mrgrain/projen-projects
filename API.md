@@ -1443,6 +1443,241 @@ public readonly DEFAULT_TS_JEST_TRANFORM_PATTERN: string;
 
 ---
 
+### IntegrationTests <a name="IntegrationTests" id="mrpj.components.IntegrationTests"></a>
+
+- *Implements:* constructs.IConstruct, constructs.IDependable
+
+Runs integration tests written in the other languages a construct library is published to.
+
+A language is only set up if the project publishes to it and the test directory has tests for it.
+Each test is a CDK app that `integ-runner` synthesizes and compares to its snapshot.
+Tests run in their own build job, against the packages built by the build job.
+
+#### Initializers <a name="Initializers" id="mrpj.components.IntegrationTests.Initializer"></a>
+
+```typescript
+import { components } from 'mrpj'
+
+new components.IntegrationTests(project: AwsCdkConstructLibrary, options?: IntegrationTestsOptions)
+```
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#mrpj.components.IntegrationTests.Initializer.parameter.project">project</a></code> | <code>projen.awscdk.AwsCdkConstructLibrary</code> | *No description.* |
+| <code><a href="#mrpj.components.IntegrationTests.Initializer.parameter.options">options</a></code> | <code>mrpj.components.IntegrationTestsOptions</code> | *No description.* |
+
+---
+
+##### `project`<sup>Required</sup> <a name="project" id="mrpj.components.IntegrationTests.Initializer.parameter.project"></a>
+
+- *Type:* projen.awscdk.AwsCdkConstructLibrary
+
+---
+
+##### `options`<sup>Optional</sup> <a name="options" id="mrpj.components.IntegrationTests.Initializer.parameter.options"></a>
+
+- *Type:* mrpj.components.IntegrationTestsOptions
+
+---
+
+#### Methods <a name="Methods" id="Methods"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#mrpj.components.IntegrationTests.toString">toString</a></code> | Returns a string representation of this construct. |
+| <code><a href="#mrpj.components.IntegrationTests.with">with</a></code> | Applies one or more mixins to this construct. |
+| <code><a href="#mrpj.components.IntegrationTests.postProjectCreation">postProjectCreation</a></code> | Called once, right after `postSynthesize()`, only when the project is created for the first time. |
+| <code><a href="#mrpj.components.IntegrationTests.postSynthesize">postSynthesize</a></code> | Called after synthesis. |
+| <code><a href="#mrpj.components.IntegrationTests.preSynthesize">preSynthesize</a></code> | Called before synthesis. |
+| <code><a href="#mrpj.components.IntegrationTests.projectCreation">projectCreation</a></code> | Called once, right after `synthesize()`, only when the project is created for the first time. |
+| <code><a href="#mrpj.components.IntegrationTests.synthesize">synthesize</a></code> | Synthesizes files to the project output directory. |
+
+---
+
+##### `toString` <a name="toString" id="mrpj.components.IntegrationTests.toString"></a>
+
+```typescript
+public toString(): string
+```
+
+Returns a string representation of this construct.
+
+##### `with` <a name="with" id="mrpj.components.IntegrationTests.with"></a>
+
+```typescript
+public with(mixins: ...IMixin[]): IConstruct
+```
+
+Applies one or more mixins to this construct.
+
+Mixins are applied in order. The list of constructs is captured at the
+start of the call, so constructs added by a mixin will not be visited.
+Use multiple `with()` calls if subsequent mixins should apply to added
+constructs.
+
+###### `mixins`<sup>Required</sup> <a name="mixins" id="mrpj.components.IntegrationTests.with.parameter.mixins"></a>
+
+- *Type:* ...constructs.IMixin[]
+
+The mixins to apply.
+
+---
+
+##### `postProjectCreation` <a name="postProjectCreation" id="mrpj.components.IntegrationTests.postProjectCreation"></a>
+
+```typescript
+public postProjectCreation(initProject: InitProject): void
+```
+
+Called once, right after `postSynthesize()`, only when the project is created for the first time.
+
+It does not run on later `projen` invocations. It only fires for `projen new` (or `Projects.createProject`).
+It is also skipped when post-synthesis steps are disabled, e.g. `--no-post` or `PROJEN_DISABLE_POST`.
+Use it for one-off setup that can be turned off by the user, like running a task to give the user immediate
+feedback on their new project. Order across components is not guaranteed.
+
+###### `initProject`<sup>Required</sup> <a name="initProject" id="mrpj.components.IntegrationTests.postProjectCreation.parameter.initProject"></a>
+
+- *Type:* projen.InitProject
+
+Details about how the project was created, e.g. its type and the original CLI args.
+
+---
+
+##### `postSynthesize` <a name="postSynthesize" id="mrpj.components.IntegrationTests.postSynthesize"></a>
+
+```typescript
+public postSynthesize(): void
+```
+
+Called after synthesis.
+
+Order is *not* guaranteed.
+
+##### `preSynthesize` <a name="preSynthesize" id="mrpj.components.IntegrationTests.preSynthesize"></a>
+
+```typescript
+public preSynthesize(): void
+```
+
+Called before synthesis.
+
+##### `projectCreation` <a name="projectCreation" id="mrpj.components.IntegrationTests.projectCreation"></a>
+
+```typescript
+public projectCreation(initProject: InitProject): void
+```
+
+Called once, right after `synthesize()`, only when the project is created for the first time.
+
+It does not run on later `projen` invocations. It only fires for `projen new` (or `Projects.createProject`).
+Use it for deterministic, one-off file generation. Order across components is not guaranteed.
+
+###### `initProject`<sup>Required</sup> <a name="initProject" id="mrpj.components.IntegrationTests.projectCreation.parameter.initProject"></a>
+
+- *Type:* projen.InitProject
+
+Details about how the project was created, e.g. its type and the original CLI args.
+
+---
+
+##### `synthesize` <a name="synthesize" id="mrpj.components.IntegrationTests.synthesize"></a>
+
+```typescript
+public synthesize(): void
+```
+
+Synthesizes files to the project output directory.
+
+#### Static Functions <a name="Static Functions" id="Static Functions"></a>
+
+| **Name** | **Description** |
+| --- | --- |
+| <code><a href="#mrpj.components.IntegrationTests.isConstruct">isConstruct</a></code> | Checks if `x` is a construct. |
+| <code><a href="#mrpj.components.IntegrationTests.isComponent">isComponent</a></code> | Test whether the given construct is a component. |
+
+---
+
+##### `isConstruct` <a name="isConstruct" id="mrpj.components.IntegrationTests.isConstruct"></a>
+
+```typescript
+import { components } from 'mrpj'
+
+components.IntegrationTests.isConstruct(x: any)
+```
+
+Checks if `x` is a construct.
+
+Use this method instead of `instanceof` to properly detect `Construct`
+instances, even when the construct library is symlinked.
+
+Explanation: in JavaScript, multiple copies of the `constructs` library on
+disk are seen as independent, completely different libraries. As a
+consequence, the class `Construct` in each copy of the `constructs` library
+is seen as a different class, and an instance of one class will not test as
+`instanceof` the other class. `npm install` will not create installations
+like this, but users may manually symlink construct libraries together or
+use a monorepo tool: in those cases, multiple copies of the `constructs`
+library can be accidentally installed, and `instanceof` will behave
+unpredictably. It is safest to avoid using `instanceof`, and using
+this type-testing method instead.
+
+###### `x`<sup>Required</sup> <a name="x" id="mrpj.components.IntegrationTests.isConstruct.parameter.x"></a>
+
+- *Type:* any
+
+Any object.
+
+---
+
+##### `isComponent` <a name="isComponent" id="mrpj.components.IntegrationTests.isComponent"></a>
+
+```typescript
+import { components } from 'mrpj'
+
+components.IntegrationTests.isComponent(x: any)
+```
+
+Test whether the given construct is a component.
+
+###### `x`<sup>Required</sup> <a name="x" id="mrpj.components.IntegrationTests.isComponent.parameter.x"></a>
+
+- *Type:* any
+
+---
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#mrpj.components.IntegrationTests.property.node">node</a></code> | <code>constructs.Node</code> | The tree node. |
+| <code><a href="#mrpj.components.IntegrationTests.property.project">project</a></code> | <code>projen.awscdk.AwsCdkConstructLibrary</code> | *No description.* |
+
+---
+
+##### `node`<sup>Required</sup> <a name="node" id="mrpj.components.IntegrationTests.property.node"></a>
+
+```typescript
+public readonly node: Node;
+```
+
+- *Type:* constructs.Node
+
+The tree node.
+
+---
+
+##### `project`<sup>Required</sup> <a name="project" id="mrpj.components.IntegrationTests.property.project"></a>
+
+```typescript
+public readonly project: AwsCdkConstructLibrary;
+```
+
+- *Type:* projen.awscdk.AwsCdkConstructLibrary
+
+---
+
+
 ### MajorVersions <a name="MajorVersions" id="mrpj.components.MajorVersions"></a>
 
 - *Implements:* constructs.IConstruct, constructs.IDependable
@@ -5835,6 +6070,7 @@ const constructProjectOptions: ConstructProjectOptions = { ... }
 | <code><a href="#mrpj.ConstructProjectOptions.property.gitpod">gitpod</a></code> | <code>boolean</code> | Add a Gitpod development environment. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.homepage">homepage</a></code> | <code>string</code> | Package's Homepage / Website. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.integrationTestAutoDiscover">integrationTestAutoDiscover</a></code> | <code>boolean</code> | Automatically discovers and creates integration tests for each `.integ.ts` file under your test directory. |
+| <code><a href="#mrpj.ConstructProjectOptions.property.integrationTests">integrationTests</a></code> | <code>mrpj.components.IntegrationTestsOptions</code> | Run integration tests written in the other languages the library is published to. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.jest">jest</a></code> | <code>boolean</code> | Setup jest unit tests. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.jestOptions">jestOptions</a></code> | <code>projen.javascript.JestOptions</code> | Jest options. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.jsiiReleaseVersion">jsiiReleaseVersion</a></code> | <code>string</code> | Version requirement of `publib` which is used to publish modules to npm. |
@@ -7156,6 +7392,21 @@ public readonly integrationTestAutoDiscover: boolean;
 - *Default:* true
 
 Automatically discovers and creates integration tests for each `.integ.ts` file under your test directory.
+
+---
+
+##### `integrationTests`<sup>Optional</sup> <a name="integrationTests" id="mrpj.ConstructProjectOptions.property.integrationTests"></a>
+
+```typescript
+public readonly integrationTests: IntegrationTestsOptions;
+```
+
+- *Type:* mrpj.components.IntegrationTestsOptions
+- *Default:* default options
+
+Run integration tests written in the other languages the library is published to.
+
+A language is only set up if the project publishes to it and the test directory has integration tests for it.
 
 ---
 
@@ -8806,6 +9057,144 @@ public readonly weight: string;
 ```
 
 - *Type:* string
+
+---
+
+### GoIntegrationTestsOptions <a name="GoIntegrationTestsOptions" id="mrpj.components.GoIntegrationTestsOptions"></a>
+
+Options for Go integration tests.
+
+#### Initializer <a name="Initializer" id="mrpj.components.GoIntegrationTestsOptions.Initializer"></a>
+
+```typescript
+import { components } from 'mrpj'
+
+const goIntegrationTestsOptions: components.GoIntegrationTestsOptions = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#mrpj.components.GoIntegrationTestsOptions.property.cdkVersion">cdkVersion</a></code> | <code>string</code> | The AWS CDK version the tests run with. |
+| <code><a href="#mrpj.components.GoIntegrationTestsOptions.property.goVersion">goVersion</a></code> | <code>string</code> | The Go version the tests run with. |
+| <code><a href="#mrpj.components.GoIntegrationTestsOptions.property.testPattern">testPattern</a></code> | <code>string</code> | The pattern of Go integration test files. |
+
+---
+
+##### `cdkVersion`<sup>Optional</sup> <a name="cdkVersion" id="mrpj.components.GoIntegrationTestsOptions.property.cdkVersion"></a>
+
+```typescript
+public readonly cdkVersion: string;
+```
+
+- *Type:* string
+- *Default:* the `cdkVersion` of the project
+
+The AWS CDK version the tests run with.
+
+`awscdkintegtestsalpha` must be available for this version.
+
+---
+
+##### `goVersion`<sup>Optional</sup> <a name="goVersion" id="mrpj.components.GoIntegrationTestsOptions.property.goVersion"></a>
+
+```typescript
+public readonly goVersion: string;
+```
+
+- *Type:* string
+- *Default:* the latest stable Go version
+
+The Go version the tests run with.
+
+---
+
+##### `testPattern`<sup>Optional</sup> <a name="testPattern" id="mrpj.components.GoIntegrationTestsOptions.property.testPattern"></a>
+
+```typescript
+public readonly testPattern: string;
+```
+
+- *Type:* string
+- *Default:* "^integ_.*\\.go$"
+
+The pattern of Go integration test files.
+
+---
+
+### IntegrationTestsOptions <a name="IntegrationTestsOptions" id="mrpj.components.IntegrationTestsOptions"></a>
+
+Options for integration tests in other jsii languages.
+
+#### Initializer <a name="Initializer" id="mrpj.components.IntegrationTestsOptions.Initializer"></a>
+
+```typescript
+import { components } from 'mrpj'
+
+const integrationTestsOptions: components.IntegrationTestsOptions = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#mrpj.components.IntegrationTestsOptions.property.go">go</a></code> | <code>mrpj.components.GoIntegrationTestsOptions</code> | Options for Go integration tests. |
+| <code><a href="#mrpj.components.IntegrationTestsOptions.property.nodeVersion">nodeVersion</a></code> | <code>string</code> | The Node.js version of the integration test jobs. |
+| <code><a href="#mrpj.components.IntegrationTestsOptions.property.python">python</a></code> | <code>mrpj.components.PythonIntegrationTestsOptions</code> | Options for Python integration tests. |
+| <code><a href="#mrpj.components.IntegrationTestsOptions.property.testdir">testdir</a></code> | <code>string</code> | The directory with the integration tests. |
+
+---
+
+##### `go`<sup>Optional</sup> <a name="go" id="mrpj.components.IntegrationTestsOptions.property.go"></a>
+
+```typescript
+public readonly go: GoIntegrationTestsOptions;
+```
+
+- *Type:* mrpj.components.GoIntegrationTestsOptions
+- *Default:* default options
+
+Options for Go integration tests.
+
+---
+
+##### `nodeVersion`<sup>Optional</sup> <a name="nodeVersion" id="mrpj.components.IntegrationTestsOptions.property.nodeVersion"></a>
+
+```typescript
+public readonly nodeVersion: string;
+```
+
+- *Type:* string
+- *Default:* the `workflowNodeVersion` of the project
+
+The Node.js version of the integration test jobs.
+
+---
+
+##### `python`<sup>Optional</sup> <a name="python" id="mrpj.components.IntegrationTestsOptions.property.python"></a>
+
+```typescript
+public readonly python: PythonIntegrationTestsOptions;
+```
+
+- *Type:* mrpj.components.PythonIntegrationTestsOptions
+- *Default:* default options
+
+Options for Python integration tests.
+
+---
+
+##### `testdir`<sup>Optional</sup> <a name="testdir" id="mrpj.components.IntegrationTestsOptions.property.testdir"></a>
+
+```typescript
+public readonly testdir: string;
+```
+
+- *Type:* string
+- *Default:* the test directory of the project
+
+The directory with the integration tests.
 
 ---
 
@@ -12201,6 +12590,55 @@ public readonly yarnBerryOptions: YarnBerryOptions;
 - *Default:* Yarn Berry v4 with all default options
 
 Options for Yarn Berry.
+
+---
+
+### PythonIntegrationTestsOptions <a name="PythonIntegrationTestsOptions" id="mrpj.components.PythonIntegrationTestsOptions"></a>
+
+Options for Python integration tests.
+
+#### Initializer <a name="Initializer" id="mrpj.components.PythonIntegrationTestsOptions.Initializer"></a>
+
+```typescript
+import { components } from 'mrpj'
+
+const pythonIntegrationTestsOptions: components.PythonIntegrationTestsOptions = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#mrpj.components.PythonIntegrationTestsOptions.property.cdkVersion">cdkVersion</a></code> | <code>string</code> | The AWS CDK version the tests run with. |
+| <code><a href="#mrpj.components.PythonIntegrationTestsOptions.property.testPattern">testPattern</a></code> | <code>string</code> | The pattern of Python integration test files. |
+
+---
+
+##### `cdkVersion`<sup>Optional</sup> <a name="cdkVersion" id="mrpj.components.PythonIntegrationTestsOptions.property.cdkVersion"></a>
+
+```typescript
+public readonly cdkVersion: string;
+```
+
+- *Type:* string
+- *Default:* the `cdkVersion` of the project
+
+The AWS CDK version the tests run with.
+
+`aws-cdk.integ-tests-alpha` must be available for this version.
+
+---
+
+##### `testPattern`<sup>Optional</sup> <a name="testPattern" id="mrpj.components.PythonIntegrationTestsOptions.property.testPattern"></a>
+
+```typescript
+public readonly testPattern: string;
+```
+
+- *Type:* string
+- *Default:* "^integ-.*\\.py$"
+
+The pattern of Python integration test files.
 
 ---
 

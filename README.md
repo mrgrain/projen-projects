@@ -19,6 +19,33 @@ projen new --from mrpj ts
 
 ## Features
 
+### Integration tests in other languages
+
+Construct libraries are tested in TypeScript, but most users of a jsii library use it from another language.
+Integration tests written in those languages catch problems that only appear there, for example a type that doesn't translate well.
+
+Construct projects run Python and Go integration tests with [`integ-runner`](https://www.npmjs.com/package/@aws-cdk/integ-runner).
+Every integration test is a CDK app in the test directory, named like `integ-lambda.py` or `integ_lambda.go`.
+A language is only set up if the project publishes to it, with `publishToPypi` or `publishToGo`, and the test directory has tests for it.
+
+Each language gets an `integ:python` or `integ:go` task and its own job in the build workflow.
+The tests run against the packages built from the same commit, through a generated `Pipfile` or `go.mod`.
+The build job updates `Pipfile.lock` and `go.sum` for them.
+
+```ts
+new ConstructProject({
+  // other project options
+  publishToPypi: { distName: 'mrgrain.my-construct', module: 'mrgrain.my_construct' },
+  integrationTests: {
+    // the AWS CDK version for the tests, if the library supports versions without integ-tests-alpha
+    python: { cdkVersion: '2.150.0' },
+  },
+});
+```
+
+The tests use `aws-cdk.integ-tests-alpha` and `awscdkintegtestsalpha` for the CDK version of the project.
+These packages don't exist for old CDK versions, so set `cdkVersion` for the language if the library supports those.
+
 ### Pull request approvals
 
 Pull requests from the automation app (`automationAppName`) and from Dependabot are approved automatically, so dependency upgrades can be merged without waiting for a review.
