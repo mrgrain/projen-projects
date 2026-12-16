@@ -7,7 +7,8 @@ import type { MajorVersions } from './MajorVersions';
  * A `VERSIONS.md` file with the supported major versions.
  *
  * Lists every major version and how long it is supported.
- * Use `addColumn()` to show more information for each major version.
+ * Use `addColumn()` to show more information for each major version,
+ * and `addContent()` to add more content after the table.
  */
 export class VersionsFile extends Component {
   /**
@@ -18,6 +19,7 @@ export class VersionsFile extends Component {
   }
 
   private readonly columns: Array<{ heading: string; values: Record<string, string> }> = [];
+  private readonly content: string[] = [];
   private readonly file: TextFile;
 
   public constructor(scope: IConstruct, private readonly majorVersions: MajorVersions) {
@@ -35,6 +37,16 @@ export class VersionsFile extends Component {
    */
   public addColumn(heading: string, values: Record<string, string>) {
     this.columns.push({ heading, values });
+  }
+
+  /**
+   * Add content after the table, for example a section about npm dist-tags.
+   * Content is added in the order of the calls, separated by a blank line.
+   *
+   * @param markdown the content, as Markdown
+   */
+  public addContent(markdown: string) {
+    this.content.push(markdown.trim());
   }
 
   public preSynthesize(): void {
@@ -56,6 +68,7 @@ export class VersionsFile extends Component {
       tableRow(header),
       tableRow(header.map(() => '---')),
       ...rows.map(tableRow),
+      ...this.content.flatMap(markdown => ['', ...markdown.split('\n')]),
     ]) {
       this.file.addLine(line);
     }

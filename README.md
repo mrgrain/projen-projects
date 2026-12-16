@@ -112,6 +112,18 @@ const project = new ConstructProject({
 components.VersionsFile.of(project)?.addColumn('AWS CDK', { v5: '^2.51.0', v4: '^2.12.0' });
 ```
 
+Use `addContent()` to add more Markdown after the table, for example to explain your npm dist-tags:
+
+```ts
+declare const project: ConstructProject;
+
+components.VersionsFile.of(project)?.addContent([
+  '## Tags on npm',
+  '',
+  '`cdk-v2` always points at the latest release that works with AWS CDK v2.',
+].join('\n'));
+```
+
 #### Scheduled releases
 
 By default, every push to a branch is released.
