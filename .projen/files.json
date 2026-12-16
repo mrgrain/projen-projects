@@ -17,6 +17,8 @@
     ".projen/deps.json",
     ".projen/files.json",
     ".projen/tasks.json",
+    ".vscode/extensions.json",
+    ".vscode/settings.json",
     "images/logo.svg",
     "images/wordmark-dark.svg",
     "images/wordmark-dynamic.svg",

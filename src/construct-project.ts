@@ -1,6 +1,6 @@
 import { awscdk, javascript, typescript } from 'projen';
 import type { ConstructProjectOptions } from './construct-project-options';
-import { automation, defaultOptions, dependencies, ensureDependencies, ensureMajorVersions, ensureUpgrades, eslint, exportMap, forceOptions, logo, majorVersions, nodeVersion, packageInfo, preventSelfDependency, release, rosetta, trustedPublisherFix, upgrades } from './features';
+import { automation, defaultOptions, dependencies, ensureDependencies, ensureMajorVersions, ensureUpgrades, eslint, exportMap, forceOptions, logo, majorVersions, nodeVersion, packageInfo, preventSelfDependency, release, rosetta, trustedPublisherFix, upgrades, vscode } from './features';
 import { protectAutomationCredentials } from './features/automation';
 import type { SvgFile, Wordmark } from './logo';
 import { configureFeatures, mergeOptions } from './utils';
@@ -38,6 +38,7 @@ export class ConstructProject extends awscdk.AwsCdkConstructLibrary {
 
     configureFeatures<ConstructProject>(
       eslint,
+      vscode,
       exportMap({ './.jsii': './.jsii' }),
       logo,
       nodeVersion,

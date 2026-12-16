@@ -51,6 +51,8 @@ junit.xml
 !/projenrc/tsconfig.json
 .jsii
 !/API.md
+!/.vscode/extensions.json
+!/.vscode/settings.json
 !/images/logo.svg
 !/images/wordmark.svg
 !/images/wordmark-dark.svg
