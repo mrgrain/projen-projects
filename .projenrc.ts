@@ -15,7 +15,6 @@ const project = new ProjenProject({
   // Release & Automation
   release: true,
   automationAppName: 'projen-builder',
-  devDeps: ['yaml'],
 
   // Marketing
   logo: logo.Logo.forProjen('images/logo.svg', {

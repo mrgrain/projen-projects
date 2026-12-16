@@ -1,5 +1,4 @@
 import { Testing } from 'projen';
-import { parse } from 'yaml';
 import { ConstructProject, TypeScriptProject, components } from '../src';
 
 const BRANCHES: Record<string, components.MajorVersionBranch> = {
@@ -9,17 +8,17 @@ const BRANCHES: Record<string, components.MajorVersionBranch> = {
 };
 
 function synth(majorVersions: Partial<components.MajorVersionsOptions>, options: Record<string, any> = {}) {
-  return Testing.synth(new TypeScriptProject({
+  return Testing.snapshot(new TypeScriptProject({
     authorName: 'Test Author',
     repo: 'mrgrain/test',
     release: true,
     ...options,
     majorVersions: { branch: 'v3', branches: BRANCHES, ...majorVersions },
-  }));
+  })).files;
 }
 
 function workflow(files: Record<string, any>, name: string) {
-  return parse(files[`.github/workflows/${name}.yml`]);
+  return files[`.github/workflows/${name}.yml`];
 }
 
 function step(job: any, name: string) {
@@ -56,7 +55,7 @@ test('adds extra npm dist-tags', () => {
 });
 
 test('publishes Go modules to the branch of the major version', () => {
-  const files = Testing.synth(new ConstructProject({
+  const { files } = Testing.snapshot(new ConstructProject({
     authorName: 'Test Author',
     repo: 'mrgrain/test',
     cdkVersion: '2.1.0',
@@ -87,7 +86,7 @@ describe('VERSIONS.md', () => {
     if (columns) {
       components.VersionsFile.of(project)?.addColumn('Node.js', { v3: '>= 20.0.0', v2: '>= 18.0.0' });
     }
-    return Testing.synth(project)['VERSIONS.md'].split('\n');
+    return Testing.snapshot(project).files['VERSIONS.md'].split('\n');
   }
 
   test('lists the major versions and their support', () => {

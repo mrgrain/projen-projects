@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
-import { synthSnapshot } from 'projen/lib/util/synth';
+import { Testing } from 'projen';
 import { TypeScriptProject } from '../src';
 
 test('default snapshot', () => {
@@ -11,7 +11,7 @@ test('default snapshot', () => {
     release: true,
   });
 
-  expect(synthSnapshot(project)).toMatchSnapshot();
+  expect(Testing.snapshot(project).text).toMatchSnapshot();
 });
 
 test('can set dependency with version constraint', () => {
@@ -22,7 +22,7 @@ test('can set dependency with version constraint', () => {
     devDeps: ['jest@27'],
   });
 
-  expect(synthSnapshot(project)).toMatchSnapshot();
+  expect(Testing.snapshot(project).text).toMatchSnapshot();
 });
 
 test('can set custom workflow version', () => {
@@ -32,7 +32,8 @@ test('can set custom workflow version', () => {
     workflowNodeVersion: 'lts/-1',
   });
 
-  expect(synthSnapshot(project)['.github/workflows/build.yml']).toContain('lts/-1');
+  const setupNode = Testing.snapshot(project).files['.github/workflows/build.yml'].jobs.build.steps.find((step: any) => step.uses?.startsWith('actions/setup-node'));
+  expect(setupNode.with['node-version']).toBe('lts/-1');
 });
 
 test('does not have a projen peer dep', () => {
@@ -41,7 +42,7 @@ test('does not have a projen peer dep', () => {
     repo: 'mrgrain/test',
   });
 
-  expect(synthSnapshot(project)['package.json'].peerDependencies?.projen).toBeUndefined();
+  expect(Testing.snapshot(project).files['package.json'].peerDependencies?.projen).toBeUndefined();
 });
 
 test('auto-approves dependabot PRs', () => {
@@ -50,7 +51,7 @@ test('auto-approves dependabot PRs', () => {
     repo: 'mrgrain/test',
   });
 
-  expect(synthSnapshot(project)['.github/workflows/auto-approve.yml']).toContain("github.event.pull_request.user.login == 'dependabot[bot]'");
+  expect(Testing.snapshot(project).files['.github/workflows/auto-approve.yml'].jobs.approve.if).toContain("github.event.pull_request.user.login == 'dependabot[bot]'");
 });
 
 test('only exports the entrypoint', () => {
@@ -59,7 +60,7 @@ test('only exports the entrypoint', () => {
     repo: 'mrgrain/test',
   });
 
-  expect(synthSnapshot(project)['package.json'].exports).toEqual({
+  expect(Testing.snapshot(project).files['package.json'].exports).toEqual({
     '.': { types: './lib/index.d.ts', default: './lib/index.js' },
     './package.json': './package.json',
   });
@@ -79,7 +80,7 @@ test('exports submodules', () => {
     outdir,
   });
 
-  expect(Object.keys(synthSnapshot(project)['package.json'].exports)).toEqual([
+  expect(Object.keys(Testing.snapshot(project).files['package.json'].exports)).toEqual([
     '.',
     './features',
     './features/nested',
@@ -99,7 +100,7 @@ test('can turn off submodule exports', () => {
     exportSubmodules: false,
   });
 
-  expect(synthSnapshot(project)['package.json'].exports).not.toHaveProperty(['./features']);
+  expect(Testing.snapshot(project).files['package.json'].exports).not.toHaveProperty(['./features']);
 });
 
 test('can turn off the export map', () => {
@@ -109,7 +110,7 @@ test('can turn off the export map', () => {
     exportMap: false,
   });
 
-  expect(synthSnapshot(project)['package.json'].exports).toBeUndefined();
+  expect(Testing.snapshot(project).files['package.json'].exports).toBeUndefined();
 });
 
 test('can add additional exports', () => {
@@ -119,11 +120,11 @@ test('can add additional exports', () => {
     additionalExports: { './cli': './lib/cli.js' },
   });
 
-  expect(synthSnapshot(project)['package.json'].exports).toHaveProperty(['./cli'], './lib/cli.js');
+  expect(Testing.snapshot(project).files['package.json'].exports).toHaveProperty(['./cli'], './lib/cli.js');
 });
 
 test('formats code with eslint in VS Code', () => {
-  const files = synthSnapshot(new TypeScriptProject({
+  const { files } = Testing.snapshot(new TypeScriptProject({
     authorName: 'Test Author',
     repo: 'mrgrain/test',
   }));
@@ -133,7 +134,7 @@ test('formats code with eslint in VS Code', () => {
 });
 
 test('can turn off VS Code settings', () => {
-  const files = synthSnapshot(new TypeScriptProject({
+  const { files } = Testing.snapshot(new TypeScriptProject({
     authorName: 'Test Author',
     repo: 'mrgrain/test',
     vscode: false,
@@ -148,7 +149,7 @@ test('does not allow console output outside of tests and projen scripts', () => 
     repo: 'mrgrain/test',
   });
 
-  const eslint = synthSnapshot(project)['.eslintrc.json'];
+  const eslint = Testing.snapshot(project).files['.eslintrc.json'];
   expect(eslint.rules['no-console']).toBe('error');
   expect(eslint.overrides).toContainEqual({
     files: ['test/**', 'projenrc/**', '.projenrc.ts'],

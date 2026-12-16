@@ -436,7 +436,7 @@
             "--peer",
             "--no-deprecated",
             "--dep=dev",
-            "--filter=@jsii/spec,@mrgrain/jsii-struct-builder,@types/jest,eslint-import-resolver-typescript,eslint-plugin-import,jest,jsii-diff,jsii-pacmak,projen,ts-jest,tsx,yaml"
+            "--filter=@jsii/spec,@mrgrain/jsii-struct-builder,@types/jest,eslint-import-resolver-typescript,eslint-plugin-import,jest,jsii-diff,jsii-pacmak,projen,ts-jest,tsx"
           ]
         },
         {
@@ -468,8 +468,7 @@
             "projen",
             "ts-jest",
             "tsx",
-            "typescript",
-            "yaml"
+            "typescript"
           ]
         },
         {

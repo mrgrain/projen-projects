@@ -1,5 +1,4 @@
 import { Testing } from 'projen';
-import { parse } from 'yaml';
 import { ConstructProject } from '../src';
 
 test('default snapshot', () => {
@@ -10,7 +9,7 @@ test('default snapshot', () => {
     release: true,
   });
 
-  expect(Testing.synth(project)).toMatchSnapshot();
+  expect(Testing.snapshot(project).text).toMatchSnapshot();
 });
 
 test('exports the jsii assembly', () => {
@@ -20,7 +19,7 @@ test('exports the jsii assembly', () => {
     cdkVersion: '2.1.0',
   });
 
-  expect(Testing.synth(project)['package.json'].exports).toHaveProperty(['./.jsii'], './.jsii');
+  expect(Testing.snapshot(project).files['package.json'].exports).toHaveProperty(['./.jsii'], './.jsii');
 });
 
 test('compiles code examples in strict mode', () => {
@@ -30,7 +29,7 @@ test('compiles code examples in strict mode', () => {
     cdkVersion: '2.1.0',
   });
 
-  const files = Testing.synth(project);
+  const files = Testing.snapshot(project).files;
   expect(files['package.json'].jsiiRosetta).toEqual({ strict: true });
   expect(files['.projen/tasks.json'].tasks['post-compile'].steps).toContainEqual({ spawn: 'rosetta' });
 });
@@ -43,7 +42,7 @@ test('can turn off strict mode for code examples', () => {
     rosettaStrict: false,
   });
 
-  expect(Testing.synth(project)['package.json'].jsiiRosetta).toEqual({ strict: false });
+  expect(Testing.snapshot(project).files['package.json'].jsiiRosetta).toEqual({ strict: false });
 });
 
 test('publishes to PyPI and NuGet with trusted publishing', () => {
@@ -56,7 +55,7 @@ test('publishes to PyPI and NuGet with trusted publishing', () => {
     publishToNuget: { dotNetNamespace: 'Mrgrain.Test', packageId: 'Mrgrain.Test' },
   });
 
-  const release = parse(Testing.synth(project)['.github/workflows/release.yml']);
+  const release = Testing.snapshot(project).files['.github/workflows/release.yml'];
   expect(release.jobs.release_pypi.steps.at(-1).env.PYPI_TRUSTED_PUBLISHER).toBe('true');
   expect(release.jobs.release_nuget.steps.at(-1).env.NUGET_TRUSTED_PUBLISHER).toBe('true');
 });
@@ -68,5 +67,5 @@ test('does not publish the API reference', () => {
     cdkVersion: '2.1.0',
   });
 
-  expect(Testing.synth(project)['.npmignore'].split('\n')).toContain('/API.md');
+  expect(Testing.snapshot(project).files['.npmignore'].split('\n')).toContain('/API.md');
 });
