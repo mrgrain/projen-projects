@@ -5,7 +5,6 @@
 !/.projen/files.json
 !/.kodiak.toml
 !/.github/workflows/pull-request-lint.yml
-!/.github/workflows/auto-approve.yml
 !/package.json
 !/LICENSE
 !/.npmignore

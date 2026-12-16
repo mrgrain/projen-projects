@@ -1173,6 +1173,7 @@ export interface TypeScriptProjectOptions {
   readonly automationEnvironment?: string;
   /**
    * Allow the repo owner to self approve PRs by putting a label on it.
+   * With Kodiak, any pull request with the `auto-approve` label is approved, because Kodiak cannot check the author and the label together. Only users with triage or write access can add labels.
    * @default true
    * @stability stable
    */
