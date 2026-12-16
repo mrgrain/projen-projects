@@ -47,7 +47,7 @@ export interface MajorVersionBranch {
   /**
    * The minimum Node.js version of this major version.
    * Sets `minNodeVersion` on this branch, and is shown in `VERSIONS.md`.
-   * Supports aliases like `lts/-2`.
+   * Supports aliases like `lts/-2`, which are resolved to the version they currently stand for.
    * @example 'lts/-2'
    * @default - the `minNodeVersion` project option
    */
@@ -56,7 +56,7 @@ export interface MajorVersionBranch {
   /**
    * The Node.js version workflows run with on this branch.
    * Sets `workflowNodeVersion` on this branch.
-   * @default - the `workflowNodeVersion` project option
+   * @default - `minNodeVersion` of this branch if set, otherwise the `workflowNodeVersion` project option
    */
   readonly workflowNodeVersion?: string;
 
@@ -90,7 +90,7 @@ export interface ConstructMajorVersionBranch extends JsiiMajorVersionBranch {
    * @example '2.51.0'
    * @default - the `cdkVersion` project option
    */
-  readonly cdkVersion?: string;
+  readonly minCdkVersion?: string;
 }
 
 /**

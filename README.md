@@ -97,7 +97,8 @@ A branch entry can also set the versions that branch is built with.
 The entry of `branch` sets the matching project options, unless the project sets them itself:
 
 - All project types: `minNodeVersion`, `workflowNodeVersion` and `typescriptVersion`.
-- Construct projects also: `jsiiVersion` and `cdkVersion`.
+  `minNodeVersion` can be an alias like `lts/-2`. `package.json` gets the version it currently stands for, and workflows use the alias, unless the branch sets `workflowNodeVersion`.
+- Construct projects also: `jsiiVersion` and `minCdkVersion`, which sets `cdkVersion`.
 
 ```ts
 new ConstructProject({
@@ -105,8 +106,8 @@ new ConstructProject({
   majorVersions: {
     branch: 'v5',
     branches: {
-      v5: { majorVersion: 5, minNodeVersion: 'lts/-2', cdkVersion: '2.51.0', jsiiVersion: '6.0.x' },
-      v4: { majorVersion: 4, minNodeVersion: '14.0.0', cdkVersion: '2.12.0', jsiiVersion: '1.x', supportedUntil: new Date('2024-12-01') },
+      v5: { majorVersion: 5, minNodeVersion: 'lts/-2', minCdkVersion: '2.51.0', jsiiVersion: '6.0.x' },
+      v4: { majorVersion: 4, minNodeVersion: '14.0.0', workflowNodeVersion: '16.x', minCdkVersion: '2.12.0', jsiiVersion: '1.x', supportedUntil: new Date('2024-12-01') },
     },
   },
 });

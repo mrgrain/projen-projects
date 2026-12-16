@@ -78,8 +78,8 @@ describe('versions of each branch', () => {
         branch: 'v2',
         versionsFile: true,
         branches: {
-          v3: { majorVersion: 3, minNodeVersion: 'lts/-2', cdkVersion: '2.100.0', jsiiVersion: '6.0.x' },
-          v2: { majorVersion: 2, minNodeVersion: '18.0.0', cdkVersion: '2.1.0', jsiiVersion: '5.9.x', supportedUntil: new Date('2999-01-01') },
+          v3: { majorVersion: 3, minNodeVersion: 'lts/-2', minCdkVersion: '2.100.0', jsiiVersion: '6.0.x' },
+          v2: { majorVersion: 2, minNodeVersion: '18.0.0', minCdkVersion: '2.1.0', jsiiVersion: '5.9.x', supportedUntil: new Date('2999-01-01') },
         },
       },
     })).files;
@@ -95,6 +95,25 @@ describe('versions of each branch', () => {
 
   test('project options win over the entry of this branch', () => {
     expect(construct('2.200.0')['package.json'].peerDependencies['aws-cdk-lib']).toBe('^2.200.0');
+  });
+
+  test('resolves a Node.js alias for package.json and keeps it for workflows', () => {
+    const files = Testing.snapshot(new TypeScriptProject({
+      authorName: 'Test Author',
+      repo: 'mrgrain/test',
+      majorVersions: { branch: 'v3', branches: { v3: { majorVersion: 3, minNodeVersion: 'lts/-2' } } },
+    })).files;
+    const setupNode = files['.github/workflows/build.yml'].jobs.build.steps.find((s: any) => s.uses?.startsWith('actions/setup-node'));
+
+    expect(files['package.json'].engines.node).toBe(`>= ${components.NodeVersion.specToVersion('lts/-2')}`);
+    expect(setupNode.with['node-version']).toBe('lts/-2');
+  });
+
+  test('workflows use the minimum Node.js version of the branch by default', () => {
+    const files = construct();
+    const setupNode = files['.github/workflows/build.yml'].jobs.build.steps.find((s: any) => s.uses?.startsWith('actions/setup-node'));
+
+    expect(setupNode.with['node-version']).toBe('18.0.0');
   });
 
   test('shows the Node.js and AWS CDK versions in VERSIONS.md', () => {

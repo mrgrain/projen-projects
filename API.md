@@ -6010,7 +6010,7 @@ const constructMajorVersionBranch: components.ConstructMajorVersionBranch = { ..
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
 | <code><a href="#mrpj.components.ConstructMajorVersionBranch.property.majorVersion">majorVersion</a></code> | <code>number</code> | The major version released from this branch. |
-| <code><a href="#mrpj.components.ConstructMajorVersionBranch.property.minNodeVersion">minNodeVersion</a></code> | <code>string</code> | The minimum Node.js version of this major version. Sets `minNodeVersion` on this branch, and is shown in `VERSIONS.md`. Supports aliases like `lts/-2`. |
+| <code><a href="#mrpj.components.ConstructMajorVersionBranch.property.minNodeVersion">minNodeVersion</a></code> | <code>string</code> | The minimum Node.js version of this major version. Sets `minNodeVersion` on this branch, and is shown in `VERSIONS.md`. Supports aliases like `lts/-2`, which are resolved to the version they currently stand for. |
 | <code><a href="#mrpj.components.ConstructMajorVersionBranch.property.npmDistTags">npmDistTags</a></code> | <code>string[]</code> | More npm dist-tags that point to the latest release from this branch. |
 | <code><a href="#mrpj.components.ConstructMajorVersionBranch.property.prerelease">prerelease</a></code> | <code>string</code> | Release prereleases with this identifier, e.g. `beta`. |
 | <code><a href="#mrpj.components.ConstructMajorVersionBranch.property.releaseSchedule">releaseSchedule</a></code> | <code>string</code> | Release this branch on a schedule instead of on every push, as a cron expression. |
@@ -6018,7 +6018,7 @@ const constructMajorVersionBranch: components.ConstructMajorVersionBranch = { ..
 | <code><a href="#mrpj.components.ConstructMajorVersionBranch.property.typescriptVersion">typescriptVersion</a></code> | <code>string</code> | The TypeScript version this major version is built with. |
 | <code><a href="#mrpj.components.ConstructMajorVersionBranch.property.workflowNodeVersion">workflowNodeVersion</a></code> | <code>string</code> | The Node.js version workflows run with on this branch. Sets `workflowNodeVersion` on this branch. |
 | <code><a href="#mrpj.components.ConstructMajorVersionBranch.property.jsiiVersion">jsiiVersion</a></code> | <code>string</code> | The jsii version this major version is built with. |
-| <code><a href="#mrpj.components.ConstructMajorVersionBranch.property.cdkVersion">cdkVersion</a></code> | <code>string</code> | The minimum AWS CDK version of this major version. |
+| <code><a href="#mrpj.components.ConstructMajorVersionBranch.property.minCdkVersion">minCdkVersion</a></code> | <code>string</code> | The minimum AWS CDK version of this major version. |
 
 ---
 
@@ -6043,7 +6043,7 @@ public readonly minNodeVersion: string;
 - *Type:* string
 - *Default:* the `minNodeVersion` project option
 
-The minimum Node.js version of this major version. Sets `minNodeVersion` on this branch, and is shown in `VERSIONS.md`. Supports aliases like `lts/-2`.
+The minimum Node.js version of this major version. Sets `minNodeVersion` on this branch, and is shown in `VERSIONS.md`. Supports aliases like `lts/-2`, which are resolved to the version they currently stand for.
 
 ---
 
@@ -6150,7 +6150,7 @@ public readonly workflowNodeVersion: string;
 ```
 
 - *Type:* string
-- *Default:* the `workflowNodeVersion` project option
+- *Default:* `minNodeVersion` of this branch if set, otherwise the `workflowNodeVersion` project option
 
 The Node.js version workflows run with on this branch. Sets `workflowNodeVersion` on this branch.
 
@@ -6171,10 +6171,10 @@ Sets `jsiiVersion` on this branch.
 
 ---
 
-##### `cdkVersion`<sup>Optional</sup> <a name="cdkVersion" id="mrpj.components.ConstructMajorVersionBranch.property.cdkVersion"></a>
+##### `minCdkVersion`<sup>Optional</sup> <a name="minCdkVersion" id="mrpj.components.ConstructMajorVersionBranch.property.minCdkVersion"></a>
 
 ```typescript
-public readonly cdkVersion: string;
+public readonly minCdkVersion: string;
 ```
 
 - *Type:* string
@@ -9547,7 +9547,7 @@ const jsiiMajorVersionBranch: components.JsiiMajorVersionBranch = { ... }
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
 | <code><a href="#mrpj.components.JsiiMajorVersionBranch.property.majorVersion">majorVersion</a></code> | <code>number</code> | The major version released from this branch. |
-| <code><a href="#mrpj.components.JsiiMajorVersionBranch.property.minNodeVersion">minNodeVersion</a></code> | <code>string</code> | The minimum Node.js version of this major version. Sets `minNodeVersion` on this branch, and is shown in `VERSIONS.md`. Supports aliases like `lts/-2`. |
+| <code><a href="#mrpj.components.JsiiMajorVersionBranch.property.minNodeVersion">minNodeVersion</a></code> | <code>string</code> | The minimum Node.js version of this major version. Sets `minNodeVersion` on this branch, and is shown in `VERSIONS.md`. Supports aliases like `lts/-2`, which are resolved to the version they currently stand for. |
 | <code><a href="#mrpj.components.JsiiMajorVersionBranch.property.npmDistTags">npmDistTags</a></code> | <code>string[]</code> | More npm dist-tags that point to the latest release from this branch. |
 | <code><a href="#mrpj.components.JsiiMajorVersionBranch.property.prerelease">prerelease</a></code> | <code>string</code> | Release prereleases with this identifier, e.g. `beta`. |
 | <code><a href="#mrpj.components.JsiiMajorVersionBranch.property.releaseSchedule">releaseSchedule</a></code> | <code>string</code> | Release this branch on a schedule instead of on every push, as a cron expression. |
@@ -9579,7 +9579,7 @@ public readonly minNodeVersion: string;
 - *Type:* string
 - *Default:* the `minNodeVersion` project option
 
-The minimum Node.js version of this major version. Sets `minNodeVersion` on this branch, and is shown in `VERSIONS.md`. Supports aliases like `lts/-2`.
+The minimum Node.js version of this major version. Sets `minNodeVersion` on this branch, and is shown in `VERSIONS.md`. Supports aliases like `lts/-2`, which are resolved to the version they currently stand for.
 
 ---
 
@@ -9686,7 +9686,7 @@ public readonly workflowNodeVersion: string;
 ```
 
 - *Type:* string
-- *Default:* the `workflowNodeVersion` project option
+- *Default:* `minNodeVersion` of this branch if set, otherwise the `workflowNodeVersion` project option
 
 The Node.js version workflows run with on this branch. Sets `workflowNodeVersion` on this branch.
 
@@ -10138,7 +10138,7 @@ const majorVersionBranch: components.MajorVersionBranch = { ... }
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
 | <code><a href="#mrpj.components.MajorVersionBranch.property.majorVersion">majorVersion</a></code> | <code>number</code> | The major version released from this branch. |
-| <code><a href="#mrpj.components.MajorVersionBranch.property.minNodeVersion">minNodeVersion</a></code> | <code>string</code> | The minimum Node.js version of this major version. Sets `minNodeVersion` on this branch, and is shown in `VERSIONS.md`. Supports aliases like `lts/-2`. |
+| <code><a href="#mrpj.components.MajorVersionBranch.property.minNodeVersion">minNodeVersion</a></code> | <code>string</code> | The minimum Node.js version of this major version. Sets `minNodeVersion` on this branch, and is shown in `VERSIONS.md`. Supports aliases like `lts/-2`, which are resolved to the version they currently stand for. |
 | <code><a href="#mrpj.components.MajorVersionBranch.property.npmDistTags">npmDistTags</a></code> | <code>string[]</code> | More npm dist-tags that point to the latest release from this branch. |
 | <code><a href="#mrpj.components.MajorVersionBranch.property.prerelease">prerelease</a></code> | <code>string</code> | Release prereleases with this identifier, e.g. `beta`. |
 | <code><a href="#mrpj.components.MajorVersionBranch.property.releaseSchedule">releaseSchedule</a></code> | <code>string</code> | Release this branch on a schedule instead of on every push, as a cron expression. |
@@ -10169,7 +10169,7 @@ public readonly minNodeVersion: string;
 - *Type:* string
 - *Default:* the `minNodeVersion` project option
 
-The minimum Node.js version of this major version. Sets `minNodeVersion` on this branch, and is shown in `VERSIONS.md`. Supports aliases like `lts/-2`.
+The minimum Node.js version of this major version. Sets `minNodeVersion` on this branch, and is shown in `VERSIONS.md`. Supports aliases like `lts/-2`, which are resolved to the version they currently stand for.
 
 ---
 
@@ -10276,7 +10276,7 @@ public readonly workflowNodeVersion: string;
 ```
 
 - *Type:* string
-- *Default:* the `workflowNodeVersion` project option
+- *Default:* `minNodeVersion` of this branch if set, otherwise the `workflowNodeVersion` project option
 
 The Node.js version workflows run with on this branch. Sets `workflowNodeVersion` on this branch.
 

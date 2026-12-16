@@ -40,8 +40,10 @@ export const optionsMiddleware: OptionsMiddleware<MajorVersionsTrait> = (options
     defaultReleaseBranch: options.majorVersions.branch,
     majorVersion: own.majorVersion,
     prerelease: own.prerelease,
-    minNodeVersion: own.minNodeVersion,
-    workflowNodeVersion: own.workflowNodeVersion,
+    // package.json needs a version, not an alias like lts/-2
+    minNodeVersion: own.minNodeVersion && NodeVersion.specToVersion(own.minNodeVersion),
+    // workflows can use the alias, so they follow it to newer versions
+    workflowNodeVersion: own.workflowNodeVersion ?? own.minNodeVersion,
     typescriptVersion: own.typescriptVersion,
   }, options);
 };
@@ -51,7 +53,7 @@ export const jsiiOptionsMiddleware: OptionsMiddleware<JsiiMajorVersionsTrait> = 
 }, options);
 
 export const constructOptionsMiddleware: OptionsMiddleware<ConstructMajorVersionsTrait> = (options) => deepMerge({
-  cdkVersion: ownBranch(options)?.cdkVersion,
+  cdkVersion: ownBranch(options)?.minCdkVersion,
 }, options);
 
 export const featureMiddleware: FeatureMiddleware<javascript.NodeProject, MajorVersionsTrait> = (project, options) => {
@@ -73,7 +75,7 @@ export const featureMiddleware: FeatureMiddleware<javascript.NodeProject, MajorV
 
 export const constructFeatureMiddleware: FeatureMiddleware<awscdk.AwsCdkConstructLibrary, ConstructMajorVersionsTrait> = (project, options) => {
   // the same range projen uses for the aws-cdk-lib peer dependency
-  addColumn(project, 'AWS CDK', options.majorVersions?.branches ?? {}, ({ cdkVersion }) => cdkVersion && `^${cdkVersion}`);
+  addColumn(project, 'AWS CDK', options.majorVersions?.branches ?? {}, ({ minCdkVersion }) => minCdkVersion && `^${minCdkVersion}`);
 
   return project;
 };
