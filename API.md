@@ -5397,7 +5397,8 @@ public readonly DEFAULT_TS_JEST_TRANFORM_PATTERN: string;
 A `VERSIONS.md` file with the supported major versions.
 
 Lists every major version and how long it is supported.
-Use `addColumn()` to show more information for each major version.
+Use `addColumn()` to show more information for each major version,
+and `addContent()` to add more content after the table.
 
 #### Initializers <a name="Initializers" id="mrpj.components.VersionsFile.Initializer"></a>
 
@@ -5438,6 +5439,7 @@ new components.VersionsFile(scope: IConstruct, majorVersions: MajorVersions)
 | <code><a href="#mrpj.components.VersionsFile.projectCreation">projectCreation</a></code> | Called once, right after `synthesize()`, only when the project is created for the first time. |
 | <code><a href="#mrpj.components.VersionsFile.synthesize">synthesize</a></code> | Synthesizes files to the project output directory. |
 | <code><a href="#mrpj.components.VersionsFile.addColumn">addColumn</a></code> | Add a column to the table. |
+| <code><a href="#mrpj.components.VersionsFile.addContent">addContent</a></code> | Add content after the table, for example a section about npm dist-tags. |
 
 ---
 
@@ -5559,6 +5561,24 @@ the column heading.
 - *Type:* {[ key: string ]: string}
 
 the cell for each branch, by branch name, shown as written.
+
+---
+
+##### `addContent` <a name="addContent" id="mrpj.components.VersionsFile.addContent"></a>
+
+```typescript
+public addContent(markdown: string): void
+```
+
+Add content after the table, for example a section about npm dist-tags.
+
+Content is added in the order of the calls, separated by a blank line.
+
+###### `markdown`<sup>Required</sup> <a name="markdown" id="mrpj.components.VersionsFile.addContent.parameter.markdown"></a>
+
+- *Type:* string
+
+the content, as Markdown.
 
 ---
 
