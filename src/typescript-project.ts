@@ -1,6 +1,6 @@
 import { javascript, typescript } from 'projen';
 import { automation, defaultOptions, dependencies, ensureDependencies, eslint, exportMap, forceOptions, logo, nodeVersion, packageInfo, preventSelfDependency, release, trustedPublisherFix, upgrades, ensureUpgrades, majorVersions, ensureMajorVersions, latestPeerDependencies, vscode } from './features';
-import { kodiakAutoApproveLabels, protectAutomationCredentials } from './features/automation';
+import { protectAutomationCredentials } from './features/automation';
 import type { SvgFile, Wordmark } from './logo';
 import type { TypeScriptProjectOptions } from './typescript-project-options';
 import { configureFeatures, mergeOptions } from './utils';
@@ -47,7 +47,6 @@ export class TypeScriptProject extends typescript.TypeScriptProject {
       ensureUpgrades,
       ensureMajorVersions,
       protectAutomationCredentials,
-      kodiakAutoApproveLabels,
     )(this, opts);
   }
 }

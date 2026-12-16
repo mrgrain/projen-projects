@@ -1,6 +1,6 @@
 import { cdk, javascript, typescript } from 'projen';
 import { automation, defaultOptions, dependencies, ensureDependencies, eslint, exportMap, forceOptions, logo, nodeVersion, packageInfo, preventSelfDependency, release, rosetta, trustedPublisherFix, ignoreApiDocs, upgrades, ensureUpgrades, majorVersions, ensureMajorVersions, latestPeerDependencies, vscode } from './features';
-import { kodiakAutoApproveLabels, protectAutomationCredentials } from './features/automation';
+import { protectAutomationCredentials } from './features/automation';
 import type { SvgFile, Wordmark } from './logo';
 import type { ProjenProjectOptions } from './projen-project-options';
 import { configureFeatures, mergeOptions } from './utils';
@@ -44,6 +44,8 @@ export class ProjenProject extends cdk.JsiiProject {
         projenrcTs: true,
         jsiiVersion: '6.0.x',
         typescriptVersion: '6.0.x',
+        // only sets the projen peer dependency, the dev dependency stays upgradable
+        projenVersion: undefined,
       }),
     )(options);
 
@@ -64,7 +66,6 @@ export class ProjenProject extends cdk.JsiiProject {
       ensureUpgrades,
       ensureMajorVersions,
       protectAutomationCredentials,
-      kodiakAutoApproveLabels,
     )(this, opts);
   }
 }
