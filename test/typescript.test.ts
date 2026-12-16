@@ -60,6 +60,18 @@ test('Kodiak approves pull requests from the automation and dependabot, or with 
   expect(files).not.toHaveProperty(['.github/workflows/auto-approve.yml']);
 });
 
+test('creates app tokens with the Client ID', () => {
+  const project = new TypeScriptProject({
+    authorName: 'Test Author',
+    repo: 'mrgrain/test',
+    automationAppName: 'my-app',
+  });
+
+  const steps = Testing.snapshot(project).files['.github/workflows/upgrade.yml'].jobs.pr.steps;
+  expect(steps.find((step: any) => step.id === 'generate_token').with['client-id']).toBe('${{ secrets.PROJEN_APP_CLIENT_ID }}');
+  expect(steps.map((step: any) => step.id)).not.toContain('check_github_app_credentials');
+});
+
 test('approves pull requests with a workflow without Kodiak', () => {
   const project = new TypeScriptProject({
     authorName: 'Test Author',

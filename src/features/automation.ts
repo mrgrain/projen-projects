@@ -69,6 +69,8 @@ export const optionsMiddleware: OptionsMiddleware<AutomationOptionsTrait> = (opt
       },
       projenCredentials: ifSet(options.automationAppName, github.GithubCredentials.fromApp({
         environment: automationEnvironment,
+        // the Client ID replaces the deprecated App ID
+        clientIdSecret: 'PROJEN_APP_CLIENT_ID',
       })),
       pullRequestLintOptions: {
         semanticTitleOptions: {
