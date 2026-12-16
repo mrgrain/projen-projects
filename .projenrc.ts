@@ -15,6 +15,8 @@ const project = new ProjenProject({
   // Release & Automation
   release: true,
   automationAppName: 'projen-builder',
+  // Kodiak approve labels
+  projenVersion: '0.x >=0.105.38',
   testLatestPeerDependencies: true,
 
   // Marketing

@@ -35,6 +35,7 @@ export const optionsMiddleware: OptionsMiddleware<AutomationOptionsTrait> = (opt
         approve: {
           // Kodiak expects bot users without the [bot] suffix
           autoApproveUsernames: noEmpties([options.automationAppName, 'dependabot']),
+          autoApproveLabels: noEmpties([kodiakAutoApproveLabel(options)]),
         },
       },
     },
@@ -82,19 +83,6 @@ export const optionsMiddleware: OptionsMiddleware<AutomationOptionsTrait> = (opt
 };
 
 export const ALLOWED_COMMIT_TYPES_DEFAULT = ['feat', 'fix', 'chore', 'revert', 'docs', 'ci'];
-
-/**
- * Let Kodiak approve pull requests with the auto-approve label.
- */
-export const kodiakAutoApproveLabels: FeatureMiddleware<javascript.NodeProject, AutomationOptionsTrait> = (project, options) => {
-  const label = kodiakAutoApproveLabel(options);
-  if (label) {
-    // projen's Kodiak options don't support labels yet
-    project.tryFindObjectFile('.kodiak.toml')?.addOverride('approve.auto_approve_labels', [label]);
-  }
-
-  return project;
-};
 
 export const protectAutomationCredentials: FeatureMiddleware<javascript.NodeProject, AutomationOptionsTrait> = (project, options) => {
   if (options.automationEnvironment) {
