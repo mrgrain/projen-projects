@@ -259,6 +259,22 @@ export class ExtendedStruct extends ProjenStruct {
           remarks: 'When turned off, code examples are still compiled, but failures are only reported.',
           default: 'true',
         },
+      })
+      .add({
+        name: 'rosettaExampleDependencies',
+        optional: true,
+        type: {
+          collection: {
+            kind: CollectionKind.Map,
+            elementtype: { primitive: PrimitiveType.String },
+          },
+        },
+        docs: {
+          summary: 'More packages that code examples can import, with their version ranges.',
+          remarks: 'Examples can always import the package itself and its dependencies and peer dependencies. Add packages that only the examples use, for example `@types/node`.',
+          example: "{ '@types/node': '^20' }",
+          default: '- no more packages',
+        },
       });
   }
 
