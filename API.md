@@ -5925,6 +5925,7 @@ const constructProjectOptions: ConstructProjectOptions = { ... }
 | <code><a href="#mrpj.ConstructProjectOptions.property.stale">stale</a></code> | <code>boolean</code> | Auto-close of stale issues and pull request. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.staleOptions">staleOptions</a></code> | <code>projen.github.StaleOptions</code> | Auto-close stale issues and pull requests. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.testdir">testdir</a></code> | <code>string</code> | Jest tests directory. |
+| <code><a href="#mrpj.ConstructProjectOptions.property.testLatestPeerDependencies">testLatestPeerDependencies</a></code> | <code>boolean</code> | Also build and test pull requests against the latest versions of all peer dependencies. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.tsconfig">tsconfig</a></code> | <code>projen.javascript.TypescriptConfigOptions</code> | Custom TSConfig. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.tsconfigDev">tsconfigDev</a></code> | <code>projen.javascript.TypescriptConfigOptions</code> | Custom tsconfig options for the development tsconfig.json file (used for testing). |
 | <code><a href="#mrpj.ConstructProjectOptions.property.tsconfigDevFile">tsconfigDevFile</a></code> | <code>string</code> | The name (and path) of the development tsconfig file. |
@@ -8468,6 +8469,21 @@ compile the code in-memory.
 
 ---
 
+##### `testLatestPeerDependencies`<sup>Optional</sup> <a name="testLatestPeerDependencies" id="mrpj.ConstructProjectOptions.property.testLatestPeerDependencies"></a>
+
+```typescript
+public readonly testLatestPeerDependencies: boolean;
+```
+
+- *Type:* boolean
+- *Default:* false
+
+Also build and test pull requests against the latest versions of all peer dependencies.
+
+Catches new releases of peer dependencies that break the project, because users can install any version in the peer dependency range.
+
+---
+
 ##### `tsconfig`<sup>Optional</sup> <a name="tsconfig" id="mrpj.ConstructProjectOptions.property.tsconfig"></a>
 
 ```typescript
@@ -9558,6 +9574,7 @@ const projenProjectOptions: ProjenProjectOptions = { ... }
 | <code><a href="#mrpj.ProjenProjectOptions.property.stale">stale</a></code> | <code>boolean</code> | Auto-close of stale issues and pull request. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.staleOptions">staleOptions</a></code> | <code>projen.github.StaleOptions</code> | Auto-close stale issues and pull requests. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.testdir">testdir</a></code> | <code>string</code> | Jest tests directory. |
+| <code><a href="#mrpj.ProjenProjectOptions.property.testLatestPeerDependencies">testLatestPeerDependencies</a></code> | <code>boolean</code> | Also build and test pull requests against the latest versions of all peer dependencies. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.tsconfig">tsconfig</a></code> | <code>projen.javascript.TypescriptConfigOptions</code> | Custom TSConfig. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.tsconfigDev">tsconfigDev</a></code> | <code>projen.javascript.TypescriptConfigOptions</code> | Custom tsconfig options for the development tsconfig.json file (used for testing). |
 | <code><a href="#mrpj.ProjenProjectOptions.property.tsconfigDevFile">tsconfigDevFile</a></code> | <code>string</code> | The name (and path) of the development tsconfig file. |
@@ -11909,6 +11926,21 @@ compile the code in-memory.
 
 ---
 
+##### `testLatestPeerDependencies`<sup>Optional</sup> <a name="testLatestPeerDependencies" id="mrpj.ProjenProjectOptions.property.testLatestPeerDependencies"></a>
+
+```typescript
+public readonly testLatestPeerDependencies: boolean;
+```
+
+- *Type:* boolean
+- *Default:* false
+
+Also build and test pull requests against the latest versions of all peer dependencies.
+
+Catches new releases of peer dependencies that break the project, because users can install any version in the peer dependency range.
+
+---
+
 ##### `tsconfig`<sup>Optional</sup> <a name="tsconfig" id="mrpj.ProjenProjectOptions.property.tsconfig"></a>
 
 ```typescript
@@ -12587,6 +12619,7 @@ const typeScriptProjectOptions: TypeScriptProjectOptions = { ... }
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.stale">stale</a></code> | <code>boolean</code> | Auto-close of stale issues and pull request. |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.staleOptions">staleOptions</a></code> | <code>projen.github.StaleOptions</code> | Auto-close stale issues and pull requests. |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.testdir">testdir</a></code> | <code>string</code> | Jest tests directory. |
+| <code><a href="#mrpj.TypeScriptProjectOptions.property.testLatestPeerDependencies">testLatestPeerDependencies</a></code> | <code>boolean</code> | Also build and test pull requests against the latest versions of all peer dependencies. |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.tsconfig">tsconfig</a></code> | <code>projen.javascript.TypescriptConfigOptions</code> | Custom TSConfig. |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.tsconfigDev">tsconfigDev</a></code> | <code>projen.javascript.TypescriptConfigOptions</code> | Custom tsconfig options for the development tsconfig.json file (used for testing). |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.tsconfigDevFile">tsconfigDevFile</a></code> | <code>string</code> | The name (and path) of the development tsconfig file. |
@@ -14776,6 +14809,21 @@ If this directory is under `srcdir` (e.g. `src/test`, `src/__tests__`),
 then tests are going to be compiled into `lib/` and executed as javascript.
 If the test directory is outside of `src`, then we configure jest to
 compile the code in-memory.
+
+---
+
+##### `testLatestPeerDependencies`<sup>Optional</sup> <a name="testLatestPeerDependencies" id="mrpj.TypeScriptProjectOptions.property.testLatestPeerDependencies"></a>
+
+```typescript
+public readonly testLatestPeerDependencies: boolean;
+```
+
+- *Type:* boolean
+- *Default:* false
+
+Also build and test pull requests against the latest versions of all peer dependencies.
+
+Catches new releases of peer dependencies that break the project, because users can install any version in the peer dependency range.
 
 ---
 

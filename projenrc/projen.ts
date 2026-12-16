@@ -26,6 +26,7 @@ export class ProjenProjectOptionsBuilder extends Component {
       .automationConfig()
       .logoSystem()
       .exportMapConfig()
+      .latestPeerDependenciesConfig()
       .rosettaConfig()
       .withoutDeprecated()
       .upgradesConfig()
