@@ -5993,6 +5993,300 @@ When to upgrade dependencies.
 
 ---
 
+### ConstructMajorVersionBranch <a name="ConstructMajorVersionBranch" id="mrpj.components.ConstructMajorVersionBranch"></a>
+
+A branch that releases one major version of a construct library.
+
+#### Initializer <a name="Initializer" id="mrpj.components.ConstructMajorVersionBranch.Initializer"></a>
+
+```typescript
+import { components } from 'mrpj'
+
+const constructMajorVersionBranch: components.ConstructMajorVersionBranch = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#mrpj.components.ConstructMajorVersionBranch.property.majorVersion">majorVersion</a></code> | <code>number</code> | The major version released from this branch. |
+| <code><a href="#mrpj.components.ConstructMajorVersionBranch.property.minNodeVersion">minNodeVersion</a></code> | <code>string</code> | The minimum Node.js version of this major version. Sets `minNodeVersion` on this branch, and is shown in `VERSIONS.md`. Supports aliases like `lts/-2`. |
+| <code><a href="#mrpj.components.ConstructMajorVersionBranch.property.npmDistTags">npmDistTags</a></code> | <code>string[]</code> | More npm dist-tags that point to the latest release from this branch. |
+| <code><a href="#mrpj.components.ConstructMajorVersionBranch.property.prerelease">prerelease</a></code> | <code>string</code> | Release prereleases with this identifier, e.g. `beta`. |
+| <code><a href="#mrpj.components.ConstructMajorVersionBranch.property.releaseSchedule">releaseSchedule</a></code> | <code>string</code> | Release this branch on a schedule instead of on every push, as a cron expression. |
+| <code><a href="#mrpj.components.ConstructMajorVersionBranch.property.supportedUntil">supportedUntil</a></code> | <code>Date</code> | The last day this branch is supported. |
+| <code><a href="#mrpj.components.ConstructMajorVersionBranch.property.typescriptVersion">typescriptVersion</a></code> | <code>string</code> | The TypeScript version this major version is built with. |
+| <code><a href="#mrpj.components.ConstructMajorVersionBranch.property.workflowNodeVersion">workflowNodeVersion</a></code> | <code>string</code> | The Node.js version workflows run with on this branch. Sets `workflowNodeVersion` on this branch. |
+| <code><a href="#mrpj.components.ConstructMajorVersionBranch.property.jsiiVersion">jsiiVersion</a></code> | <code>string</code> | The jsii version this major version is built with. |
+| <code><a href="#mrpj.components.ConstructMajorVersionBranch.property.cdkVersion">cdkVersion</a></code> | <code>string</code> | The minimum AWS CDK version of this major version. |
+
+---
+
+##### `majorVersion`<sup>Required</sup> <a name="majorVersion" id="mrpj.components.ConstructMajorVersionBranch.property.majorVersion"></a>
+
+```typescript
+public readonly majorVersion: number;
+```
+
+- *Type:* number
+
+The major version released from this branch.
+
+---
+
+##### `minNodeVersion`<sup>Optional</sup> <a name="minNodeVersion" id="mrpj.components.ConstructMajorVersionBranch.property.minNodeVersion"></a>
+
+```typescript
+public readonly minNodeVersion: string;
+```
+
+- *Type:* string
+- *Default:* the `minNodeVersion` project option
+
+The minimum Node.js version of this major version. Sets `minNodeVersion` on this branch, and is shown in `VERSIONS.md`. Supports aliases like `lts/-2`.
+
+---
+
+*Example*
+
+```typescript
+'lts/-2'
+```
+
+
+##### `npmDistTags`<sup>Optional</sup> <a name="npmDistTags" id="mrpj.components.ConstructMajorVersionBranch.property.npmDistTags"></a>
+
+```typescript
+public readonly npmDistTags: string[];
+```
+
+- *Type:* string[]
+- *Default:* no extra dist-tags
+
+More npm dist-tags that point to the latest release from this branch.
+
+The npm trusted publisher must be allowed to manage dist-tags.
+
+---
+
+*Example*
+
+```typescript
+['cdk-v2']
+```
+
+
+##### `prerelease`<sup>Optional</sup> <a name="prerelease" id="mrpj.components.ConstructMajorVersionBranch.property.prerelease"></a>
+
+```typescript
+public readonly prerelease: string;
+```
+
+- *Type:* string
+- *Default:* normal releases
+
+Release prereleases with this identifier, e.g. `beta`.
+
+---
+
+##### `releaseSchedule`<sup>Optional</sup> <a name="releaseSchedule" id="mrpj.components.ConstructMajorVersionBranch.property.releaseSchedule"></a>
+
+```typescript
+public readonly releaseSchedule: string;
+```
+
+- *Type:* string
+- *Default:* released on every push
+
+Release this branch on a schedule instead of on every push, as a cron expression.
+
+A scheduled workflow on the default branch tags the next version and pushes the changelog to the branch.
+The release workflow then runs for the new tag.
+Pushing the tag needs the projen credentials, because tags pushed with `GITHUB_TOKEN` don't start workflows.
+
+---
+
+*Example*
+
+```typescript
+'0 5 1,15 * *'
+```
+
+
+##### `supportedUntil`<sup>Optional</sup> <a name="supportedUntil" id="mrpj.components.ConstructMajorVersionBranch.property.supportedUntil"></a>
+
+```typescript
+public readonly supportedUntil: Date;
+```
+
+- *Type:* Date
+- *Default:* supported indefinitely
+
+The last day this branch is supported.
+
+After this day, the default branch no longer releases it on a schedule.
+
+---
+
+##### `typescriptVersion`<sup>Optional</sup> <a name="typescriptVersion" id="mrpj.components.ConstructMajorVersionBranch.property.typescriptVersion"></a>
+
+```typescript
+public readonly typescriptVersion: string;
+```
+
+- *Type:* string
+- *Default:* the `typescriptVersion` project option
+
+The TypeScript version this major version is built with.
+
+Sets `typescriptVersion` on this branch.
+
+---
+
+##### `workflowNodeVersion`<sup>Optional</sup> <a name="workflowNodeVersion" id="mrpj.components.ConstructMajorVersionBranch.property.workflowNodeVersion"></a>
+
+```typescript
+public readonly workflowNodeVersion: string;
+```
+
+- *Type:* string
+- *Default:* the `workflowNodeVersion` project option
+
+The Node.js version workflows run with on this branch. Sets `workflowNodeVersion` on this branch.
+
+---
+
+##### `jsiiVersion`<sup>Optional</sup> <a name="jsiiVersion" id="mrpj.components.ConstructMajorVersionBranch.property.jsiiVersion"></a>
+
+```typescript
+public readonly jsiiVersion: string;
+```
+
+- *Type:* string
+- *Default:* the `jsiiVersion` project option
+
+The jsii version this major version is built with.
+
+Sets `jsiiVersion` on this branch.
+
+---
+
+##### `cdkVersion`<sup>Optional</sup> <a name="cdkVersion" id="mrpj.components.ConstructMajorVersionBranch.property.cdkVersion"></a>
+
+```typescript
+public readonly cdkVersion: string;
+```
+
+- *Type:* string
+- *Default:* the `cdkVersion` project option
+
+The minimum AWS CDK version of this major version.
+
+Sets `cdkVersion` on this branch, and is shown in `VERSIONS.md`.
+
+---
+
+*Example*
+
+```typescript
+'2.51.0'
+```
+
+
+### ConstructMajorVersionsOptions <a name="ConstructMajorVersionsOptions" id="mrpj.components.ConstructMajorVersionsOptions"></a>
+
+Release several major versions of a construct library from separate branches.
+
+#### Initializer <a name="Initializer" id="mrpj.components.ConstructMajorVersionsOptions.Initializer"></a>
+
+```typescript
+import { components } from 'mrpj'
+
+const constructMajorVersionsOptions: components.ConstructMajorVersionsOptions = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#mrpj.components.ConstructMajorVersionsOptions.property.branch">branch</a></code> | <code>string</code> | The branch this projen configuration is for. |
+| <code><a href="#mrpj.components.ConstructMajorVersionsOptions.property.branches">branches</a></code> | <code>{[ key: string ]: mrpj.components.ConstructMajorVersionBranch}</code> | Major version branches, including `branch`. |
+| <code><a href="#mrpj.components.ConstructMajorVersionsOptions.property.latest">latest</a></code> | <code>boolean</code> | Whether this branch releases the latest major version. |
+| <code><a href="#mrpj.components.ConstructMajorVersionsOptions.property.skipReleasePattern">skipReleasePattern</a></code> | <code>string</code> | Don't release a scheduled branch when its last commit message matches this regular expression. |
+| <code><a href="#mrpj.components.ConstructMajorVersionsOptions.property.versionsFile">versionsFile</a></code> | <code>boolean</code> | Add a `VERSIONS.md` file that lists all major versions and how long they are supported. Use `VersionsFile.of(project)` to add more columns. |
+
+---
+
+##### `branch`<sup>Required</sup> <a name="branch" id="mrpj.components.ConstructMajorVersionsOptions.property.branch"></a>
+
+```typescript
+public readonly branch: string;
+```
+
+- *Type:* string
+
+The branch this projen configuration is for.
+
+Every major version branch sets this to its own name, and it becomes the default release branch.
+
+---
+
+##### `branches`<sup>Required</sup> <a name="branches" id="mrpj.components.ConstructMajorVersionsOptions.property.branches"></a>
+
+```typescript
+public readonly branches: {[ key: string ]: ConstructMajorVersionBranch};
+```
+
+- *Type:* {[ key: string ]: mrpj.components.ConstructMajorVersionBranch}
+
+Major version branches, including `branch`.
+
+The default branch needs to list every branch with a `releaseSchedule`, because scheduled workflows only run from the default branch.
+The entry of `branch` sets the project options of this branch.
+
+---
+
+##### `latest`<sup>Optional</sup> <a name="latest" id="mrpj.components.ConstructMajorVersionsOptions.property.latest"></a>
+
+```typescript
+public readonly latest: boolean;
+```
+
+- *Type:* boolean
+- *Default:* decided at release time: the latest major version is released from the repository's default branch
+
+Whether this branch releases the latest major version.
+
+Releases of the latest major version get the `latest` npm dist-tag, all others get `latest-v<major>`.
+
+---
+
+##### `skipReleasePattern`<sup>Optional</sup> <a name="skipReleasePattern" id="mrpj.components.ConstructMajorVersionsOptions.property.skipReleasePattern"></a>
+
+```typescript
+public readonly skipReleasePattern: string;
+```
+
+- *Type:* string
+- *Default:* '^chore\\(release\\):'
+
+Don't release a scheduled branch when its last commit message matches this regular expression.
+
+---
+
+##### `versionsFile`<sup>Optional</sup> <a name="versionsFile" id="mrpj.components.ConstructMajorVersionsOptions.property.versionsFile"></a>
+
+```typescript
+public readonly versionsFile: boolean;
+```
+
+- *Type:* boolean
+- *Default:* false
+
+Add a `VERSIONS.md` file that lists all major versions and how long they are supported. Use `VersionsFile.of(project)` to add more columns.
+
+---
+
 ### ConstructProjectOptions <a name="ConstructProjectOptions" id="mrpj.ConstructProjectOptions"></a>
 
 ConstructProjectOptions.
@@ -6107,7 +6401,7 @@ const constructProjectOptions: ConstructProjectOptions = { ... }
 | <code><a href="#mrpj.ConstructProjectOptions.property.logging">logging</a></code> | <code>projen.LoggerOptions</code> | Configure logging options such as verbosity. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.logo">logo</a></code> | <code>mrpj.logo.ILogo</code> | Add a logo. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.majorVersion">majorVersion</a></code> | <code>number</code> | Major version to release from the default branch. |
-| <code><a href="#mrpj.ConstructProjectOptions.property.majorVersions">majorVersions</a></code> | <code>mrpj.components.MajorVersionsOptions</code> | Release several major versions from separate branches. |
+| <code><a href="#mrpj.ConstructProjectOptions.property.majorVersions">majorVersions</a></code> | <code>mrpj.components.ConstructMajorVersionsOptions</code> | Release several major versions from separate branches. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.maxNodeVersion">maxNodeVersion</a></code> | <code>string</code> | The maximum node version supported by this package. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.minMajorVersion">minMajorVersion</a></code> | <code>number</code> | Minimal Major version to release. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.minNodeVersion">minNodeVersion</a></code> | <code>string</code> | The minimum node version required by this package to function. |
@@ -7636,15 +7930,15 @@ If not specified, we bump the global latest version.
 ##### `majorVersions`<sup>Optional</sup> <a name="majorVersions" id="mrpj.ConstructProjectOptions.property.majorVersions"></a>
 
 ```typescript
-public readonly majorVersions: MajorVersionsOptions;
+public readonly majorVersions: ConstructMajorVersionsOptions;
 ```
 
-- *Type:* mrpj.components.MajorVersionsOptions
+- *Type:* mrpj.components.ConstructMajorVersionsOptions
 - *Default:* only the default release branch is released
 
 Release several major versions from separate branches.
 
-Sets `defaultReleaseBranch`, `majorVersion` and `prerelease` from the entry of `branch`.
+The entry of `branch` sets the release options and the versions this branch is built with. Options set directly win over it.
 
 ---
 
@@ -9236,6 +9530,277 @@ The directory with the integration tests.
 
 ---
 
+### JsiiMajorVersionBranch <a name="JsiiMajorVersionBranch" id="mrpj.components.JsiiMajorVersionBranch"></a>
+
+A branch that releases one major version of a jsii project.
+
+#### Initializer <a name="Initializer" id="mrpj.components.JsiiMajorVersionBranch.Initializer"></a>
+
+```typescript
+import { components } from 'mrpj'
+
+const jsiiMajorVersionBranch: components.JsiiMajorVersionBranch = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#mrpj.components.JsiiMajorVersionBranch.property.majorVersion">majorVersion</a></code> | <code>number</code> | The major version released from this branch. |
+| <code><a href="#mrpj.components.JsiiMajorVersionBranch.property.minNodeVersion">minNodeVersion</a></code> | <code>string</code> | The minimum Node.js version of this major version. Sets `minNodeVersion` on this branch, and is shown in `VERSIONS.md`. Supports aliases like `lts/-2`. |
+| <code><a href="#mrpj.components.JsiiMajorVersionBranch.property.npmDistTags">npmDistTags</a></code> | <code>string[]</code> | More npm dist-tags that point to the latest release from this branch. |
+| <code><a href="#mrpj.components.JsiiMajorVersionBranch.property.prerelease">prerelease</a></code> | <code>string</code> | Release prereleases with this identifier, e.g. `beta`. |
+| <code><a href="#mrpj.components.JsiiMajorVersionBranch.property.releaseSchedule">releaseSchedule</a></code> | <code>string</code> | Release this branch on a schedule instead of on every push, as a cron expression. |
+| <code><a href="#mrpj.components.JsiiMajorVersionBranch.property.supportedUntil">supportedUntil</a></code> | <code>Date</code> | The last day this branch is supported. |
+| <code><a href="#mrpj.components.JsiiMajorVersionBranch.property.typescriptVersion">typescriptVersion</a></code> | <code>string</code> | The TypeScript version this major version is built with. |
+| <code><a href="#mrpj.components.JsiiMajorVersionBranch.property.workflowNodeVersion">workflowNodeVersion</a></code> | <code>string</code> | The Node.js version workflows run with on this branch. Sets `workflowNodeVersion` on this branch. |
+| <code><a href="#mrpj.components.JsiiMajorVersionBranch.property.jsiiVersion">jsiiVersion</a></code> | <code>string</code> | The jsii version this major version is built with. |
+
+---
+
+##### `majorVersion`<sup>Required</sup> <a name="majorVersion" id="mrpj.components.JsiiMajorVersionBranch.property.majorVersion"></a>
+
+```typescript
+public readonly majorVersion: number;
+```
+
+- *Type:* number
+
+The major version released from this branch.
+
+---
+
+##### `minNodeVersion`<sup>Optional</sup> <a name="minNodeVersion" id="mrpj.components.JsiiMajorVersionBranch.property.minNodeVersion"></a>
+
+```typescript
+public readonly minNodeVersion: string;
+```
+
+- *Type:* string
+- *Default:* the `minNodeVersion` project option
+
+The minimum Node.js version of this major version. Sets `minNodeVersion` on this branch, and is shown in `VERSIONS.md`. Supports aliases like `lts/-2`.
+
+---
+
+*Example*
+
+```typescript
+'lts/-2'
+```
+
+
+##### `npmDistTags`<sup>Optional</sup> <a name="npmDistTags" id="mrpj.components.JsiiMajorVersionBranch.property.npmDistTags"></a>
+
+```typescript
+public readonly npmDistTags: string[];
+```
+
+- *Type:* string[]
+- *Default:* no extra dist-tags
+
+More npm dist-tags that point to the latest release from this branch.
+
+The npm trusted publisher must be allowed to manage dist-tags.
+
+---
+
+*Example*
+
+```typescript
+['cdk-v2']
+```
+
+
+##### `prerelease`<sup>Optional</sup> <a name="prerelease" id="mrpj.components.JsiiMajorVersionBranch.property.prerelease"></a>
+
+```typescript
+public readonly prerelease: string;
+```
+
+- *Type:* string
+- *Default:* normal releases
+
+Release prereleases with this identifier, e.g. `beta`.
+
+---
+
+##### `releaseSchedule`<sup>Optional</sup> <a name="releaseSchedule" id="mrpj.components.JsiiMajorVersionBranch.property.releaseSchedule"></a>
+
+```typescript
+public readonly releaseSchedule: string;
+```
+
+- *Type:* string
+- *Default:* released on every push
+
+Release this branch on a schedule instead of on every push, as a cron expression.
+
+A scheduled workflow on the default branch tags the next version and pushes the changelog to the branch.
+The release workflow then runs for the new tag.
+Pushing the tag needs the projen credentials, because tags pushed with `GITHUB_TOKEN` don't start workflows.
+
+---
+
+*Example*
+
+```typescript
+'0 5 1,15 * *'
+```
+
+
+##### `supportedUntil`<sup>Optional</sup> <a name="supportedUntil" id="mrpj.components.JsiiMajorVersionBranch.property.supportedUntil"></a>
+
+```typescript
+public readonly supportedUntil: Date;
+```
+
+- *Type:* Date
+- *Default:* supported indefinitely
+
+The last day this branch is supported.
+
+After this day, the default branch no longer releases it on a schedule.
+
+---
+
+##### `typescriptVersion`<sup>Optional</sup> <a name="typescriptVersion" id="mrpj.components.JsiiMajorVersionBranch.property.typescriptVersion"></a>
+
+```typescript
+public readonly typescriptVersion: string;
+```
+
+- *Type:* string
+- *Default:* the `typescriptVersion` project option
+
+The TypeScript version this major version is built with.
+
+Sets `typescriptVersion` on this branch.
+
+---
+
+##### `workflowNodeVersion`<sup>Optional</sup> <a name="workflowNodeVersion" id="mrpj.components.JsiiMajorVersionBranch.property.workflowNodeVersion"></a>
+
+```typescript
+public readonly workflowNodeVersion: string;
+```
+
+- *Type:* string
+- *Default:* the `workflowNodeVersion` project option
+
+The Node.js version workflows run with on this branch. Sets `workflowNodeVersion` on this branch.
+
+---
+
+##### `jsiiVersion`<sup>Optional</sup> <a name="jsiiVersion" id="mrpj.components.JsiiMajorVersionBranch.property.jsiiVersion"></a>
+
+```typescript
+public readonly jsiiVersion: string;
+```
+
+- *Type:* string
+- *Default:* the `jsiiVersion` project option
+
+The jsii version this major version is built with.
+
+Sets `jsiiVersion` on this branch.
+
+---
+
+### JsiiMajorVersionsOptions <a name="JsiiMajorVersionsOptions" id="mrpj.components.JsiiMajorVersionsOptions"></a>
+
+Release several major versions of a jsii project from separate branches.
+
+#### Initializer <a name="Initializer" id="mrpj.components.JsiiMajorVersionsOptions.Initializer"></a>
+
+```typescript
+import { components } from 'mrpj'
+
+const jsiiMajorVersionsOptions: components.JsiiMajorVersionsOptions = { ... }
+```
+
+#### Properties <a name="Properties" id="Properties"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#mrpj.components.JsiiMajorVersionsOptions.property.branch">branch</a></code> | <code>string</code> | The branch this projen configuration is for. |
+| <code><a href="#mrpj.components.JsiiMajorVersionsOptions.property.branches">branches</a></code> | <code>{[ key: string ]: mrpj.components.JsiiMajorVersionBranch}</code> | Major version branches, including `branch`. |
+| <code><a href="#mrpj.components.JsiiMajorVersionsOptions.property.latest">latest</a></code> | <code>boolean</code> | Whether this branch releases the latest major version. |
+| <code><a href="#mrpj.components.JsiiMajorVersionsOptions.property.skipReleasePattern">skipReleasePattern</a></code> | <code>string</code> | Don't release a scheduled branch when its last commit message matches this regular expression. |
+| <code><a href="#mrpj.components.JsiiMajorVersionsOptions.property.versionsFile">versionsFile</a></code> | <code>boolean</code> | Add a `VERSIONS.md` file that lists all major versions and how long they are supported. Use `VersionsFile.of(project)` to add more columns. |
+
+---
+
+##### `branch`<sup>Required</sup> <a name="branch" id="mrpj.components.JsiiMajorVersionsOptions.property.branch"></a>
+
+```typescript
+public readonly branch: string;
+```
+
+- *Type:* string
+
+The branch this projen configuration is for.
+
+Every major version branch sets this to its own name, and it becomes the default release branch.
+
+---
+
+##### `branches`<sup>Required</sup> <a name="branches" id="mrpj.components.JsiiMajorVersionsOptions.property.branches"></a>
+
+```typescript
+public readonly branches: {[ key: string ]: JsiiMajorVersionBranch};
+```
+
+- *Type:* {[ key: string ]: mrpj.components.JsiiMajorVersionBranch}
+
+Major version branches, including `branch`.
+
+The default branch needs to list every branch with a `releaseSchedule`, because scheduled workflows only run from the default branch.
+The entry of `branch` sets the project options of this branch.
+
+---
+
+##### `latest`<sup>Optional</sup> <a name="latest" id="mrpj.components.JsiiMajorVersionsOptions.property.latest"></a>
+
+```typescript
+public readonly latest: boolean;
+```
+
+- *Type:* boolean
+- *Default:* decided at release time: the latest major version is released from the repository's default branch
+
+Whether this branch releases the latest major version.
+
+Releases of the latest major version get the `latest` npm dist-tag, all others get `latest-v<major>`.
+
+---
+
+##### `skipReleasePattern`<sup>Optional</sup> <a name="skipReleasePattern" id="mrpj.components.JsiiMajorVersionsOptions.property.skipReleasePattern"></a>
+
+```typescript
+public readonly skipReleasePattern: string;
+```
+
+- *Type:* string
+- *Default:* '^chore\\(release\\):'
+
+Don't release a scheduled branch when its last commit message matches this regular expression.
+
+---
+
+##### `versionsFile`<sup>Optional</sup> <a name="versionsFile" id="mrpj.components.JsiiMajorVersionsOptions.property.versionsFile"></a>
+
+```typescript
+public readonly versionsFile: boolean;
+```
+
+- *Type:* boolean
+- *Default:* false
+
+Add a `VERSIONS.md` file that lists all major versions and how long they are supported. Use `VersionsFile.of(project)` to add more columns.
+
+---
+
 ### LogoConfig <a name="LogoConfig" id="mrpj.logo.LogoConfig"></a>
 
 Provide additional configuration for the logo.
@@ -9573,10 +10138,13 @@ const majorVersionBranch: components.MajorVersionBranch = { ... }
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
 | <code><a href="#mrpj.components.MajorVersionBranch.property.majorVersion">majorVersion</a></code> | <code>number</code> | The major version released from this branch. |
+| <code><a href="#mrpj.components.MajorVersionBranch.property.minNodeVersion">minNodeVersion</a></code> | <code>string</code> | The minimum Node.js version of this major version. Sets `minNodeVersion` on this branch, and is shown in `VERSIONS.md`. Supports aliases like `lts/-2`. |
 | <code><a href="#mrpj.components.MajorVersionBranch.property.npmDistTags">npmDistTags</a></code> | <code>string[]</code> | More npm dist-tags that point to the latest release from this branch. |
 | <code><a href="#mrpj.components.MajorVersionBranch.property.prerelease">prerelease</a></code> | <code>string</code> | Release prereleases with this identifier, e.g. `beta`. |
 | <code><a href="#mrpj.components.MajorVersionBranch.property.releaseSchedule">releaseSchedule</a></code> | <code>string</code> | Release this branch on a schedule instead of on every push, as a cron expression. |
-| <code><a href="#mrpj.components.MajorVersionBranch.property.supportedUntil">supportedUntil</a></code> | <code>string</code> | The last day this branch is supported, as an ISO 8601 date. |
+| <code><a href="#mrpj.components.MajorVersionBranch.property.supportedUntil">supportedUntil</a></code> | <code>Date</code> | The last day this branch is supported. |
+| <code><a href="#mrpj.components.MajorVersionBranch.property.typescriptVersion">typescriptVersion</a></code> | <code>string</code> | The TypeScript version this major version is built with. |
+| <code><a href="#mrpj.components.MajorVersionBranch.property.workflowNodeVersion">workflowNodeVersion</a></code> | <code>string</code> | The Node.js version workflows run with on this branch. Sets `workflowNodeVersion` on this branch. |
 
 ---
 
@@ -9591,6 +10159,26 @@ public readonly majorVersion: number;
 The major version released from this branch.
 
 ---
+
+##### `minNodeVersion`<sup>Optional</sup> <a name="minNodeVersion" id="mrpj.components.MajorVersionBranch.property.minNodeVersion"></a>
+
+```typescript
+public readonly minNodeVersion: string;
+```
+
+- *Type:* string
+- *Default:* the `minNodeVersion` project option
+
+The minimum Node.js version of this major version. Sets `minNodeVersion` on this branch, and is shown in `VERSIONS.md`. Supports aliases like `lts/-2`.
+
+---
+
+*Example*
+
+```typescript
+'lts/-2'
+```
+
 
 ##### `npmDistTags`<sup>Optional</sup> <a name="npmDistTags" id="mrpj.components.MajorVersionBranch.property.npmDistTags"></a>
 
@@ -9654,24 +10242,45 @@ Pushing the tag needs the projen credentials, because tags pushed with `GITHUB_T
 ##### `supportedUntil`<sup>Optional</sup> <a name="supportedUntil" id="mrpj.components.MajorVersionBranch.property.supportedUntil"></a>
 
 ```typescript
-public readonly supportedUntil: string;
+public readonly supportedUntil: Date;
 ```
 
-- *Type:* string
+- *Type:* Date
 - *Default:* supported indefinitely
 
-The last day this branch is supported, as an ISO 8601 date.
+The last day this branch is supported.
 
 After this day, the default branch no longer releases it on a schedule.
 
 ---
 
-*Example*
+##### `typescriptVersion`<sup>Optional</sup> <a name="typescriptVersion" id="mrpj.components.MajorVersionBranch.property.typescriptVersion"></a>
 
 ```typescript
-'2026-12-31'
+public readonly typescriptVersion: string;
 ```
 
+- *Type:* string
+- *Default:* the `typescriptVersion` project option
+
+The TypeScript version this major version is built with.
+
+Sets `typescriptVersion` on this branch.
+
+---
+
+##### `workflowNodeVersion`<sup>Optional</sup> <a name="workflowNodeVersion" id="mrpj.components.MajorVersionBranch.property.workflowNodeVersion"></a>
+
+```typescript
+public readonly workflowNodeVersion: string;
+```
+
+- *Type:* string
+- *Default:* the `workflowNodeVersion` project option
+
+The Node.js version workflows run with on this branch. Sets `workflowNodeVersion` on this branch.
+
+---
 
 ### MajorVersionsOptions <a name="MajorVersionsOptions" id="mrpj.components.MajorVersionsOptions"></a>
 
@@ -9722,6 +10331,7 @@ public readonly branches: {[ key: string ]: MajorVersionBranch};
 Major version branches, including `branch`.
 
 The default branch needs to list every branch with a `releaseSchedule`, because scheduled workflows only run from the default branch.
+The entry of `branch` sets the project options of this branch.
 
 ---
 
@@ -11270,7 +11880,7 @@ public readonly majorVersions: MajorVersionsOptions;
 
 Release several major versions from separate branches.
 
-Sets `defaultReleaseBranch`, `majorVersion` and `prerelease` from the entry of `branch`.
+The entry of `branch` sets the release options and the versions this branch is built with. Options set directly win over it.
 
 ---
 
@@ -14307,7 +14917,7 @@ public readonly majorVersions: MajorVersionsOptions;
 
 Release several major versions from separate branches.
 
-Sets `defaultReleaseBranch`, `majorVersion` and `prerelease` from the entry of `branch`.
+The entry of `branch` sets the release options and the versions this branch is built with. Options set directly win over it.
 
 ---
 

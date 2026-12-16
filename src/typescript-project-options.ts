@@ -1147,7 +1147,7 @@ export interface TypeScriptProjectOptions {
   readonly releasableCommitTypes?: Array<string>;
   /**
    * Release several major versions from separate branches.
-   * Sets `defaultReleaseBranch`, `majorVersion` and `prerelease` from the entry of `branch`.
+   * The entry of `branch` sets the release options and the versions this branch is built with. Options set directly win over it.
    * @default - only the default release branch is released
    * @stability stable
    */

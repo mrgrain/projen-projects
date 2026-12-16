@@ -8,7 +8,7 @@ export { featureMiddleware as logo } from './logo';
 export { featureMiddleware as nodeVersion } from './node-version';
 export { featureMiddleware as integrationTests } from './integration-tests';
 export { featureMiddleware as latestPeerDependencies } from './latest-peer-deps';
-export { optionsMiddleware as majorVersions, featureMiddleware as ensureMajorVersions } from './major-versions';
+export { optionsMiddleware as majorVersions, featureMiddleware as ensureMajorVersions, jsiiOptionsMiddleware as jsiiMajorVersions, constructOptionsMiddleware as constructMajorVersions, constructFeatureMiddleware as ensureConstructMajorVersions } from './major-versions';
 export { featureMiddleware as rosetta } from './rosetta';
 export { featureMiddleware as vscode } from './vscode';
 export { makeMiddleware as packageInfo } from './package-info';

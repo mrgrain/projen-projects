@@ -74,7 +74,7 @@ export class VersionsFile extends Component {
   }
 }
 
-function support(supported: boolean, supportedUntil?: string): string {
+function support(supported: boolean, supportedUntil?: Date): string {
   if (!supportedUntil) {
     return ':white_check_mark: Supported';
   }
@@ -85,9 +85,9 @@ function support(supported: boolean, supportedUntil?: string): string {
 /**
  * A date like `21 November 2021`.
  */
-function formatDate(isoDate: string): string {
+function formatDate(date: Date): string {
   return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
-    .format(new Date(isoDate));
+    .format(date);
 }
 
 /**

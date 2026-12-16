@@ -4,7 +4,7 @@ import { ConstructProject, TypeScriptProject, components } from '../src';
 const BRANCHES: Record<string, components.MajorVersionBranch> = {
   v3: { majorVersion: 3, npmDistTags: ['next-gen'] },
   v2: { majorVersion: 2, releaseSchedule: '0 5 1 * *' },
-  v1: { majorVersion: 1, releaseSchedule: '0 5 1 * *', supportedUntil: '2000-01-01' },
+  v1: { majorVersion: 1, releaseSchedule: '0 5 1 * *', supportedUntil: new Date('2000-01-01') },
 };
 
 function synth(majorVersions: Partial<components.MajorVersionsOptions>, options: Record<string, any> = {}) {
@@ -67,6 +67,46 @@ test('publishes Go modules to the branch of the major version', () => {
   expect(step(workflow(files, 'release').jobs.release_golang, 'Release').env.GIT_BRANCH).toBe('v2');
 });
 
+describe('versions of each branch', () => {
+  function construct(cdkVersion?: string) {
+    return Testing.snapshot(new ConstructProject({
+      authorName: 'Test Author',
+      repo: 'mrgrain/test',
+      release: true,
+      cdkVersion,
+      majorVersions: {
+        branch: 'v2',
+        versionsFile: true,
+        branches: {
+          v3: { majorVersion: 3, minNodeVersion: 'lts/-2', cdkVersion: '2.100.0', jsiiVersion: '6.0.x' },
+          v2: { majorVersion: 2, minNodeVersion: '18.0.0', cdkVersion: '2.1.0', jsiiVersion: '5.9.x', supportedUntil: new Date('2999-01-01') },
+        },
+      },
+    })).files;
+  }
+
+  test('sets the project options from the entry of this branch', () => {
+    const files = construct();
+
+    expect(files['package.json'].engines.node).toBe('>= 18.0.0');
+    expect(files['package.json'].peerDependencies['aws-cdk-lib']).toBe('^2.1.0');
+    expect(files['package.json'].devDependencies.jsii).toBe('5.9.x');
+  });
+
+  test('project options win over the entry of this branch', () => {
+    expect(construct('2.200.0')['package.json'].peerDependencies['aws-cdk-lib']).toBe('^2.200.0');
+  });
+
+  test('shows the Node.js and AWS CDK versions in VERSIONS.md', () => {
+    const lines = construct()['VERSIONS.md'].split('\n');
+    const node = components.NodeVersion.specToVersion('lts/-2');
+
+    expect(lines.find(line => line.startsWith('| Version'))?.split('|').map(cell => cell.trim())).toEqual(['', 'Version', 'Node.js', 'AWS CDK', 'Support', '']);
+    expect(lines.find(line => line.startsWith('| v3'))).toContain(`lts/-2<br>(currently >= ${node})`);
+    expect(lines.find(line => line.startsWith('| v2'))).toMatch(/\| >= 18\.0\.0 +\| \^2\.1\.0 +\|/);
+  });
+});
+
 describe('VERSIONS.md', () => {
   function versions(columns = false) {
     const project = new TypeScriptProject({
@@ -78,8 +118,8 @@ describe('VERSIONS.md', () => {
         versionsFile: true,
         branches: {
           v3: { majorVersion: 3 },
-          v2: { majorVersion: 2, supportedUntil: '2999-01-01' },
-          v1: { majorVersion: 1, supportedUntil: '2000-01-01' },
+          v2: { majorVersion: 2, supportedUntil: new Date('2999-01-01') },
+          v1: { majorVersion: 1, supportedUntil: new Date('2000-01-01') },
         },
       },
     });

@@ -22,7 +22,7 @@ export class ConstructProjectOptionsBuilder extends Component {
         isJsii: true,
       })
       .releaseConfig()
-      .majorVersionsConfig()
+      .majorVersionsConfig('mrpj.components.ConstructMajorVersionsOptions')
       .automationConfig()
       .logoSystem()
       .exportMapConfig()
