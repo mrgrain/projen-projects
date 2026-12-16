@@ -132,9 +132,10 @@ jobs:
       - name: Install dependencies
         id: install_dependencies
         run: npm ci
-      - id: auto_39579365
+      - id: auto_11a09489
         run: |-
-          npx npm-check-updates@22 --upgrade --target=latest --dep=dev,peer --filter=constructs,projen
+          npx npm-check-updates@22 --upgrade --target=latest --dep=dev --filter=constructs,projen
+          npx npm-check-updates@22 --upgrade --target=latest --dep=peer --filter=constructs,projen
           npm install
           npx projen compile
           npx projen test

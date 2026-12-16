@@ -81,7 +81,8 @@ test('can test against the latest peer dependencies', () => {
   const job = Testing.snapshot(project).files['.github/workflows/build.yml'].jobs['test-latest-peer-deps'];
   const commands = job.steps.flatMap((step: any) => step.run?.split('\n') ?? []);
 
-  expect(commands).toContain('npx npm-check-updates@22 --upgrade --target=latest --dep=dev,peer --filter=aws-cdk-lib,constructs');
+  expect(commands).toContain('npx npm-check-updates@22 --upgrade --target=latest --dep=dev --filter=aws-cdk-lib,constructs');
+  expect(commands).toContain('npx npm-check-updates@22 --upgrade --target=latest --dep=peer --filter=aws-cdk-lib,constructs');
   expect(commands).toContain('npx projen test');
 });
 
