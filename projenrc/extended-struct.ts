@@ -169,6 +169,23 @@ export class ExtendedStruct extends ProjenStruct {
   }
 
   /**
+   * Options for integration tests in other jsii languages
+   */
+  public integrationTestsConfig() {
+    return this
+      .add({
+        name: 'integrationTests',
+        optional: true,
+        type: { fqn: 'mrpj.components.IntegrationTestsOptions' },
+        docs: {
+          summary: 'Run integration tests written in the other languages the library is published to.',
+          remarks: 'A language is only set up if the project publishes to it and the test directory has integration tests for it.',
+          default: '- default options',
+        },
+      });
+  }
+
+  /**
    * Options for the export map
    */
   public exportMapConfig() {

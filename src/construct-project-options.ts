@@ -1392,6 +1392,13 @@ export interface ConstructProjectOptions {
    */
   readonly additionalExports?: Record<string, any>;
   /**
+   * Run integration tests written in the other languages the library is published to.
+   * A language is only set up if the project publishes to it and the test directory has integration tests for it.
+   * @default - default options
+   * @stability stable
+   */
+  readonly integrationTests?: components.IntegrationTestsOptions;
+  /**
    * Also build and test pull requests against the latest versions of all peer dependencies.
    * Catches new releases of peer dependencies that break the project, because users can install any version in the peer dependency range.
    * @default false
