@@ -25,8 +25,11 @@ class LatestPeerDependencies extends Component {
       return;
     }
 
+    // projen pins peer dependencies as dev dependencies too, and ncu only upgrades one of them per run
+    const ncu = (dep: string) => `npx npm-check-updates@22 --upgrade --target=latest --dep=${dep} --filter=${peers.join(',')}`;
     this.project.buildWorkflow?.addPostBuildJobCommands('test-latest-peer-deps', [
-      `npx npm-check-updates@22 --upgrade --target=latest --dep=dev,peer --filter=${peers.join(',')}`,
+      ncu('dev'),
+      ncu('peer'),
       this.project.package.installAndUpdateLockfileCommand,
       this.project.runTaskCommand(this.project.compileTask),
       this.project.runTaskCommand(this.project.testTask),
