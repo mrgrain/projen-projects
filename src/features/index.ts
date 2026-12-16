@@ -9,6 +9,7 @@ export { featureMiddleware as nodeVersion } from './node-version';
 export { featureMiddleware as latestPeerDependencies } from './latest-peer-deps';
 export { optionsMiddleware as majorVersions, featureMiddleware as ensureMajorVersions } from './major-versions';
 export { featureMiddleware as rosetta } from './rosetta';
+export { featureMiddleware as vscode } from './vscode';
 export { makeMiddleware as packageInfo } from './package-info';
 export { optionsMiddleware as release } from './release';
 export { trustedPublisherFix as trustedPublisherFix, ignoreApiDocs } from './release';

@@ -1,5 +1,5 @@
 import { javascript, typescript } from 'projen';
-import { automation, defaultOptions, dependencies, ensureDependencies, eslint, exportMap, forceOptions, logo, nodeVersion, packageInfo, preventSelfDependency, release, trustedPublisherFix, upgrades, ensureUpgrades, majorVersions, ensureMajorVersions, latestPeerDependencies } from './features';
+import { automation, defaultOptions, dependencies, ensureDependencies, eslint, exportMap, forceOptions, logo, nodeVersion, packageInfo, preventSelfDependency, release, trustedPublisherFix, upgrades, ensureUpgrades, majorVersions, ensureMajorVersions, latestPeerDependencies, vscode } from './features';
 import { protectAutomationCredentials } from './features/automation';
 import type { SvgFile, Wordmark } from './logo';
 import type { TypeScriptProjectOptions } from './typescript-project-options';
@@ -36,6 +36,7 @@ export class TypeScriptProject extends typescript.TypeScriptProject {
 
     configureFeatures<TypeScriptProject>(
       eslint,
+      vscode,
       exportMap(),
       logo,
       nodeVersion,
