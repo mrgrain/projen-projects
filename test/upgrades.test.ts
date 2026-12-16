@@ -1,9 +1,8 @@
 import { Testing, javascript } from 'projen';
-import { parse } from 'yaml';
 import { ConstructProject, TypeScriptProject, components } from '../src';
 
 function upgradeWorkflow(files: Record<string, any>, name: string) {
-  const workflow = parse(files[`.github/workflows/${name}.yml`]);
+  const workflow = files[`.github/workflows/${name}.yml`];
   const createPr = workflow.jobs.pr.steps.find((step: any) => step.id === 'create-pr');
   return {
     cron: workflow.on.schedule.map((s: any) => s.cron),
@@ -12,7 +11,7 @@ function upgradeWorkflow(files: Record<string, any>, name: string) {
 }
 
 test('upgrades prod dependencies as fix before dev dependencies as chore', () => {
-  const files = Testing.synth(new TypeScriptProject({
+  const { files } = Testing.snapshot(new TypeScriptProject({
     authorName: 'Test Author',
     repo: 'mrgrain/test',
     release: true,
@@ -29,7 +28,7 @@ test('upgrades prod dependencies as fix before dev dependencies as chore', () =>
 });
 
 test('can set prod and dev upgrade schedules', () => {
-  const files = Testing.synth(new TypeScriptProject({
+  const { files } = Testing.snapshot(new TypeScriptProject({
     authorName: 'Test Author',
     repo: 'mrgrain/test',
     release: true,
@@ -44,7 +43,7 @@ test('can set prod and dev upgrade schedules', () => {
 });
 
 test('can upgrade all dependencies in a single workflow', () => {
-  const files = Testing.synth(new TypeScriptProject({
+  const { files } = Testing.snapshot(new TypeScriptProject({
     authorName: 'Test Author',
     repo: 'mrgrain/test',
     release: true,
@@ -61,7 +60,7 @@ test('can upgrade all dependencies in a single workflow', () => {
 });
 
 test('construct projects split upgrades', () => {
-  const files = Testing.synth(new ConstructProject({
+  const { files } = Testing.snapshot(new ConstructProject({
     authorName: 'Test Author',
     repo: 'mrgrain/test',
     cdkVersion: '2.1.0',
