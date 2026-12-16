@@ -1326,11 +1326,11 @@ export interface ConstructProjectOptions {
   readonly releasableCommitTypes?: Array<string>;
   /**
    * Release several major versions from separate branches.
-   * Sets `defaultReleaseBranch`, `majorVersion` and `prerelease` from the entry of `branch`.
+   * The entry of `branch` sets the release options and the versions this branch is built with. Options set directly win over it.
    * @default - only the default release branch is released
    * @stability stable
    */
-  readonly majorVersions?: components.MajorVersionsOptions;
+  readonly majorVersions?: components.ConstructMajorVersionsOptions;
   /**
    * Which conventional commit types are allowed to be used
    * Types listed in `releasableCommitTypes` are always allowed

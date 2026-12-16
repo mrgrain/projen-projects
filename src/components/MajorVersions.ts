@@ -26,12 +26,11 @@ export interface MajorVersionBranch {
   readonly npmDistTags?: string[];
 
   /**
-   * The last day this branch is supported, as an ISO 8601 date.
+   * The last day this branch is supported.
    * After this day, the default branch no longer releases it on a schedule.
-   * @example '2026-12-31'
    * @default - supported indefinitely
    */
-  readonly supportedUntil?: string;
+  readonly supportedUntil?: Date;
 
   /**
    * Release this branch on a schedule instead of on every push, as a cron expression.
@@ -44,12 +43,61 @@ export interface MajorVersionBranch {
    * @default - released on every push
    */
   readonly releaseSchedule?: string;
+
+  /**
+   * The minimum Node.js version of this major version.
+   * Sets `minNodeVersion` on this branch, and is shown in `VERSIONS.md`.
+   * Supports aliases like `lts/-2`, which are resolved to the version they currently stand for.
+   * @example 'lts/-2'
+   * @default - the `minNodeVersion` project option
+   */
+  readonly minNodeVersion?: string;
+
+  /**
+   * The Node.js version workflows run with on this branch.
+   * Sets `workflowNodeVersion` on this branch.
+   * @default - `minNodeVersion` of this branch if set, otherwise the `workflowNodeVersion` project option
+   */
+  readonly workflowNodeVersion?: string;
+
+  /**
+   * The TypeScript version this major version is built with.
+   * Sets `typescriptVersion` on this branch.
+   * @default - the `typescriptVersion` project option
+   */
+  readonly typescriptVersion?: string;
 }
 
 /**
- * Release several major versions from separate branches.
+ * A branch that releases one major version of a jsii project.
  */
-export interface MajorVersionsOptions {
+export interface JsiiMajorVersionBranch extends MajorVersionBranch {
+  /**
+   * The jsii version this major version is built with.
+   * Sets `jsiiVersion` on this branch.
+   * @default - the `jsiiVersion` project option
+   */
+  readonly jsiiVersion?: string;
+}
+
+/**
+ * A branch that releases one major version of a construct library.
+ */
+export interface ConstructMajorVersionBranch extends JsiiMajorVersionBranch {
+  /**
+   * The minimum AWS CDK version of this major version.
+   * Sets `cdkVersion` on this branch, and is shown in `VERSIONS.md`.
+   * @example '2.51.0'
+   * @default - the `cdkVersion` project option
+   */
+  readonly minCdkVersion?: string;
+}
+
+/**
+ * Options shared by all project types.
+ * Not exported, jsii copies the fields into each options struct.
+ */
+interface MajorVersionsBaseOptions {
   /**
    * The branch this projen configuration is for.
    * Every major version branch sets this to its own name, and it becomes the default release branch.
@@ -64,12 +112,6 @@ export interface MajorVersionsOptions {
    * @default - decided at release time: the latest major version is released from the repository's default branch
    */
   readonly latest?: boolean;
-
-  /**
-   * Major version branches, including `branch`.
-   * The default branch needs to list every branch with a `releaseSchedule`, because scheduled workflows only run from the default branch.
-   */
-  readonly branches: Record<string, MajorVersionBranch>;
 
   /**
    * Don't release a scheduled branch when its last commit message matches this regular expression.
@@ -88,6 +130,42 @@ export interface MajorVersionsOptions {
 /**
  * Release several major versions from separate branches.
  */
+export interface MajorVersionsOptions extends MajorVersionsBaseOptions {
+  /**
+   * Major version branches, including `branch`.
+   * The default branch needs to list every branch with a `releaseSchedule`, because scheduled workflows only run from the default branch.
+   * The entry of `branch` sets the project options of this branch.
+   */
+  readonly branches: Record<string, MajorVersionBranch>;
+}
+
+/**
+ * Release several major versions of a jsii project from separate branches.
+ */
+export interface JsiiMajorVersionsOptions extends MajorVersionsBaseOptions {
+  /**
+   * Major version branches, including `branch`.
+   * The default branch needs to list every branch with a `releaseSchedule`, because scheduled workflows only run from the default branch.
+   * The entry of `branch` sets the project options of this branch.
+   */
+  readonly branches: Record<string, JsiiMajorVersionBranch>;
+}
+
+/**
+ * Release several major versions of a construct library from separate branches.
+ */
+export interface ConstructMajorVersionsOptions extends MajorVersionsBaseOptions {
+  /**
+   * Major version branches, including `branch`.
+   * The default branch needs to list every branch with a `releaseSchedule`, because scheduled workflows only run from the default branch.
+   * The entry of `branch` sets the project options of this branch.
+   */
+  readonly branches: Record<string, ConstructMajorVersionBranch>;
+}
+
+/**
+ * Release several major versions from separate branches.
+ */
 export class MajorVersions extends Component {
   /**
    * The names of all branches that are still released.
@@ -97,7 +175,7 @@ export class MajorVersions extends Component {
     return Object.entries(options.branches)
       .filter(([branch, { supportedUntil }]) => branch === options.branch || !supportedUntil
         // supported until the end of that day
-        || Date.now() < Date.parse(supportedUntil) + 86_400_000)
+        || Date.now() < supportedUntil.getTime() + 86_400_000)
       .map(([branch]) => branch);
   }
 

@@ -73,7 +73,7 @@ new ProjenProject({
     branch: 'v5',
     branches: {
       v5: { majorVersion: 5, npmDistTags: ['cdk-v2'] },
-      v4: { majorVersion: 4, supportedUntil: '2026-12-01' },
+      v4: { majorVersion: 4, supportedUntil: new Date('2026-12-01') },
     },
   },
 });
@@ -91,10 +91,38 @@ Use `npmDistTags` to point more dist-tags at the latest release from a branch, f
 With trusted publishing, the npm trusted publisher must be allowed to manage dist-tags.
 Go modules are published to the branch of their major version.
 
+#### Versions of each branch
+
+A branch entry can also set the versions that branch is built with.
+The entry of `branch` sets the matching project options, unless the project sets them itself:
+
+- All project types: `minNodeVersion`, `workflowNodeVersion` and `typescriptVersion`.
+  `minNodeVersion` can be an alias like `lts/-2`. `package.json` gets the version it currently stands for, and workflows use the alias, unless the branch sets `workflowNodeVersion`.
+- Construct projects also: `jsiiVersion` and `minCdkVersion`, which sets `cdkVersion`.
+
+```ts
+new ConstructProject({
+  // other project options
+  majorVersions: {
+    branch: 'v5',
+    branches: {
+      v5: { majorVersion: 5, minNodeVersion: 'lts/-2', minCdkVersion: '2.51.0', jsiiVersion: '6.0.x' },
+      v4: { majorVersion: 4, minNodeVersion: '14.0.0', workflowNodeVersion: '16.x', minCdkVersion: '2.12.0', jsiiVersion: '1.x', supportedUntil: new Date('2024-12-01') },
+    },
+  },
+});
+```
+
+Only the entry of `branch` changes the project.
+The other entries are for the default branch, which runs the scheduled releases, and for `VERSIONS.md`.
+
 #### Supported versions
 
 Set `versionsFile` to add a `VERSIONS.md` file that lists all major versions and how long they are supported.
-Use `VersionsFile.of(project)` to add more columns, for example the AWS CDK version each major version works with:
+It also shows the Node.js version of each major version, and the AWS CDK version for construct projects, if the branches set them.
+A Node.js alias like `lts/-2` is shown with the version it currently stands for.
+
+Use `VersionsFile.of(project)` to add more columns:
 
 ```ts
 const project = new ConstructProject({
@@ -104,12 +132,12 @@ const project = new ConstructProject({
     versionsFile: true,
     branches: {
       v5: { majorVersion: 5 },
-      v4: { majorVersion: 4, supportedUntil: '2026-12-01' },
+      v4: { majorVersion: 4, supportedUntil: new Date('2026-12-01') },
     },
   },
 });
 
-components.VersionsFile.of(project)?.addColumn('AWS CDK', { v5: '^2.51.0', v4: '^2.12.0' });
+components.VersionsFile.of(project)?.addColumn('esbuild', { v5: '>= 0.25', v4: '>= 0.17' });
 ```
 
 Use `addContent()` to add more Markdown after the table, for example to explain your npm dist-tags:
@@ -136,7 +164,7 @@ new ProjenProject({
     branch: 'v5',
     branches: {
       v5: { majorVersion: 5 },
-      v4: { majorVersion: 4, releaseSchedule: '0 5 1 * *', supportedUntil: '2026-12-01' },
+      v4: { majorVersion: 4, releaseSchedule: '0 5 1 * *', supportedUntil: new Date('2026-12-01') },
     },
   },
 });
