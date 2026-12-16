@@ -3,6 +3,8 @@
 projenrc
 .gitattributes
 .kodiak.toml
+/CONTRIBUTING.md
+/SECURITY.md
 /.projen/
 /test-reports/
 junit.xml
@@ -40,6 +42,7 @@ images/wordmark-dynamic.png
 .node-version
 .jsii.tabl.json
 /rosetta/
+/API.md
 /.gitattributes
 /.projenrc.ts
 /projenrc
