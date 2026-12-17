@@ -25,6 +25,7 @@ export class TypeScriptProjectOptionsBuilder extends Component {
       .automationConfig()
       .logoSystem()
       .exportMapConfig()
+      .nodeVersionConfig()
       .latestPeerDependenciesConfig()
       .withoutDeprecated()
       .upgradesConfig()

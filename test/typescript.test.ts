@@ -36,6 +36,17 @@ test('can set custom workflow version', () => {
   expect(setupNode.with['node-version']).toBe('lts/-1');
 });
 
+test('can turn off the Node.js engine version', () => {
+  const project = new TypeScriptProject({
+    authorName: 'Test Author',
+    repo: 'mrgrain/test',
+    minNodeVersion: '20.0.0',
+    setNodeEngineVersion: false,
+  });
+
+  expect(Testing.snapshot(project).files['package.json'].engines?.node).toBeUndefined();
+});
+
 test('does not have a projen peer dep', () => {
   const project = new TypeScriptProject({
     authorName: 'Test Author',
