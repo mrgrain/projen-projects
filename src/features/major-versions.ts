@@ -42,7 +42,7 @@ export const optionsMiddleware: OptionsMiddleware<MajorVersionsTrait> = (options
     prerelease: own.prerelease,
     // package.json needs a version, not an alias like lts/-2
     minNodeVersion: own.minNodeVersion && NodeVersion.specToVersion(own.minNodeVersion),
-    // workflows can use the alias, so they follow it to newer versions
+    // workflows also run on the minimum version
     workflowNodeVersion: own.workflowNodeVersion ?? own.minNodeVersion,
     typescriptVersion: own.typescriptVersion,
   }, options);

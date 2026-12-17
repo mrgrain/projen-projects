@@ -1,6 +1,7 @@
 import { cdk, javascript, typescript } from 'projen';
 import { automation, defaultOptions, dependencies, ensureDependencies, eslint, exportMap, forceOptions, logo, nodeVersion, packageInfo, preventSelfDependency, release, rosetta, trustedPublisherFix, ignoreApiDocs, upgrades, ensureUpgrades, majorVersions, ensureMajorVersions, latestPeerDependencies, vscode } from './features';
 import { protectAutomationCredentials } from './features/automation';
+import { optionsMiddleware as workflowNodeVersion } from './features/workflow-node-version';
 import type { SvgFile, Wordmark } from './logo';
 import type { ProjenProjectOptions } from './projen-project-options';
 import { configureFeatures, mergeOptions } from './utils';
@@ -47,6 +48,7 @@ export class ProjenProject extends cdk.JsiiProject {
         // only sets the projen peer dependency, the dev dependency stays upgradable
         projenVersion: undefined,
       }),
+      workflowNodeVersion,
     )(options);
 
     super(opts);
