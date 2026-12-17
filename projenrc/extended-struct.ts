@@ -152,6 +152,23 @@ export class ExtendedStruct extends ProjenStruct {
   }
 
   /**
+   * Options for the Node.js version
+   */
+  public nodeVersionConfig() {
+    return this
+      .add({
+        name: 'setNodeEngineVersion',
+        optional: true,
+        type: { primitive: PrimitiveType.Boolean },
+        docs: {
+          summary: 'Set `engines.node` in package.json from `minNodeVersion` and `maxNodeVersion`.',
+          remarks: 'Turn this off if users should not get warnings or errors for other Node.js versions.',
+          default: 'true',
+        },
+      });
+  }
+
+  /**
    * Options for testing against the latest peer dependencies
    */
   public latestPeerDependenciesConfig() {

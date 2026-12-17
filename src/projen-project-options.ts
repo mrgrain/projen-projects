@@ -1279,6 +1279,13 @@ export interface ProjenProjectOptions {
    */
   readonly additionalExports?: Record<string, any>;
   /**
+   * Set `engines.node` in package.json from `minNodeVersion` and `maxNodeVersion`.
+   * Turn this off if users should not get warnings or errors for other Node.js versions.
+   * @default true
+   * @stability stable
+   */
+  readonly setNodeEngineVersion?: boolean;
+  /**
    * Also build and test pull requests against the latest versions of all peer dependencies.
    * Catches new releases of peer dependencies that break the project, because users can install any version in the peer dependency range.
    * @default false
