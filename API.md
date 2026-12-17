@@ -2209,7 +2209,8 @@ components.NodeVersion.specToVersion(versionSpec: string)
 
 Converts a version spec to a concrete version number.
 
-Supports aliases like `lts/*`, `lts/-1`, `lts/iron`, `current`, `latest`, `node`.
+Supports aliases like `lts/*`, `lts/-1`, `lts/iron`, `current`, `latest`, `node`,
+and major version ranges like `24.x`.
 
 ###### `versionSpec`<sup>Required</sup> <a name="versionSpec" id="mrpj.components.NodeVersion.specToVersion.parameter.versionSpec"></a>
 
@@ -5558,12 +5559,12 @@ Synthesizes files to the project output directory.
 ##### `addColumn` <a name="addColumn" id="mrpj.components.VersionsFile.addColumn"></a>
 
 ```typescript
-public addColumn(heading: string, values: {[ key: string ]: string}): void
+public addColumn(heading: string, values: {[ key: string ]: string}, position?: number): void
 ```
 
 Add a column to the table.
 
-Columns are shown after the major version, in the order they are added.
+Columns are shown after the major version, in the order they are added, unless `position` is set.
 
 ###### `heading`<sup>Required</sup> <a name="heading" id="mrpj.components.VersionsFile.addColumn.parameter.heading"></a>
 
@@ -5580,6 +5581,14 @@ the column heading.
 the cell for each branch, by branch name, shown as written.
 
 Use `\n` or `<br>` for a line break.
+
+---
+
+###### `position`<sup>Optional</sup> <a name="position" id="mrpj.components.VersionsFile.addColumn.parameter.position"></a>
+
+- *Type:* number
+
+where to insert the column among the other added columns, starting at 0.
 
 ---
 
@@ -6489,6 +6498,7 @@ const constructProjectOptions: ConstructProjectOptions = { ... }
 | <code><a href="#mrpj.ConstructProjectOptions.property.rosettaStrict">rosettaStrict</a></code> | <code>boolean</code> | Fail the build when a code example does not compile. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.runner">runner</a></code> | <code>projen.typescript.TypeScriptRunner</code> | The TypeScript runner to use for executing TypeScript files. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.scopedPackagesOptions">scopedPackagesOptions</a></code> | <code>projen.javascript.ScopedPackagesOptions[]</code> | Options for privately hosted scoped packages. |
+| <code><a href="#mrpj.ConstructProjectOptions.property.setNodeEngineVersion">setNodeEngineVersion</a></code> | <code>boolean</code> | Set `engines.node` in package.json from `minNodeVersion` and `maxNodeVersion`. Turn this off if users should not get warnings or errors for other Node.js versions. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.singletonLambdaAutoDiscover">singletonLambdaAutoDiscover</a></code> | <code>boolean</code> | Automatically adds an `awscdk.SingletonFunction` for each `.singleton-lambda.ts` handler in your source tree. If this is disabled, you can manually add an `awscdk.AutoDiscover` component to your project. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.srcdir">srcdir</a></code> | <code>string</code> | Typescript sources directory. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.stability">stability</a></code> | <code>string</code> | Package's Stability. |
@@ -8986,6 +8996,19 @@ Options for privately hosted scoped packages.
 
 ---
 
+##### `setNodeEngineVersion`<sup>Optional</sup> <a name="setNodeEngineVersion" id="mrpj.ConstructProjectOptions.property.setNodeEngineVersion"></a>
+
+```typescript
+public readonly setNodeEngineVersion: boolean;
+```
+
+- *Type:* boolean
+- *Default:* true
+
+Set `engines.node` in package.json from `minNodeVersion` and `maxNodeVersion`. Turn this off if users should not get warnings or errors for other Node.js versions.
+
+---
+
 ##### `singletonLambdaAutoDiscover`<sup>Optional</sup> <a name="singletonLambdaAutoDiscover" id="mrpj.ConstructProjectOptions.property.singletonLambdaAutoDiscover"></a>
 
 ```typescript
@@ -10628,6 +10651,7 @@ const projenProjectOptions: ProjenProjectOptions = { ... }
 | <code><a href="#mrpj.ProjenProjectOptions.property.rosettaStrict">rosettaStrict</a></code> | <code>boolean</code> | Fail the build when a code example does not compile. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.runner">runner</a></code> | <code>projen.typescript.TypeScriptRunner</code> | The TypeScript runner to use for executing TypeScript files. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.scopedPackagesOptions">scopedPackagesOptions</a></code> | <code>projen.javascript.ScopedPackagesOptions[]</code> | Options for privately hosted scoped packages. |
+| <code><a href="#mrpj.ProjenProjectOptions.property.setNodeEngineVersion">setNodeEngineVersion</a></code> | <code>boolean</code> | Set `engines.node` in package.json from `minNodeVersion` and `maxNodeVersion`. Turn this off if users should not get warnings or errors for other Node.js versions. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.srcdir">srcdir</a></code> | <code>string</code> | Typescript sources directory. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.stability">stability</a></code> | <code>string</code> | Package's Stability. |
 | <code><a href="#mrpj.ProjenProjectOptions.property.stale">stale</a></code> | <code>boolean</code> | Auto-close of stale issues and pull request. |
@@ -12928,6 +12952,19 @@ Options for privately hosted scoped packages.
 
 ---
 
+##### `setNodeEngineVersion`<sup>Optional</sup> <a name="setNodeEngineVersion" id="mrpj.ProjenProjectOptions.property.setNodeEngineVersion"></a>
+
+```typescript
+public readonly setNodeEngineVersion: boolean;
+```
+
+- *Type:* boolean
+- *Default:* true
+
+Set `engines.node` in package.json from `minNodeVersion` and `maxNodeVersion`. Turn this off if users should not get warnings or errors for other Node.js versions.
+
+---
+
 ##### `srcdir`<sup>Optional</sup> <a name="srcdir" id="mrpj.ProjenProjectOptions.property.srcdir"></a>
 
 ```typescript
@@ -13739,6 +13776,7 @@ const typeScriptProjectOptions: TypeScriptProjectOptions = { ... }
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.repositoryDirectory">repositoryDirectory</a></code> | <code>string</code> | If the package.json for your package is not in the root directory (for example if it is part of a monorepo), you can specify the directory in which it lives. |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.runner">runner</a></code> | <code>projen.typescript.TypeScriptRunner</code> | The TypeScript runner to use for executing TypeScript files. |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.scopedPackagesOptions">scopedPackagesOptions</a></code> | <code>projen.javascript.ScopedPackagesOptions[]</code> | Options for privately hosted scoped packages. |
+| <code><a href="#mrpj.TypeScriptProjectOptions.property.setNodeEngineVersion">setNodeEngineVersion</a></code> | <code>boolean</code> | Set `engines.node` in package.json from `minNodeVersion` and `maxNodeVersion`. Turn this off if users should not get warnings or errors for other Node.js versions. |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.srcdir">srcdir</a></code> | <code>string</code> | Typescript sources directory. |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.stability">stability</a></code> | <code>string</code> | Package's Stability. |
 | <code><a href="#mrpj.TypeScriptProjectOptions.property.stale">stale</a></code> | <code>boolean</code> | Auto-close of stale issues and pull request. |
@@ -15862,6 +15900,19 @@ public readonly scopedPackagesOptions: ScopedPackagesOptions[];
 - *Default:* fetch all scoped packages from the public npm registry
 
 Options for privately hosted scoped packages.
+
+---
+
+##### `setNodeEngineVersion`<sup>Optional</sup> <a name="setNodeEngineVersion" id="mrpj.TypeScriptProjectOptions.property.setNodeEngineVersion"></a>
+
+```typescript
+public readonly setNodeEngineVersion: boolean;
+```
+
+- *Type:* boolean
+- *Default:* true
+
+Set `engines.node` in package.json from `minNodeVersion` and `maxNodeVersion`. Turn this off if users should not get warnings or errors for other Node.js versions.
 
 ---
 

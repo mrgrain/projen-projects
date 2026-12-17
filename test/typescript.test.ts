@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
 import { Testing } from 'projen';
-import { TypeScriptProject } from '../src';
+import { TypeScriptProject, components } from '../src';
 
 test('default snapshot', () => {
   const project = new TypeScriptProject({
@@ -33,7 +33,18 @@ test('can set custom workflow version', () => {
   });
 
   const setupNode = Testing.snapshot(project).files['.github/workflows/build.yml'].jobs.build.steps.find((step: any) => step.uses?.startsWith('actions/setup-node'));
-  expect(setupNode.with['node-version']).toBe('lts/-1');
+  expect(setupNode.with['node-version']).toBe(`${components.NodeVersion.specToVersion('lts/-1')}.x`);
+});
+
+test('can turn off the Node.js engine version', () => {
+  const project = new TypeScriptProject({
+    authorName: 'Test Author',
+    repo: 'mrgrain/test',
+    minNodeVersion: '20.0.0',
+    setNodeEngineVersion: false,
+  });
+
+  expect(Testing.snapshot(project).files['package.json'].engines?.node).toBeUndefined();
 });
 
 test('does not have a projen peer dep', () => {

@@ -105,16 +105,17 @@ describe('versions of each branch', () => {
     })).toThrow('Set cdkVersion, or minCdkVersion on the majorVersions entry of this branch.');
   });
 
-  test('resolves a Node.js alias for package.json and keeps it for workflows', () => {
+  test('resolves a Node.js alias for package.json and workflows', () => {
     const files = Testing.snapshot(new TypeScriptProject({
       authorName: 'Test Author',
       repo: 'mrgrain/test',
       majorVersions: { branch: 'v3', branches: { v3: { majorVersion: 3, minNodeVersion: 'lts/-2' } } },
     })).files;
     const setupNode = files['.github/workflows/build.yml'].jobs.build.steps.find((s: any) => s.uses?.startsWith('actions/setup-node'));
+    const version = components.NodeVersion.specToVersion('lts/-2');
 
-    expect(files['package.json'].engines.node).toBe(`>= ${components.NodeVersion.specToVersion('lts/-2')}`);
-    expect(setupNode.with['node-version']).toBe('lts/-2');
+    expect(files['package.json'].engines.node).toBe(`>= ${version}`);
+    expect(setupNode.with['node-version']).toBe(`${version}.x`);
   });
 
   test('workflows use the minimum Node.js version of the branch by default', () => {
@@ -128,9 +129,9 @@ describe('versions of each branch', () => {
     const lines = construct()['VERSIONS.md'].split('\n');
     const node = components.NodeVersion.specToVersion('lts/-2');
 
-    expect(lines.find(line => line.startsWith('| Version'))?.split('|').map(cell => cell.trim())).toEqual(['', 'Version', 'Node.js', 'AWS CDK', 'Support', '']);
+    expect(lines.find(line => line.startsWith('| Version'))?.split('|').map(cell => cell.trim())).toEqual(['', 'Version', 'AWS CDK', 'Node.js', 'Support', '']);
     expect(lines.find(line => line.startsWith('| v3'))).toContain(`lts/-2<br>(currently >= ${node})`);
-    expect(lines.find(line => line.startsWith('| v2'))).toMatch(/\| >= 18\.0\.0 +\| \^2\.1\.0 +\|/);
+    expect(lines.find(line => line.startsWith('| v2'))).toMatch(/\| \^2\.1\.0 +\| >= 18\.0\.0 +\|/);
   });
 });
 

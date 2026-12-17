@@ -42,7 +42,7 @@ export const optionsMiddleware: OptionsMiddleware<MajorVersionsTrait> = (options
     prerelease: own.prerelease,
     // package.json needs a version, not an alias like lts/-2
     minNodeVersion: own.minNodeVersion && NodeVersion.specToVersion(own.minNodeVersion),
-    // workflows can use the alias, so they follow it to newer versions
+    // workflows also run on the minimum version
     workflowNodeVersion: own.workflowNodeVersion ?? own.minNodeVersion,
     typescriptVersion: own.typescriptVersion,
   }, options);
@@ -79,7 +79,8 @@ export const featureMiddleware: FeatureMiddleware<javascript.NodeProject, MajorV
 
 export const constructFeatureMiddleware: FeatureMiddleware<awscdk.AwsCdkConstructLibrary, ConstructMajorVersionsTrait> = (project, options) => {
   // the same range projen uses for the aws-cdk-lib peer dependency
-  addColumn(project, 'AWS CDK', options.majorVersions?.branches ?? {}, ({ minCdkVersion }) => minCdkVersion && `^${minCdkVersion}`);
+  // the CDK version matters most to construct users, so it comes first
+  addColumn(project, 'AWS CDK', options.majorVersions?.branches ?? {}, ({ minCdkVersion }) => minCdkVersion && `^${minCdkVersion}`, 0);
 
   return project;
 };
@@ -92,12 +93,13 @@ function addColumn<T extends MajorVersionBranch>(
   heading: string,
   branches: Record<string, T>,
   cell: (branch: T) => string | undefined,
+  position?: number,
 ) {
   const values = Object.fromEntries(Object.entries(branches)
     .map(([name, branch]): [string, string | undefined] => [name, cell(branch)])
     .filter((entry): entry is [string, string] => entry[1] !== undefined));
 
   if (Object.keys(values).length > 0) {
-    VersionsFile.of(project)?.addColumn(heading, values);
+    VersionsFile.of(project)?.addColumn(heading, values, position);
   }
 }
