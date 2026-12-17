@@ -105,16 +105,17 @@ describe('versions of each branch', () => {
     })).toThrow('Set cdkVersion, or minCdkVersion on the majorVersions entry of this branch.');
   });
 
-  test('resolves a Node.js alias for package.json and keeps it for workflows', () => {
+  test('resolves a Node.js alias for package.json and workflows', () => {
     const files = Testing.snapshot(new TypeScriptProject({
       authorName: 'Test Author',
       repo: 'mrgrain/test',
       majorVersions: { branch: 'v3', branches: { v3: { majorVersion: 3, minNodeVersion: 'lts/-2' } } },
     })).files;
     const setupNode = files['.github/workflows/build.yml'].jobs.build.steps.find((s: any) => s.uses?.startsWith('actions/setup-node'));
+    const version = components.NodeVersion.specToVersion('lts/-2');
 
-    expect(files['package.json'].engines.node).toBe(`>= ${components.NodeVersion.specToVersion('lts/-2')}`);
-    expect(setupNode.with['node-version']).toBe('lts/-2');
+    expect(files['package.json'].engines.node).toBe(`>= ${version}`);
+    expect(setupNode.with['node-version']).toBe(`${version}.x`);
   });
 
   test('workflows use the minimum Node.js version of the branch by default', () => {

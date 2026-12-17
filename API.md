@@ -2192,7 +2192,8 @@ components.NodeVersion.specToVersion(versionSpec: string)
 
 Converts a version spec to a concrete version number.
 
-Supports aliases like `lts/*`, `lts/-1`, `lts/iron`, `current`, `latest`, `node`.
+Supports aliases like `lts/*`, `lts/-1`, `lts/iron`, `current`, `latest`, `node`,
+and major version ranges like `24.x`.
 
 ###### `versionSpec`<sup>Required</sup> <a name="versionSpec" id="mrpj.components.NodeVersion.specToVersion.parameter.versionSpec"></a>
 

@@ -2,6 +2,7 @@ import { awscdk, javascript, typescript } from 'projen';
 import type { ConstructProjectOptions } from './construct-project-options';
 import { automation, constructMajorVersions, defaultOptions, dependencies, ensureConstructMajorVersions, ensureDependencies, ensureMajorVersions, ensureUpgrades, eslint, exportMap, forceOptions, jsiiMajorVersions, logo, majorVersions, nodeVersion, packageInfo, preventSelfDependency, release, rosetta, trustedPublisherFix, ignoreApiDocs, upgrades, latestPeerDependencies, vscode, integrationTests } from './features';
 import { protectAutomationCredentials } from './features/automation';
+import { optionsMiddleware as workflowNodeVersion } from './features/workflow-node-version';
 import type { SvgFile, Wordmark } from './logo';
 import { configureFeatures, mergeOptions } from './utils';
 
@@ -34,6 +35,7 @@ export class ConstructProject extends awscdk.AwsCdkConstructLibrary {
         sampleCode: false,
         projenrcTs: true,
       }),
+      workflowNodeVersion,
     )(options);
 
     super(opts);
