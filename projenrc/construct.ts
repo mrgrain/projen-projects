@@ -33,6 +33,13 @@ export class ConstructProjectOptionsBuilder extends Component {
       .upgradesConfig()
       .omit('upgradesSchedule')
       .update('packageManager', { docs: { default: '- Detected from the calling process or `NPM` if detection fails.' } })
+      .update('cdkVersion', {
+        optional: true,
+        docs: {
+          remarks: 'Required, unless the `majorVersions` entry of this branch sets `minCdkVersion`.',
+          default: '- the `minCdkVersion` of the `majorVersions` entry of this branch',
+        },
+      })
       .update('publishToPypi', { docs: { remarks: 'Uses trusted publishing unless `trustedPublishing` is `false`.' } })
       .update('publishToNuget', { docs: { remarks: 'Uses trusted publishing unless `trustedPublishing` is `false`. Trusted publishing needs the NuGet.org username in the `NUGET_USERNAME` secret.' } })
       .withStability(Stability.Stable);

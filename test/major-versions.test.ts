@@ -97,6 +97,14 @@ describe('versions of each branch', () => {
     expect(construct('2.200.0')['package.json'].peerDependencies['aws-cdk-lib']).toBe('^2.200.0');
   });
 
+  test('construct projects need a CDK version from the options or the branch entry', () => {
+    expect(() => new ConstructProject({
+      authorName: 'Test Author',
+      repo: 'mrgrain/test',
+      majorVersions: { branch: 'v3', branches: { v3: { majorVersion: 3 } } },
+    })).toThrow('Set cdkVersion, or minCdkVersion on the majorVersions entry of this branch.');
+  });
+
   test('resolves a Node.js alias for package.json and keeps it for workflows', () => {
     const files = Testing.snapshot(new TypeScriptProject({
       authorName: 'Test Author',
