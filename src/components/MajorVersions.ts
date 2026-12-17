@@ -1,4 +1,4 @@
-import type { javascript, Task } from 'projen';
+import type { javascript, Project, Task } from 'projen';
 import { Component, github, JsonPatch, release } from 'projen';
 import { VersionsFile } from './VersionsFile';
 
@@ -167,6 +167,13 @@ export interface ConstructMajorVersionsOptions extends MajorVersionsBaseOptions 
  * Release several major versions from separate branches.
  */
 export class MajorVersions extends Component {
+  /**
+   * The major versions of a project, if it has them.
+   */
+  public static of(project: Project): MajorVersions | undefined {
+    return project.components.find((c): c is MajorVersions => c instanceof MajorVersions);
+  }
+
   /**
    * The names of all branches that are still released.
    * The branch of this configuration is always released.

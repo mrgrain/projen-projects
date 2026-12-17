@@ -181,4 +181,20 @@ Make sure the credentials are allowed to push to the branch, if it is protected.
 A branch is not released if its last commit message matches `skipReleasePattern`.
 The default `^chore\(release\):` skips branches without changes since the last release.
 
-To add your own settings for each branch, read the branches and which of them are still supported from the `MajorVersions` component.
+To add your own settings or content for each branch, use `MajorVersions.of(project)`.
+It has the `branch` of this configuration, all `branches` and the `supportedBranches` that are still released:
+
+```ts
+declare const project: ConstructProject;
+
+const majorVersions = components.MajorVersions.of(project);
+const versionsFile = components.VersionsFile.of(project);
+
+if (majorVersions && versionsFile) {
+  let content = '## Supported branches\n';
+  for (const branch of majorVersions.supportedBranches) {
+    content += `\n- \`${branch}\``;
+  }
+  versionsFile.addContent(content);
+}
+```

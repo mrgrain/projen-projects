@@ -232,3 +232,15 @@ describe('scheduled releases', () => {
     expect(workflow(synth({}), 'release').on.push).toEqual({ branches: ['v3'] });
   });
 });
+
+test('exposes the major versions of a project', () => {
+  const project = new TypeScriptProject({
+    authorName: 'Test Author',
+    repo: 'mrgrain/test',
+    majorVersions: { branch: 'v3', branches: BRANCHES },
+  });
+
+  const majorVersions = components.MajorVersions.of(project);
+  expect(majorVersions?.branch).toBe('v3');
+  expect(majorVersions?.supportedBranches).toEqual(['v3', 'v2']);
+});

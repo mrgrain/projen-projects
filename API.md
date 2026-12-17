@@ -1826,6 +1826,7 @@ Synthesizes files to the project output directory.
 | --- | --- |
 | <code><a href="#mrpj.components.MajorVersions.isConstruct">isConstruct</a></code> | Checks if `x` is a construct. |
 | <code><a href="#mrpj.components.MajorVersions.isComponent">isComponent</a></code> | Test whether the given construct is a component. |
+| <code><a href="#mrpj.components.MajorVersions.of">of</a></code> | The major versions of a project, if it has them. |
 | <code><a href="#mrpj.components.MajorVersions.supportedBranchesOf">supportedBranchesOf</a></code> | The names of all branches that are still released. |
 
 ---
@@ -1875,6 +1876,22 @@ Test whether the given construct is a component.
 ###### `x`<sup>Required</sup> <a name="x" id="mrpj.components.MajorVersions.isComponent.parameter.x"></a>
 
 - *Type:* any
+
+---
+
+##### `of` <a name="of" id="mrpj.components.MajorVersions.of"></a>
+
+```typescript
+import { components } from 'mrpj'
+
+components.MajorVersions.of(project: Project)
+```
+
+The major versions of a project, if it has them.
+
+###### `project`<sup>Required</sup> <a name="project" id="mrpj.components.MajorVersions.of.parameter.project"></a>
+
+- *Type:* projen.Project
 
 ---
 
