@@ -6,10 +6,16 @@ export interface WorkflowNodeVersionTrait {
 }
 
 /**
- * Write the version a Node.js alias like `lts/-2` currently stands for into workflows.
+ * Write the version a Node.js alias like `lts/-2` currently stands for into workflows, as `24.x`.
  * The version moves with the alias when mrpj is upgraded, so workflow runs stay reproducible in between.
+ * Versions that aren't aliases are kept as written.
  */
 export const optionsMiddleware: OptionsMiddleware<WorkflowNodeVersionTrait> = (options) => ({
   ...options,
-  workflowNodeVersion: options.workflowNodeVersion && NodeVersion.specToVersion(options.workflowNodeVersion),
+  workflowNodeVersion: options.workflowNodeVersion && resolveAlias(options.workflowNodeVersion),
 });
+
+function resolveAlias(versionSpec: string): string {
+  const version = NodeVersion.specToVersion(versionSpec);
+  return version === versionSpec ? versionSpec : `${version}.x`;
+}

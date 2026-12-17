@@ -115,7 +115,7 @@ describe('versions of each branch', () => {
     const version = components.NodeVersion.specToVersion('lts/-2');
 
     expect(files['package.json'].engines.node).toBe(`>= ${version}`);
-    expect(setupNode.with['node-version']).toBe(version);
+    expect(setupNode.with['node-version']).toBe(`${version}.x`);
   });
 
   test('workflows use the minimum Node.js version of the branch by default', () => {

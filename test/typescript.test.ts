@@ -33,7 +33,7 @@ test('can set custom workflow version', () => {
   });
 
   const setupNode = Testing.snapshot(project).files['.github/workflows/build.yml'].jobs.build.steps.find((step: any) => step.uses?.startsWith('actions/setup-node'));
-  expect(setupNode.with['node-version']).toBe(components.NodeVersion.specToVersion('lts/-1'));
+  expect(setupNode.with['node-version']).toBe(`${components.NodeVersion.specToVersion('lts/-1')}.x`);
 });
 
 test('does not have a projen peer dep', () => {
