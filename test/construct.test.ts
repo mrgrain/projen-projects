@@ -22,6 +22,16 @@ test('exports the jsii assembly', () => {
   expect(Testing.snapshot(project).files['package.json'].exports).toHaveProperty(['./.jsii'], './.jsii');
 });
 
+test('uses an https repository URL, which PyPI accepts', () => {
+  const project = new ConstructProject({
+    authorName: 'Test Author',
+    repo: 'mrgrain/test',
+    cdkVersion: '2.1.0',
+  });
+
+  expect(Testing.snapshot(project).files['package.json'].repository.url).toBe('https://github.com/mrgrain/test.git');
+});
+
 test('compiles code examples in strict mode', () => {
   const project = new ConstructProject({
     authorName: 'Test Author',

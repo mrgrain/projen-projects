@@ -11,8 +11,9 @@ export function makeMiddleware(license: string = 'MIT'): OptionsMiddleware<RepoI
 
     return deepMerge({
       name: `@${options.repo}`,
-      repositoryUrl: `git@github.com:${options.repo}.git`,
-      repository: `git@github.com:${options.repo}.git`,
+      // PyPI only accepts https URLs, and jsii copies this one into Python packages
+      repositoryUrl: `https://github.com/${options.repo}.git`,
+      repository: `https://github.com/${options.repo}.git`,
       homepage: `https://github.com/${options.repo}`,
       authorAddress: `https://github.com/${user}`,
       authorUrl: `https://github.com/${user}`,

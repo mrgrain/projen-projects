@@ -3,7 +3,7 @@
   "description": "Opinionated projen project types for everyone.",
   "repository": {
     "type": "git",
-    "url": "git@github.com:mrgrain/projen-projects.git"
+    "url": "https://github.com/mrgrain/projen-projects.git"
   },
   "scripts": {
     "build": "projen build",

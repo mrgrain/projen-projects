@@ -1471,7 +1471,7 @@ SOFTWARE.
   "name": "@mrgrain/test",
   "repository": {
     "type": "git",
-    "url": "git@github.com:mrgrain/test.git"
+    "url": "https://github.com/mrgrain/test.git"
   },
   "scripts": {
     "build": "projen build",
@@ -3133,7 +3133,7 @@ SOFTWARE.
   "name": "@mrgrain/test",
   "repository": {
     "type": "git",
-    "url": "git@github.com:mrgrain/test.git"
+    "url": "https://github.com/mrgrain/test.git"
   },
   "scripts": {
     "build": "projen build",
