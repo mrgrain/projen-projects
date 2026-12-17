@@ -3,6 +3,19 @@ import { Component, github, JsonPatch, release } from 'projen';
 import { VersionsFile } from './VersionsFile';
 
 /**
+ * npm needs a dist-tag to publish a version, prereleases get this one and lose it right after.
+ */
+const PRERELEASE_DIST_TAG = 'prerelease';
+
+/**
+ * Render a GitHub expression, as plain text if it is a string literal.
+ */
+function renderExpression(expression: string): string {
+  const literal = /^'([^']*)'$/.exec(expression);
+  return literal ? literal[1] : `\${{ ${expression} }}`;
+}
+
+/**
  * A branch that releases one major version.
  */
 export interface MajorVersionBranch {
@@ -128,6 +141,14 @@ interface MajorVersionsBaseOptions {
   readonly skipReleasePattern?: string;
 
   /**
+   * Prerelease identifiers to choose from when running the auto-tag workflow of a scheduled branch by hand.
+   * Scheduled runs make full releases, and branches with a `prerelease` always release that prerelease.
+   * Prereleases are not tagged on npm.
+   * @default ['rc', 'beta', 'alpha']
+   */
+  readonly prereleaseIdentifiers?: string[];
+
+  /**
    * Add a `VERSIONS.md` file that lists all major versions and how long they are supported.
    * Use `VersionsFile.of(project)` to add more columns.
    * @default false
@@ -222,6 +243,7 @@ export class MajorVersions extends Component {
 
   private readonly releaseCommitMessageFormat: string;
   private readonly skipReleasePattern: string;
+  private readonly prereleaseIdentifiers: string[];
   private readonly releaseFromTagTask?: Task;
 
   public constructor(public readonly project: javascript.NodeProject, options: MajorVersionsOptions) {
@@ -237,6 +259,7 @@ export class MajorVersions extends Component {
     this.supportedBranches = MajorVersions.supportedBranchesOf(options);
     this.releaseCommitMessageFormat = options.releaseCommitMessageFormat ?? MajorVersions.RELEASE_COMMIT_MESSAGE_FORMAT;
     this.skipReleasePattern = options.skipReleasePattern ?? '^chore: release and changelog for [0-9]';
+    this.prereleaseIdentifiers = options.prereleaseIdentifiers ?? ['rc', 'beta', 'alpha'];
 
     if (options.versionsFile) {
       new VersionsFile(project, this);
@@ -258,12 +281,13 @@ export class MajorVersions extends Component {
    *
    * The latest major version gets `latest`, all others get `latest-v<major>`.
    * Each branch also gets its extra `npmDistTags`.
+   * Prereleases are not tagged.
    * If `latest` is not set, the latest major version is the highest supported one that isn't a prerelease.
    */
   public get npmDistTags(): Record<string, string> {
     const latest = this.latestBranch();
     const tags: Record<string, string> = {};
-    for (const branch of this.supportedBranches) {
+    for (const branch of this.supportedBranches.filter(b => !this.branches[b].prerelease)) {
       const { majorVersion, npmDistTags = [] } = this.branches[branch];
       tags[branch === latest ? 'latest' : `latest-v${majorVersion}`] = branch;
       for (const tag of npmDistTags) {
@@ -281,7 +305,7 @@ export class MajorVersions extends Component {
     }
 
     this.setNpmDistTag(workflow);
-    this.addNpmDistTags(workflow, this.branches[this.branch].npmDistTags ?? []);
+    this.addNpmDistTags(workflow);
     this.setGoBranch(workflow, this.branch);
 
     if (this.branches[this.branch].releaseSchedule) {
@@ -314,10 +338,21 @@ export class MajorVersions extends Component {
 
     const credentials = gh.projenCredentials;
     const shouldRelease = "steps.last_commit.outputs.skip != 'true'";
+    const choosePrerelease = !this.branches[branch].prerelease && this.prereleaseIdentifiers.length > 0;
     const workflow = gh.addWorkflow(`auto-tag-${branch}`);
     workflow.on({
       schedule: [{ cron: releaseSchedule }],
-      workflowDispatch: {},
+      workflowDispatch: choosePrerelease ? {
+        inputs: {
+          prerelease: {
+            description: 'Release a prerelease with this identifier',
+            type: 'choice',
+            options: ['none', ...this.prereleaseIdentifiers],
+            default: 'none',
+            required: false,
+          },
+        },
+      } : {},
     });
     workflow.addJob('tag', {
       name: `Tag the next ${branch} release`,
@@ -343,7 +378,11 @@ export class MajorVersions extends Component {
         {
           name: 'Bump version',
           if: shouldRelease,
-          env: this.versionEnv(branch),
+          env: {
+            ...this.versionEnv(branch),
+            // scheduled runs have no inputs and make a full release
+            ...(choosePrerelease ? { PRERELEASE: "${{ inputs.prerelease != 'none' && inputs.prerelease || '' }}" } : {}),
+          },
           run: this.project.runTaskCommand(bump),
         },
         // without releasable changes, the bump keeps the version of the last release
@@ -421,9 +460,6 @@ export class MajorVersions extends Component {
   }
 
   /**
-   * Environment for projen's version tasks to work on the given branch.
-   */
-  /**
    * A command that succeeds if the message of the last commit matches the pattern.
    * Squash-merged pull requests end in `(#<number>)` and never match.
    */
@@ -442,6 +478,9 @@ export class MajorVersions extends Component {
     );
   }
 
+  /**
+   * Environment for projen's version tasks to work on the given branch.
+   */
   private versionEnv(branch: string): Record<string, string> {
     const { majorVersion, prerelease } = this.branches[branch];
     return {
@@ -461,6 +500,7 @@ export class MajorVersions extends Component {
 
   /**
    * Publish the latest major version with `latest` and all others with `latest-v<major>`.
+   * npm needs a dist-tag to publish, so prereleases get a temporary one.
    */
   private setNpmDistTag(workflow: github.GithubWorkflow) {
     const job = workflow.getJob('release_npm');
@@ -469,9 +509,15 @@ export class MajorVersions extends Component {
     }
 
     const own = `latest-v${this.branches[this.branch].majorVersion}`;
-    const distTag = this.latest === undefined
-      ? `\${{ github.event.repository.default_branch == '${this.branch}' && 'latest' || '${own}' }}`
-      : this.latest ? 'latest' : own;
+    const stable = this.latest === undefined
+      ? `github.event.repository.default_branch == '${this.branch}' && 'latest' || '${own}'`
+      : `'${this.latest ? 'latest' : own}'`;
+    const prerelease = this.prereleaseCondition;
+    const distTag = renderExpression(
+      prerelease === 'false' ? stable
+        : prerelease === 'true' ? `'${PRERELEASE_DIST_TAG}'`
+          : `${prerelease} && '${PRERELEASE_DIST_TAG}' || ${stable}`,
+    );
     workflow.updateJob('release_npm', {
       ...job,
       steps: job.steps.map(step => step.env && 'NPM_DIST_TAG' in step.env
@@ -480,23 +526,57 @@ export class MajorVersions extends Component {
     });
   }
 
-  private addNpmDistTags(workflow: github.GithubWorkflow, tags: string[]) {
+  /**
+   * Add the extra dist-tags of this branch, and remove the temporary dist-tag of prereleases.
+   */
+  private addNpmDistTags(workflow: github.GithubWorkflow) {
     const job = workflow.getJob('release_npm');
-    if (!job || !('steps' in job) || tags.length === 0) {
+    if (!job || !('steps' in job)) {
       return;
     }
 
-    workflow.updateJob('release_npm', {
-      ...job,
-      steps: [...job.steps, {
+    const packageName = this.project.package.packageName;
+    const prerelease = this.prereleaseCondition;
+    const tags = prerelease === 'true' ? [] : this.branches[this.branch].npmDistTags ?? [];
+    const steps: github.workflows.JobStep[] = [];
+    if (tags.length > 0) {
+      steps.push({
         name: 'Add npm dist-tags',
+        ...(prerelease === 'false' ? {} : { if: `!(${prerelease})` }),
         run: [
           'version=$(cat dist/version.txt 2>/dev/null || cat dist.old/version.txt)',
           // dist-tags with trusted publishing need npm 11.21 or later
-          ...tags.map(tag => `npx -y npm@latest dist-tag add ${this.project.package.packageName}@$version ${tag}`),
+          ...tags.map(tag => `npx -y npm@latest dist-tag add ${packageName}@$version ${tag}`),
         ].join('\n'),
-      }],
-    });
+      });
+    }
+    if (prerelease !== 'false') {
+      steps.push({
+        name: 'Remove the npm dist-tag of the prerelease',
+        ...(prerelease === 'true' ? {} : { if: prerelease }),
+        run: `npx -y npm@latest dist-tag rm ${packageName} ${PRERELEASE_DIST_TAG}`,
+      });
+    }
+    if (steps.length === 0) {
+      return;
+    }
+
+    workflow.updateJob('release_npm', { ...job, steps: [...job.steps, ...steps] });
+  }
+
+  /**
+   * A GitHub expression that is true if the release workflow of this branch releases a prerelease.
+   */
+  private get prereleaseCondition(): string {
+    const { prerelease, releaseSchedule } = this.branches[this.branch];
+    if (prerelease) {
+      return 'true';
+    }
+    if (releaseSchedule && this.releaseFromTagTask) {
+      // the release runs for the version tag, which has the prerelease identifier, e.g. v5.9.0-rc.0
+      return "contains(github.ref_name, '-')";
+    }
+    return 'false';
   }
 
   private setGoBranch(workflow: github.GithubWorkflow, branch: string) {

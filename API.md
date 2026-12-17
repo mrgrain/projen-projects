@@ -1985,6 +1985,7 @@ The npm dist-tags published for the supported branches, mapped to their branch.
 
 The latest major version gets `latest`, all others get `latest-v<major>`.
 Each branch also gets its extra `npmDistTags`.
+Prereleases are not tagged.
 If `latest` is not set, the latest major version is the highest supported one that isn't a prerelease.
 
 ---
@@ -6274,6 +6275,7 @@ const constructMajorVersionsOptions: components.ConstructMajorVersionsOptions = 
 | <code><a href="#mrpj.components.ConstructMajorVersionsOptions.property.branch">branch</a></code> | <code>string</code> | The branch this projen configuration is for. |
 | <code><a href="#mrpj.components.ConstructMajorVersionsOptions.property.branches">branches</a></code> | <code>{[ key: string ]: mrpj.components.ConstructMajorVersionBranch}</code> | Major version branches, including `branch`. |
 | <code><a href="#mrpj.components.ConstructMajorVersionsOptions.property.latest">latest</a></code> | <code>boolean</code> | Whether this branch releases the latest major version. |
+| <code><a href="#mrpj.components.ConstructMajorVersionsOptions.property.prereleaseIdentifiers">prereleaseIdentifiers</a></code> | <code>string[]</code> | Prerelease identifiers to choose from when running the auto-tag workflow of a scheduled branch by hand. |
 | <code><a href="#mrpj.components.ConstructMajorVersionsOptions.property.releaseCommitMessageFormat">releaseCommitMessageFormat</a></code> | <code>string</code> | The commit message of the changelog commit a scheduled release pushes to its branch. |
 | <code><a href="#mrpj.components.ConstructMajorVersionsOptions.property.skipReleasePattern">skipReleasePattern</a></code> | <code>string</code> | Don't release a scheduled branch when its last commit message matches this regular expression. |
 | <code><a href="#mrpj.components.ConstructMajorVersionsOptions.property.versionsFile">versionsFile</a></code> | <code>boolean</code> | Add a `VERSIONS.md` file that lists all major versions and how long they are supported. Use `VersionsFile.of(project)` to add more columns. |
@@ -6321,6 +6323,22 @@ public readonly latest: boolean;
 Whether this branch releases the latest major version.
 
 Releases of the latest major version get the `latest` npm dist-tag, all others get `latest-v<major>`.
+
+---
+
+##### `prereleaseIdentifiers`<sup>Optional</sup> <a name="prereleaseIdentifiers" id="mrpj.components.ConstructMajorVersionsOptions.property.prereleaseIdentifiers"></a>
+
+```typescript
+public readonly prereleaseIdentifiers: string[];
+```
+
+- *Type:* string[]
+- *Default:* ['rc', 'beta', 'alpha']
+
+Prerelease identifiers to choose from when running the auto-tag workflow of a scheduled branch by hand.
+
+Scheduled runs make full releases, and branches with a `prerelease` always release that prerelease.
+Prereleases are not tagged on npm.
 
 ---
 
@@ -9822,6 +9840,7 @@ const jsiiMajorVersionsOptions: components.JsiiMajorVersionsOptions = { ... }
 | <code><a href="#mrpj.components.JsiiMajorVersionsOptions.property.branch">branch</a></code> | <code>string</code> | The branch this projen configuration is for. |
 | <code><a href="#mrpj.components.JsiiMajorVersionsOptions.property.branches">branches</a></code> | <code>{[ key: string ]: mrpj.components.JsiiMajorVersionBranch}</code> | Major version branches, including `branch`. |
 | <code><a href="#mrpj.components.JsiiMajorVersionsOptions.property.latest">latest</a></code> | <code>boolean</code> | Whether this branch releases the latest major version. |
+| <code><a href="#mrpj.components.JsiiMajorVersionsOptions.property.prereleaseIdentifiers">prereleaseIdentifiers</a></code> | <code>string[]</code> | Prerelease identifiers to choose from when running the auto-tag workflow of a scheduled branch by hand. |
 | <code><a href="#mrpj.components.JsiiMajorVersionsOptions.property.releaseCommitMessageFormat">releaseCommitMessageFormat</a></code> | <code>string</code> | The commit message of the changelog commit a scheduled release pushes to its branch. |
 | <code><a href="#mrpj.components.JsiiMajorVersionsOptions.property.skipReleasePattern">skipReleasePattern</a></code> | <code>string</code> | Don't release a scheduled branch when its last commit message matches this regular expression. |
 | <code><a href="#mrpj.components.JsiiMajorVersionsOptions.property.versionsFile">versionsFile</a></code> | <code>boolean</code> | Add a `VERSIONS.md` file that lists all major versions and how long they are supported. Use `VersionsFile.of(project)` to add more columns. |
@@ -9869,6 +9888,22 @@ public readonly latest: boolean;
 Whether this branch releases the latest major version.
 
 Releases of the latest major version get the `latest` npm dist-tag, all others get `latest-v<major>`.
+
+---
+
+##### `prereleaseIdentifiers`<sup>Optional</sup> <a name="prereleaseIdentifiers" id="mrpj.components.JsiiMajorVersionsOptions.property.prereleaseIdentifiers"></a>
+
+```typescript
+public readonly prereleaseIdentifiers: string[];
+```
+
+- *Type:* string[]
+- *Default:* ['rc', 'beta', 'alpha']
+
+Prerelease identifiers to choose from when running the auto-tag workflow of a scheduled branch by hand.
+
+Scheduled runs make full releases, and branches with a `prerelease` always release that prerelease.
+Prereleases are not tagged on npm.
 
 ---
 
@@ -10415,6 +10450,7 @@ const majorVersionsOptions: components.MajorVersionsOptions = { ... }
 | <code><a href="#mrpj.components.MajorVersionsOptions.property.branch">branch</a></code> | <code>string</code> | The branch this projen configuration is for. |
 | <code><a href="#mrpj.components.MajorVersionsOptions.property.branches">branches</a></code> | <code>{[ key: string ]: mrpj.components.MajorVersionBranch}</code> | Major version branches, including `branch`. |
 | <code><a href="#mrpj.components.MajorVersionsOptions.property.latest">latest</a></code> | <code>boolean</code> | Whether this branch releases the latest major version. |
+| <code><a href="#mrpj.components.MajorVersionsOptions.property.prereleaseIdentifiers">prereleaseIdentifiers</a></code> | <code>string[]</code> | Prerelease identifiers to choose from when running the auto-tag workflow of a scheduled branch by hand. |
 | <code><a href="#mrpj.components.MajorVersionsOptions.property.releaseCommitMessageFormat">releaseCommitMessageFormat</a></code> | <code>string</code> | The commit message of the changelog commit a scheduled release pushes to its branch. |
 | <code><a href="#mrpj.components.MajorVersionsOptions.property.skipReleasePattern">skipReleasePattern</a></code> | <code>string</code> | Don't release a scheduled branch when its last commit message matches this regular expression. |
 | <code><a href="#mrpj.components.MajorVersionsOptions.property.versionsFile">versionsFile</a></code> | <code>boolean</code> | Add a `VERSIONS.md` file that lists all major versions and how long they are supported. Use `VersionsFile.of(project)` to add more columns. |
@@ -10462,6 +10498,22 @@ public readonly latest: boolean;
 Whether this branch releases the latest major version.
 
 Releases of the latest major version get the `latest` npm dist-tag, all others get `latest-v<major>`.
+
+---
+
+##### `prereleaseIdentifiers`<sup>Optional</sup> <a name="prereleaseIdentifiers" id="mrpj.components.MajorVersionsOptions.property.prereleaseIdentifiers"></a>
+
+```typescript
+public readonly prereleaseIdentifiers: string[];
+```
+
+- *Type:* string[]
+- *Default:* ['rc', 'beta', 'alpha']
+
+Prerelease identifiers to choose from when running the auto-tag workflow of a scheduled branch by hand.
+
+Scheduled runs make full releases, and branches with a `prerelease` always release that prerelease.
+Prereleases are not tagged on npm.
 
 ---
 
