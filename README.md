@@ -183,6 +183,9 @@ To release a prerelease, run the `auto-tag-v4` workflow by hand and choose an id
 Scheduled runs make full releases, and branches with a `prerelease` always release that prerelease.
 Prereleases are published with the `next-v4` npm dist-tag, and don't get the extra `npmDistTags` of their branch.
 
+To see what the next release would be, run the `auto-tag-v4` workflow by hand with `dry_run`.
+It shows the version and changelog in the job summary, and doesn't push the commit or tag.
+
 A branch is not released if its last commit message matches `skipReleasePattern`.
 The default `^chore: release and changelog for [0-9]` skips branches without changes since the last release.
 Squash-merged pull requests never match, because their message ends in `(#<number>)`.

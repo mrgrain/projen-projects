@@ -68,7 +68,15 @@ test('releases a prerelease from the auto-tag workflow by hand', () => {
 test('branches with a prerelease have no prerelease choice', () => {
   const autoTag = workflow(synth({ branches: { ...BRANCHES, v2: { ...BRANCHES.v2, prerelease: 'beta' } } }), 'auto-tag-v2');
 
-  expect(autoTag.on.workflow_dispatch.inputs).toBeUndefined();
+  expect(autoTag.on.workflow_dispatch.inputs.prerelease).toBeUndefined();
+});
+
+test('dry runs of the auto-tag workflow show the release without pushing it', () => {
+  const tag = workflow(synth({}), 'auto-tag-v2').jobs.tag;
+
+  expect(step(tag, 'Push changelog and tag').if).toContain('!inputs.dry_run');
+  expect(step(tag, 'Show the release').if).toBe('inputs.dry_run');
+  expect(step(tag, 'Show the release').run).toContain('cat dist/changelog.md >> $GITHUB_STEP_SUMMARY');
 });
 
 test('prereleases of a scheduled branch are published with next-v<major>', () => {

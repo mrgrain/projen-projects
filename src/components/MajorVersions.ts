@@ -341,17 +341,25 @@ export class MajorVersions extends Component {
     const workflow = gh.addWorkflow(`auto-tag-${branch}`);
     workflow.on({
       schedule: [{ cron: releaseSchedule }],
-      workflowDispatch: choosePrerelease ? {
+      workflowDispatch: {
         inputs: {
-          prerelease: {
-            description: 'Release a prerelease with this identifier',
-            type: 'choice',
-            options: ['none', ...this.prereleaseIdentifiers],
-            default: 'none',
+          ...(choosePrerelease ? {
+            prerelease: {
+              description: 'Release a prerelease with this identifier',
+              type: 'choice',
+              options: ['none', ...this.prereleaseIdentifiers],
+              default: 'none',
+              required: false,
+            },
+          } : {}),
+          dry_run: {
+            description: 'Show the version and changelog without releasing',
+            type: 'boolean',
+            default: 'false',
             required: false,
           },
         },
-      } : {},
+      },
     });
     workflow.addJob('tag', {
       name: `Tag the next ${branch} release`,
@@ -392,8 +400,25 @@ export class MajorVersions extends Component {
         }),
         {
           name: 'Push changelog and tag',
-          if: `${shouldRelease} && steps.tag_exists.outputs.exists != 'true'`,
+          if: `${shouldRelease} && steps.tag_exists.outputs.exists != 'true' && !inputs.dry_run`,
           run: this.project.runTaskCommand(tagRelease),
+        },
+        {
+          name: 'Show the release',
+          if: 'inputs.dry_run',
+          env: {
+            SKIP: '${{ steps.last_commit.outputs.skip }}',
+            TAG_EXISTS: '${{ steps.tag_exists.outputs.exists }}',
+          },
+          run: [
+            'if [ "$SKIP" = "true" ]; then',
+            '  echo "Nothing to release, the last commit is a release." >> $GITHUB_STEP_SUMMARY',
+            'elif [ "$TAG_EXISTS" = "true" ]; then',
+            `  echo "Nothing to release, $(cat ${artifacts}/releasetag.txt) is already tagged." >> $GITHUB_STEP_SUMMARY`,
+            'else',
+            `  cat ${artifacts}/changelog.md >> $GITHUB_STEP_SUMMARY`,
+            'fi',
+          ].join('\n'),
         },
       ],
     });
