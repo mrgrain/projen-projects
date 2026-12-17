@@ -12,6 +12,7 @@ export interface ReleaseOptionsTrait {
   readonly releaseEnvironment?: TypeScriptProjectOptions['releaseEnvironment'];
   readonly projenrcTsOptions?: TypeScriptProjectOptions['projenrcTsOptions'];
   readonly releasableCommitTypes?: string[];
+  readonly releasableCommits?: ReleasableCommits;
 }
 
 export const optionsMiddleware: OptionsMiddleware<ReleaseOptionsTrait> = (options) => deepMerge({
@@ -33,7 +34,7 @@ export const optionsMiddleware: OptionsMiddleware<ReleaseOptionsTrait> = (option
       '/SECURITY.md',
     ]),
   },
-  releasableCommits: ReleasableCommits.ofType((options.releasableCommitTypes ?? RELEASABLE_COMMIT_TYPES_DEFAULT).sort(), '.'),
+  releasableCommits: options.releasableCommits ?? ReleasableCommits.ofType((options.releasableCommitTypes ?? RELEASABLE_COMMIT_TYPES_DEFAULT).sort(), '.'),
 }, options);
 
 export const RELEASABLE_COMMIT_TYPES_DEFAULT = ['feat', 'fix', 'revert'];
