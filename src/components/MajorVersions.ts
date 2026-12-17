@@ -237,6 +237,26 @@ export class MajorVersions extends Component {
     }
   }
 
+  /**
+   * The npm dist-tags published for the supported branches, mapped to their branch.
+   *
+   * The latest major version gets `latest`, all others get `latest-v<major>`.
+   * Each branch also gets its extra `npmDistTags`.
+   * If `latest` is not set, the latest major version is the highest supported one that isn't a prerelease.
+   */
+  public get npmDistTags(): Record<string, string> {
+    const latest = this.latestBranch();
+    const tags: Record<string, string> = {};
+    for (const branch of this.supportedBranches) {
+      const { majorVersion, npmDistTags = [] } = this.branches[branch];
+      tags[branch === latest ? 'latest' : `latest-v${majorVersion}`] = branch;
+      for (const tag of npmDistTags) {
+        tags[tag] = branch;
+      }
+    }
+    return tags;
+  }
+
   public preSynthesize(): void {
     // GitHub runs the release workflow from the branch that was pushed to, so each branch only needs its own
     const workflow = github.GitHub.of(this.project)?.tryFindWorkflow('release');
@@ -391,6 +411,15 @@ export class MajorVersions extends Component {
       MAJOR: majorVersion.toString(),
       ...(prerelease ? { PRERELEASE: prerelease } : {}),
     };
+  }
+
+  private latestBranch(): string | undefined {
+    if (this.latest) {
+      return this.branch;
+    }
+    return this.supportedBranches
+      .filter(branch => !this.branches[branch].prerelease && !(this.latest === false && branch === this.branch))
+      .sort((a, b) => this.branches[b].majorVersion - this.branches[a].majorVersion)[0];
   }
 
   /**

@@ -244,3 +244,17 @@ test('exposes the major versions of a project', () => {
   expect(majorVersions?.branch).toBe('v3');
   expect(majorVersions?.supportedBranches).toEqual(['v3', 'v2']);
 });
+
+test('maps the npm dist-tags of supported branches to their branch', () => {
+  const project = new TypeScriptProject({
+    authorName: 'Test Author',
+    repo: 'mrgrain/test',
+    majorVersions: { branch: 'v2', branches: BRANCHES },
+  });
+
+  expect(components.MajorVersions.of(project)?.npmDistTags).toEqual({
+    'latest': 'v3',
+    'next-gen': 'v3',
+    'latest-v2': 'v2',
+  });
+});

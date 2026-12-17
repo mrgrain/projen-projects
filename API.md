@@ -1921,6 +1921,7 @@ The branch of this configuration is always released.
 | <code><a href="#mrpj.components.MajorVersions.property.project">project</a></code> | <code>projen.javascript.NodeProject</code> | *No description.* |
 | <code><a href="#mrpj.components.MajorVersions.property.branch">branch</a></code> | <code>string</code> | The branch this projen configuration is for. |
 | <code><a href="#mrpj.components.MajorVersions.property.branches">branches</a></code> | <code>{[ key: string ]: mrpj.components.MajorVersionBranch}</code> | All major version branches, including unsupported ones. |
+| <code><a href="#mrpj.components.MajorVersions.property.npmDistTags">npmDistTags</a></code> | <code>{[ key: string ]: string}</code> | The npm dist-tags published for the supported branches, mapped to their branch. |
 | <code><a href="#mrpj.components.MajorVersions.property.supportedBranches">supportedBranches</a></code> | <code>string[]</code> | The names of all branches that are still released. |
 | <code><a href="#mrpj.components.MajorVersions.property.latest">latest</a></code> | <code>boolean</code> | Whether this branch releases the latest major version. |
 
@@ -1969,6 +1970,22 @@ public readonly branches: {[ key: string ]: MajorVersionBranch};
 - *Type:* {[ key: string ]: mrpj.components.MajorVersionBranch}
 
 All major version branches, including unsupported ones.
+
+---
+
+##### `npmDistTags`<sup>Required</sup> <a name="npmDistTags" id="mrpj.components.MajorVersions.property.npmDistTags"></a>
+
+```typescript
+public readonly npmDistTags: {[ key: string ]: string};
+```
+
+- *Type:* {[ key: string ]: string}
+
+The npm dist-tags published for the supported branches, mapped to their branch.
+
+The latest major version gets `latest`, all others get `latest-v<major>`.
+Each branch also gets its extra `npmDistTags`.
+If `latest` is not set, the latest major version is the highest supported one that isn't a prerelease.
 
 ---
 

@@ -182,7 +182,7 @@ A branch is not released if its last commit message matches `skipReleasePattern`
 The default `^chore\(release\):` skips branches without changes since the last release.
 
 To add your own settings or content for each branch, use `MajorVersions.of(project)`.
-It has the `branch` of this configuration, all `branches` and the `supportedBranches` that are still released:
+It has the `branch` of this configuration, all `branches`, the `supportedBranches` that are still released, and the `npmDistTags` published for them:
 
 ```ts
 declare const project: ConstructProject;
@@ -191,9 +191,9 @@ const majorVersions = components.MajorVersions.of(project);
 const versionsFile = components.VersionsFile.of(project);
 
 if (majorVersions && versionsFile) {
-  let content = '## Supported branches\n';
-  for (const branch of majorVersions.supportedBranches) {
-    content += `\n- \`${branch}\``;
+  let content = '## npm dist-tags\n';
+  for (const [tag, branch] of Object.entries(majorVersions.npmDistTags)) {
+    content += `\n- \`${tag}\`: ${branch}`;
   }
   versionsFile.addContent(content);
 }
