@@ -38,16 +38,16 @@ test('only releases the branch of this configuration', () => {
 });
 
 test('decides the npm dist-tag from the default branch at release time', () => {
-  const publish = step(workflow(synth({ branch: 'v2' }), 'release').jobs.release_npm, 'Release');
+  const publish = step(workflow(synth({}), 'release').jobs.release_npm, 'Release');
 
-  expect(publish.env.NPM_DIST_TAG).toBe("${{ github.event.repository.default_branch == 'v2' && 'latest' || 'latest-v2' }}");
+  expect(publish.env.NPM_DIST_TAG).toBe("${{ github.event.repository.default_branch == 'v3' && 'latest' || 'latest-v3' }}");
 });
 
 test.each([
   [true, 'latest'],
-  [false, 'latest-v2'],
+  [false, 'latest-v3'],
 ])('uses the npm dist-tag for latest: %s', (latest, distTag) => {
-  const publish = step(workflow(synth({ branch: 'v2', latest }), 'release').jobs.release_npm, 'Release');
+  const publish = step(workflow(synth({ latest }), 'release').jobs.release_npm, 'Release');
 
   expect(publish.env.NPM_DIST_TAG).toBe(distTag);
 });
@@ -56,6 +56,35 @@ test('adds extra npm dist-tags', () => {
   const tags = step(workflow(synth({}), 'release').jobs.release_npm, 'Add npm dist-tags');
 
   expect(tags.run).toContain('dist-tag add @mrgrain/test@$version next-gen');
+});
+
+test('releases a prerelease from the auto-tag workflow by hand', () => {
+  const autoTag = workflow(synth({}), 'auto-tag-v2');
+
+  expect(autoTag.on.workflow_dispatch.inputs.prerelease.options).toEqual(['none', 'rc', 'beta', 'alpha']);
+  expect(step(autoTag.jobs.tag, 'Bump version').env.PRERELEASE).toBe("${{ inputs.prerelease != 'none' && inputs.prerelease || '' }}");
+});
+
+test('branches with a prerelease have no prerelease choice', () => {
+  const autoTag = workflow(synth({ branches: { ...BRANCHES, v2: { ...BRANCHES.v2, prerelease: 'beta' } } }), 'auto-tag-v2');
+
+  expect(autoTag.on.workflow_dispatch.inputs).toBeUndefined();
+});
+
+test('prereleases of a scheduled branch are published with next-v<major>', () => {
+  const release = workflow(synth({ branch: 'v2' }), 'release').jobs.release_npm;
+
+  expect(step(release, 'Release').env.NPM_DIST_TAG).toBe(
+    "${{ contains(github.ref_name, '-') && 'next-v2' || github.event.repository.default_branch == 'v2' && 'latest' || 'latest-v2' }}",
+  );
+});
+
+test('releases of a prerelease branch are published with next-v<major> only', () => {
+  const branches = { ...BRANCHES, v3: { ...BRANCHES.v3, prerelease: 'beta' } };
+  const release = workflow(synth({ branches }), 'release').jobs.release_npm;
+
+  expect(step(release, 'Release').env.NPM_DIST_TAG).toBe('next-v3');
+  expect(step(release, 'Add npm dist-tags')).toBeUndefined();
 });
 
 test('publishes Go modules to the branch of the major version', () => {

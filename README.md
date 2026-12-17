@@ -179,6 +179,10 @@ A branch is scheduled until the end of its `supportedUntil` day.
 The workflow pushes with the projen credentials, because tags pushed with `GITHUB_TOKEN` don't start other workflows.
 Make sure the credentials are allowed to push to the branch, if it is protected.
 
+To release a prerelease, run the `auto-tag-v4` workflow by hand and choose an identifier from `prereleaseIdentifiers`, by default `rc`, `beta` or `alpha`.
+Scheduled runs make full releases, and branches with a `prerelease` always release that prerelease.
+Prereleases are published with the `next-v4` npm dist-tag, and don't get the extra `npmDistTags` of their branch.
+
 A branch is not released if its last commit message matches `skipReleasePattern`.
 The default `^chore: release and changelog for [0-9]` skips branches without changes since the last release.
 Squash-merged pull requests never match, because their message ends in `(#<number>)`.
