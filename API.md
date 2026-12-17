@@ -5542,12 +5542,12 @@ Synthesizes files to the project output directory.
 ##### `addColumn` <a name="addColumn" id="mrpj.components.VersionsFile.addColumn"></a>
 
 ```typescript
-public addColumn(heading: string, values: {[ key: string ]: string}): void
+public addColumn(heading: string, values: {[ key: string ]: string}, position?: number): void
 ```
 
 Add a column to the table.
 
-Columns are shown after the major version, in the order they are added.
+Columns are shown after the major version, in the order they are added, unless `position` is set.
 
 ###### `heading`<sup>Required</sup> <a name="heading" id="mrpj.components.VersionsFile.addColumn.parameter.heading"></a>
 
@@ -5564,6 +5564,14 @@ the column heading.
 the cell for each branch, by branch name, shown as written.
 
 Use `\n` or `<br>` for a line break.
+
+---
+
+###### `position`<sup>Optional</sup> <a name="position" id="mrpj.components.VersionsFile.addColumn.parameter.position"></a>
+
+- *Type:* number
+
+where to insert the column among the other added columns, starting at 0.
 
 ---
 

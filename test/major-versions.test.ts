@@ -129,9 +129,9 @@ describe('versions of each branch', () => {
     const lines = construct()['VERSIONS.md'].split('\n');
     const node = components.NodeVersion.specToVersion('lts/-2');
 
-    expect(lines.find(line => line.startsWith('| Version'))?.split('|').map(cell => cell.trim())).toEqual(['', 'Version', 'Node.js', 'AWS CDK', 'Support', '']);
+    expect(lines.find(line => line.startsWith('| Version'))?.split('|').map(cell => cell.trim())).toEqual(['', 'Version', 'AWS CDK', 'Node.js', 'Support', '']);
     expect(lines.find(line => line.startsWith('| v3'))).toContain(`lts/-2<br>(currently >= ${node})`);
-    expect(lines.find(line => line.startsWith('| v2'))).toMatch(/\| >= 18\.0\.0 +\| \^2\.1\.0 +\|/);
+    expect(lines.find(line => line.startsWith('| v2'))).toMatch(/\| \^2\.1\.0 +\| >= 18\.0\.0 +\|/);
   });
 });
 
