@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
 import { Testing } from 'projen';
-import { TypeScriptProject } from '../src';
+import { TypeScriptProject, components } from '../src';
 
 test('default snapshot', () => {
   const project = new TypeScriptProject({
@@ -33,7 +33,7 @@ test('can set custom workflow version', () => {
   });
 
   const setupNode = Testing.snapshot(project).files['.github/workflows/build.yml'].jobs.build.steps.find((step: any) => step.uses?.startsWith('actions/setup-node'));
-  expect(setupNode.with['node-version']).toBe('lts/-1');
+  expect(setupNode.with['node-version']).toBe(components.NodeVersion.specToVersion('lts/-1'));
 });
 
 test('does not have a projen peer dep', () => {

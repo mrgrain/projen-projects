@@ -310,7 +310,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7.2.0
         with:
-          node-version: lts/-1
+          node-version: "24"
           package-manager-cache: false
       - name: Install dependencies
         run: npm install
@@ -355,7 +355,7 @@ jobs:
     steps:
       - uses: actions/setup-node@v7.2.0
         with:
-          node-version: lts/-1
+          node-version: "24"
           package-manager-cache: false
       - name: Download build artifacts
         id: download_build_artifacts
@@ -481,7 +481,7 @@ jobs:
         id: setup_node_js
         uses: actions/setup-node@v7.2.0
         with:
-          node-version: lts/-1
+          node-version: "24"
           package-manager-cache: false
       - name: Install dependencies
         id: install_dependencies
@@ -529,7 +529,7 @@ jobs:
     steps:
       - uses: actions/setup-node@v7.2.0
         with:
-          node-version: lts/-1
+          node-version: "24"
           package-manager-cache: false
       - name: Download build artifacts
         id: download_build_artifacts
@@ -696,7 +696,7 @@ jobs:
         id: setup_node_js
         uses: actions/setup-node@v7.2.0
         with:
-          node-version: lts/-1
+          node-version: "24"
           package-manager-cache: false
       - name: Install dependencies
         id: install_dependencies
@@ -802,7 +802,7 @@ jobs:
         id: setup_node_js
         uses: actions/setup-node@v7.2.0
         with:
-          node-version: lts/-1
+          node-version: "24"
           package-manager-cache: false
       - name: Install dependencies
         id: install_dependencies
