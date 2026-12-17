@@ -1985,7 +1985,7 @@ The npm dist-tags published for the supported branches, mapped to their branch.
 
 The latest major version gets `latest`, all others get `latest-v<major>`.
 Each branch also gets its extra `npmDistTags`.
-Prereleases are not tagged.
+Branches with a `prerelease` only get `next-v<major>`.
 If `latest` is not set, the latest major version is the highest supported one that isn't a prerelease.
 
 ---
@@ -6338,7 +6338,7 @@ public readonly prereleaseIdentifiers: string[];
 Prerelease identifiers to choose from when running the auto-tag workflow of a scheduled branch by hand.
 
 Scheduled runs make full releases, and branches with a `prerelease` always release that prerelease.
-Prereleases are not tagged on npm.
+Prereleases are published with the `next-v<major>` npm dist-tag.
 
 ---
 
@@ -9903,7 +9903,7 @@ public readonly prereleaseIdentifiers: string[];
 Prerelease identifiers to choose from when running the auto-tag workflow of a scheduled branch by hand.
 
 Scheduled runs make full releases, and branches with a `prerelease` always release that prerelease.
-Prereleases are not tagged on npm.
+Prereleases are published with the `next-v<major>` npm dist-tag.
 
 ---
 
@@ -10513,7 +10513,7 @@ public readonly prereleaseIdentifiers: string[];
 Prerelease identifiers to choose from when running the auto-tag workflow of a scheduled branch by hand.
 
 Scheduled runs make full releases, and branches with a `prerelease` always release that prerelease.
-Prereleases are not tagged on npm.
+Prereleases are published with the `next-v<major>` npm dist-tag.
 
 ---
 

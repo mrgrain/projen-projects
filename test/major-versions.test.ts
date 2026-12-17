@@ -71,22 +71,20 @@ test('branches with a prerelease have no prerelease choice', () => {
   expect(autoTag.on.workflow_dispatch.inputs).toBeUndefined();
 });
 
-test('prereleases of a scheduled branch are not tagged on npm', () => {
+test('prereleases of a scheduled branch are published with next-v<major>', () => {
   const release = workflow(synth({ branch: 'v2' }), 'release').jobs.release_npm;
 
   expect(step(release, 'Release').env.NPM_DIST_TAG).toBe(
-    "${{ contains(github.ref_name, '-') && 'prerelease' || github.event.repository.default_branch == 'v2' && 'latest' || 'latest-v2' }}",
+    "${{ contains(github.ref_name, '-') && 'next-v2' || github.event.repository.default_branch == 'v2' && 'latest' || 'latest-v2' }}",
   );
-  expect(step(release, 'Remove the npm dist-tag of the prerelease').if).toBe("contains(github.ref_name, '-')");
 });
 
-test('releases of a prerelease branch are not tagged on npm', () => {
+test('releases of a prerelease branch are published with next-v<major> only', () => {
   const branches = { ...BRANCHES, v3: { ...BRANCHES.v3, prerelease: 'beta' } };
   const release = workflow(synth({ branches }), 'release').jobs.release_npm;
 
-  expect(step(release, 'Release').env.NPM_DIST_TAG).toBe('prerelease');
+  expect(step(release, 'Release').env.NPM_DIST_TAG).toBe('next-v3');
   expect(step(release, 'Add npm dist-tags')).toBeUndefined();
-  expect(step(release, 'Remove the npm dist-tag of the prerelease').if).toBeUndefined();
 });
 
 test('publishes Go modules to the branch of the major version', () => {
