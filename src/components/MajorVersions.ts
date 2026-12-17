@@ -114,8 +114,16 @@ interface MajorVersionsBaseOptions {
   readonly latest?: boolean;
 
   /**
+   * The commit message of the changelog commit a scheduled release pushes to its branch.
+   * `{{currentTag}}` is replaced with the released version.
+   * @default 'chore: release and changelog for {{currentTag}}'
+   */
+  readonly releaseCommitMessageFormat?: string;
+
+  /**
    * Don't release a scheduled branch when its last commit message matches this regular expression.
-   * @default '^chore\\(release\\):'
+   * Messages of squash-merged pull requests, which end in `(#<number>)`, never match.
+   * @default '^chore: release and changelog for [0-9]'
    */
   readonly skipReleasePattern?: string;
 
@@ -168,6 +176,11 @@ export interface ConstructMajorVersionsOptions extends MajorVersionsBaseOptions 
  */
 export class MajorVersions extends Component {
   /**
+   * The default commit message of changelog commits.
+   */
+  public static readonly RELEASE_COMMIT_MESSAGE_FORMAT = 'chore: release and changelog for {{currentTag}}';
+
+  /**
    * The major versions of a project, if it has them.
    */
   public static of(project: Project): MajorVersions | undefined {
@@ -207,6 +220,7 @@ export class MajorVersions extends Component {
    */
   public readonly supportedBranches: string[];
 
+  private readonly releaseCommitMessageFormat: string;
   private readonly skipReleasePattern: string;
   private readonly releaseFromTagTask?: Task;
 
@@ -221,7 +235,8 @@ export class MajorVersions extends Component {
     this.latest = options.latest;
     this.branches = options.branches;
     this.supportedBranches = MajorVersions.supportedBranchesOf(options);
-    this.skipReleasePattern = options.skipReleasePattern ?? '^chore\\(release\\):';
+    this.releaseCommitMessageFormat = options.releaseCommitMessageFormat ?? MajorVersions.RELEASE_COMMIT_MESSAGE_FORMAT;
+    this.skipReleasePattern = options.skipReleasePattern ?? '^chore: release and changelog for [0-9]';
 
     if (options.versionsFile) {
       new VersionsFile(project, this);
@@ -231,6 +246,7 @@ export class MajorVersions extends Component {
     const scheduled = this.supportedBranches.filter(branch => this.branches[branch].releaseSchedule);
     if (projectRelease && scheduled.length > 0) {
       this.releaseFromTagTask = this.addReleaseFromTagTask(projectRelease.artifactsDirectory);
+      this.skipReleaseCommits('bump');
       for (const branch of scheduled) {
         this.addAutoTagWorkflow(projectRelease, branch);
       }
@@ -292,7 +308,9 @@ export class MajorVersions extends Component {
       releaseTagFile: `${artifacts}/releasetag.txt`,
       projectChangelogFile: 'CHANGELOG.md',
       gitBranch: branch,
+      releaseCommitMessageFormat: this.releaseCommitMessageFormat,
     });
+    this.skipReleaseCommits(tagRelease.name);
 
     const credentials = gh.projenCredentials;
     const shouldRelease = "steps.last_commit.outputs.skip != 'true'";
@@ -320,7 +338,7 @@ export class MajorVersions extends Component {
           name: 'Check last commit',
           id: 'last_commit',
           env: { SKIP_RELEASE_PATTERN: this.skipReleasePattern },
-          run: 'if git log -1 --format=%s | grep -qE "$SKIP_RELEASE_PATTERN"; then echo "skip=true" >> $GITHUB_OUTPUT; fi',
+          run: `if ${this.lastCommitMatches('"$SKIP_RELEASE_PATTERN"')}; then echo "skip=true" >> $GITHUB_OUTPUT; fi`,
         },
         {
           name: 'Bump version',
@@ -405,6 +423,25 @@ export class MajorVersions extends Component {
   /**
    * Environment for projen's version tasks to work on the given branch.
    */
+  /**
+   * A command that succeeds if the message of the last commit matches the pattern.
+   * Squash-merged pull requests end in `(#<number>)` and never match.
+   */
+  private lastCommitMatches(pattern: string): string {
+    return `git log -1 --format=%s | grep -vE '\\(#[0-9]+\\)$' | grep -qE ${pattern}`;
+  }
+
+  /**
+   * Skip a task after a changelog commit.
+   * projen skips it for any commit message with `chore(release):`, which pull requests can have too.
+   */
+  private skipReleaseCommits(taskName: string) {
+    const pattern = `'${this.skipReleasePattern.split("'").join("'\\''")}'`;
+    this.project.tryFindObjectFile('.projen/tasks.json')?.patch(
+      JsonPatch.replace(`/tasks/${JsonPatch.escapePath(taskName)}/condition`, `! ${this.lastCommitMatches(pattern)}`),
+    );
+  }
+
   private versionEnv(branch: string): Record<string, string> {
     const { majorVersion, prerelease } = this.branches[branch];
     return {

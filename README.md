@@ -170,7 +170,8 @@ new ProjenProject({
 });
 ```
 
-On schedule, the `auto-tag-v4` workflow checks out the branch, bumps the version and pushes a `chore(release): v4.x.y` commit with the updated `CHANGELOG.md` and its version tag.
+On schedule, the `auto-tag-v4` workflow checks out the branch, bumps the version and pushes a `chore: release and changelog for 4.x.y` commit with the updated `CHANGELOG.md` and its version tag.
+Set `releaseCommitMessageFormat` to change the commit message.
 The tag then starts the release workflow on the branch.
 GitHub only runs scheduled workflows from the default branch, so its configuration needs to list every branch with a `releaseSchedule`.
 A branch is scheduled until the end of its `supportedUntil` day.
@@ -179,7 +180,8 @@ The workflow pushes with the projen credentials, because tags pushed with `GITHU
 Make sure the credentials are allowed to push to the branch, if it is protected.
 
 A branch is not released if its last commit message matches `skipReleasePattern`.
-The default `^chore\(release\):` skips branches without changes since the last release.
+The default `^chore: release and changelog for [0-9]` skips branches without changes since the last release.
+Squash-merged pull requests never match, because their message ends in `(#<number>)`.
 
 To add your own settings or content for each branch, use `MajorVersions.of(project)`.
 It has the `branch` of this configuration, all `branches`, the `supportedBranches` that are still released, and the `npmDistTags` published for them:
