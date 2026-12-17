@@ -74,10 +74,11 @@ export interface ConstructProjectOptions {
   readonly cdkCliVersion?: string;
   /**
    * Minimum version of the AWS CDK to depend on.
-   * @default "2.189.1"
+   * Required, unless the `majorVersions` entry of this branch sets `minCdkVersion`.
+   * @default - the `minCdkVersion` of the `majorVersions` entry of this branch
    * @stability stable
    */
-  readonly cdkVersion: string;
+  readonly cdkVersion?: string;
   /**
    * Libraries will be picked up by the construct catalog when they are published to npm as jsii modules and will be published under:.
    * https://awscdk.io/packages/[@SCOPE/]PACKAGE@VERSION

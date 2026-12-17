@@ -6304,7 +6304,6 @@ const constructProjectOptions: ConstructProjectOptions = { ... }
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
 | <code><a href="#mrpj.ConstructProjectOptions.property.authorName">authorName</a></code> | <code>string</code> | Author's name. |
-| <code><a href="#mrpj.ConstructProjectOptions.property.cdkVersion">cdkVersion</a></code> | <code>string</code> | Minimum version of the AWS CDK to depend on. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.repo">repo</a></code> | <code>string</code> | *No description.* |
 | <code><a href="#mrpj.ConstructProjectOptions.property.additionalExports">additionalExports</a></code> | <code>{[ key: string ]: any}</code> | Additional entries for the export map in package.json. Entries override the generated exports with the same subpath. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.addPackageManagerToDevEngines">addPackageManagerToDevEngines</a></code> | <code>boolean</code> | Automatically add the resolved `packageManager` to `devEngines.packageManager` in `package.json`, setting `onFail` to `ignore`. |
@@ -6337,6 +6336,7 @@ const constructProjectOptions: ConstructProjectOptions = { ... }
 | <code><a href="#mrpj.ConstructProjectOptions.property.bunVersion">bunVersion</a></code> | <code>string</code> | The version of Bun to use if using Bun as a package manager. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.catalog">catalog</a></code> | <code>projen.cdk.Catalog</code> | Libraries will be picked up by the construct catalog when they are published to npm as jsii modules and will be published under:. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.cdkCliVersion">cdkCliVersion</a></code> | <code>string</code> | Version range of the AWS CDK CLI to depend on. |
+| <code><a href="#mrpj.ConstructProjectOptions.property.cdkVersion">cdkVersion</a></code> | <code>string</code> | Minimum version of the AWS CDK to depend on. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.cdkVersionPinning">cdkVersionPinning</a></code> | <code>boolean</code> | Use pinned version instead of caret version for CDK. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.checkLicenses">checkLicenses</a></code> | <code>projen.javascript.LicenseCheckerOptions</code> | Configure which licenses should be deemed acceptable for use by dependencies. |
 | <code><a href="#mrpj.ConstructProjectOptions.property.clobber">clobber</a></code> | <code>boolean</code> | Add a `clobber` task which resets the repo to origin. |
@@ -6509,19 +6509,6 @@ public readonly authorName: string;
 - *Type:* string
 
 Author's name.
-
----
-
-##### `cdkVersion`<sup>Required</sup> <a name="cdkVersion" id="mrpj.ConstructProjectOptions.property.cdkVersion"></a>
-
-```typescript
-public readonly cdkVersion: string;
-```
-
-- *Type:* string
-- *Default:* "2.189.1"
-
-Minimum version of the AWS CDK to depend on.
 
 ---
 
@@ -7002,6 +6989,21 @@ Can be either a specific version, or an NPM version range.
 
 By default, the latest 2.x version will be installed; you can use this
 option to restrict it to a specific version or version range.
+
+---
+
+##### `cdkVersion`<sup>Optional</sup> <a name="cdkVersion" id="mrpj.ConstructProjectOptions.property.cdkVersion"></a>
+
+```typescript
+public readonly cdkVersion: string;
+```
+
+- *Type:* string
+- *Default:* the `minCdkVersion` of the `majorVersions` entry of this branch
+
+Minimum version of the AWS CDK to depend on.
+
+Required, unless the `majorVersions` entry of this branch sets `minCdkVersion`.
 
 ---
 

@@ -52,9 +52,13 @@ export const jsiiOptionsMiddleware: OptionsMiddleware<JsiiMajorVersionsTrait> = 
   jsiiVersion: ownBranch(options)?.jsiiVersion,
 }, options);
 
-export const constructOptionsMiddleware: OptionsMiddleware<ConstructMajorVersionsTrait> = (options) => deepMerge({
-  cdkVersion: ownBranch(options)?.minCdkVersion,
-}, options);
+export const constructOptionsMiddleware: OptionsMiddleware<ConstructMajorVersionsTrait & { cdkVersion?: string }> = (options) => {
+  const cdkVersion = options.cdkVersion ?? ownBranch(options)?.minCdkVersion;
+  if (!cdkVersion) {
+    throw new Error('Set cdkVersion, or minCdkVersion on the majorVersions entry of this branch.');
+  }
+  return { ...options, cdkVersion };
+};
 
 export const featureMiddleware: FeatureMiddleware<javascript.NodeProject, MajorVersionsTrait> = (project, options) => {
   if (!options.majorVersions) {
