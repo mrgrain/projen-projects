@@ -97,7 +97,7 @@ A branch entry can also set the versions that branch is built with.
 The entry of `branch` sets the matching project options, unless the project sets them itself:
 
 - All project types: `minNodeVersion`, `workflowNodeVersion` and `typescriptVersion`.
-  `minNodeVersion` can be an alias like `lts/-2`. `package.json` gets the version it currently stands for, and workflows use the alias, unless the branch sets `workflowNodeVersion`.
+  `minNodeVersion` can be an alias like `lts/-2`, which is resolved to the version it currently stands for. Workflows run on the same version, unless the branch sets `workflowNodeVersion`.
 - Construct projects also: `jsiiVersion` and `minCdkVersion`, which sets `cdkVersion`.
 
 ```ts

@@ -29,11 +29,15 @@ export class NodeVersion extends Component {
 
   /**
    * Converts a version spec to a concrete version number.
-   * Supports aliases like `lts/*`, `lts/-1`, `lts/iron`, `current`, `latest`, `node`.
+   * Supports aliases like `lts/*`, `lts/-1`, `lts/iron`, `current`, `latest`, `node`,
+   * and major version ranges like `24.x`.
    * @param versionSpec The version spec or alias to convert
    * @returns The resolved major version number
    */
   public static specToVersion(versionSpec: string): string {
+    if (/^\d+\.x$/.test(versionSpec)) {
+      return versionSpec.slice(0, -2);
+    }
     return isAlias(versionSpec) ? convertAliasToVersion(versionSpec) : versionSpec;
   }
 
