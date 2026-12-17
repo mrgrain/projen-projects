@@ -30,13 +30,14 @@ export class VersionsFile extends Component {
 
   /**
    * Add a column to the table.
-   * Columns are shown after the major version, in the order they are added.
+   * Columns are shown after the major version, in the order they are added, unless `position` is set.
    *
    * @param heading the column heading
    * @param values the cell for each branch, by branch name, shown as written. Use `\n` or `<br>` for a line break.
+   * @param position where to insert the column among the other added columns, starting at 0
    */
-  public addColumn(heading: string, values: Record<string, string>) {
-    this.columns.push({ heading, values });
+  public addColumn(heading: string, values: Record<string, string>, position?: number) {
+    this.columns.splice(position ?? this.columns.length, 0, { heading, values });
   }
 
   /**
