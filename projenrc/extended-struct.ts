@@ -70,10 +70,15 @@ export class ExtendedStruct extends ProjenStruct {
         },
         docs: {
           summary: 'Which conventional commit types should be released',
-          default: "['feat', 'fix', 'chore', 'revert']",
+          default: "['feat', 'fix', 'revert']",
         },
       })
-      .omit('releasableCommits');
+      .update('releasableCommits', {
+        docs: {
+          remarks: 'Overrides `releasableCommitTypes`.',
+          default: '- commits with one of the `releasableCommitTypes`',
+        },
+      });
   }
 
   /**

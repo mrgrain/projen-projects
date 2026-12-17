@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
-import { Testing } from 'projen';
+import { ReleasableCommits, Testing } from 'projen';
 import { TypeScriptProject, components } from '../src';
 
 test('default snapshot', () => {
@@ -45,6 +45,18 @@ test('can turn off the Node.js engine version', () => {
   });
 
   expect(Testing.snapshot(project).files['package.json'].engines?.node).toBeUndefined();
+});
+
+test('can release every commit', () => {
+  const project = new TypeScriptProject({
+    authorName: 'Test Author',
+    repo: 'mrgrain/test',
+    release: true,
+    releasableCommits: ReleasableCommits.everyCommit(),
+  });
+
+  expect(Testing.snapshot(project).files['.projen/tasks.json'].tasks['bump:releasable-commits'].steps)
+    .toEqual([{ exec: 'git log --oneline $LATEST_TAG..HEAD' }]);
 });
 
 test('does not have a projen peer dep', () => {
