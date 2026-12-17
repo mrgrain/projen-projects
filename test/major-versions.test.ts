@@ -1,3 +1,7 @@
+import { execSync } from 'child_process';
+import { mkdtempSync } from 'fs';
+import { tmpdir } from 'os';
+import { join } from 'path';
 import { Testing } from 'projen';
 import { ConstructProject, TypeScriptProject, components } from '../src';
 
@@ -257,4 +261,25 @@ test('maps the npm dist-tags of supported branches to their branch', () => {
     'next-gen': 'v3',
     'latest-v2': 'v2',
   });
+});
+
+test('scheduled releases only skip after a changelog commit', () => {
+  const tasks = synth({})['.projen/tasks.json'].tasks;
+  expect(tasks['publish:git:v2'].env.RELEASE_COMMIT_MESSAGE_FORMAT).toBe('chore: release and changelog for {{currentTag}}');
+
+  const repo = mkdtempSync(join(tmpdir(), 'major-versions-'));
+  execSync('git init -q', { cwd: repo });
+  const runsAfter = (message: string) => [tasks.bump.condition, tasks['publish:git:v2'].condition].map(condition => {
+    execSync(`git -c user.name=test -c user.email=test@example.com commit -q --allow-empty -m "${message}"`, { cwd: repo });
+    try {
+      execSync(condition, { cwd: repo, shell: '/bin/sh' });
+      return true;
+    } catch {
+      return false;
+    }
+  });
+
+  expect(runsAfter('chore: release and changelog for 2.1.0')).toEqual([false, false]);
+  expect(runsAfter('chore(release): release the next version (#12)')).toEqual([true, true]);
+  expect(runsAfter('chore: release and changelog for 2.1.0 (#13)')).toEqual([true, true]);
 });

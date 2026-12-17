@@ -45,6 +45,9 @@ export const optionsMiddleware: OptionsMiddleware<MajorVersionsTrait> = (options
     // workflows also run on the minimum version
     workflowNodeVersion: own.workflowNodeVersion ?? own.minNodeVersion,
     typescriptVersion: own.typescriptVersion,
+    versionrcOptions: {
+      releaseCommitMessageFormat: options.majorVersions.releaseCommitMessageFormat ?? MajorVersions.RELEASE_COMMIT_MESSAGE_FORMAT,
+    },
   }, options);
 };
 

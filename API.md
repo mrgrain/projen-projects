@@ -2015,6 +2015,25 @@ Undefined if this is decided at release time.
 
 ---
 
+#### Constants <a name="Constants" id="Constants"></a>
+
+| **Name** | **Type** | **Description** |
+| --- | --- | --- |
+| <code><a href="#mrpj.components.MajorVersions.property.RELEASE_COMMIT_MESSAGE_FORMAT">RELEASE_COMMIT_MESSAGE_FORMAT</a></code> | <code>string</code> | The default commit message of changelog commits. |
+
+---
+
+##### `RELEASE_COMMIT_MESSAGE_FORMAT`<sup>Required</sup> <a name="RELEASE_COMMIT_MESSAGE_FORMAT" id="mrpj.components.MajorVersions.property.RELEASE_COMMIT_MESSAGE_FORMAT"></a>
+
+```typescript
+public readonly RELEASE_COMMIT_MESSAGE_FORMAT: string;
+```
+
+- *Type:* string
+
+The default commit message of changelog commits.
+
+---
 
 ### NodeVersion <a name="NodeVersion" id="mrpj.components.NodeVersion"></a>
 
@@ -6255,6 +6274,7 @@ const constructMajorVersionsOptions: components.ConstructMajorVersionsOptions = 
 | <code><a href="#mrpj.components.ConstructMajorVersionsOptions.property.branch">branch</a></code> | <code>string</code> | The branch this projen configuration is for. |
 | <code><a href="#mrpj.components.ConstructMajorVersionsOptions.property.branches">branches</a></code> | <code>{[ key: string ]: mrpj.components.ConstructMajorVersionBranch}</code> | Major version branches, including `branch`. |
 | <code><a href="#mrpj.components.ConstructMajorVersionsOptions.property.latest">latest</a></code> | <code>boolean</code> | Whether this branch releases the latest major version. |
+| <code><a href="#mrpj.components.ConstructMajorVersionsOptions.property.releaseCommitMessageFormat">releaseCommitMessageFormat</a></code> | <code>string</code> | The commit message of the changelog commit a scheduled release pushes to its branch. |
 | <code><a href="#mrpj.components.ConstructMajorVersionsOptions.property.skipReleasePattern">skipReleasePattern</a></code> | <code>string</code> | Don't release a scheduled branch when its last commit message matches this regular expression. |
 | <code><a href="#mrpj.components.ConstructMajorVersionsOptions.property.versionsFile">versionsFile</a></code> | <code>boolean</code> | Add a `VERSIONS.md` file that lists all major versions and how long they are supported. Use `VersionsFile.of(project)` to add more columns. |
 
@@ -6304,6 +6324,21 @@ Releases of the latest major version get the `latest` npm dist-tag, all others g
 
 ---
 
+##### `releaseCommitMessageFormat`<sup>Optional</sup> <a name="releaseCommitMessageFormat" id="mrpj.components.ConstructMajorVersionsOptions.property.releaseCommitMessageFormat"></a>
+
+```typescript
+public readonly releaseCommitMessageFormat: string;
+```
+
+- *Type:* string
+- *Default:* 'chore: release and changelog for {{currentTag}}'
+
+The commit message of the changelog commit a scheduled release pushes to its branch.
+
+`{{currentTag}}` is replaced with the released version.
+
+---
+
 ##### `skipReleasePattern`<sup>Optional</sup> <a name="skipReleasePattern" id="mrpj.components.ConstructMajorVersionsOptions.property.skipReleasePattern"></a>
 
 ```typescript
@@ -6311,9 +6346,11 @@ public readonly skipReleasePattern: string;
 ```
 
 - *Type:* string
-- *Default:* '^chore\\(release\\):'
+- *Default:* '^chore: release and changelog for [0-9]'
 
 Don't release a scheduled branch when its last commit message matches this regular expression.
+
+Messages of squash-merged pull requests, which end in `(#<number>)`, never match.
 
 ---
 
@@ -9785,6 +9822,7 @@ const jsiiMajorVersionsOptions: components.JsiiMajorVersionsOptions = { ... }
 | <code><a href="#mrpj.components.JsiiMajorVersionsOptions.property.branch">branch</a></code> | <code>string</code> | The branch this projen configuration is for. |
 | <code><a href="#mrpj.components.JsiiMajorVersionsOptions.property.branches">branches</a></code> | <code>{[ key: string ]: mrpj.components.JsiiMajorVersionBranch}</code> | Major version branches, including `branch`. |
 | <code><a href="#mrpj.components.JsiiMajorVersionsOptions.property.latest">latest</a></code> | <code>boolean</code> | Whether this branch releases the latest major version. |
+| <code><a href="#mrpj.components.JsiiMajorVersionsOptions.property.releaseCommitMessageFormat">releaseCommitMessageFormat</a></code> | <code>string</code> | The commit message of the changelog commit a scheduled release pushes to its branch. |
 | <code><a href="#mrpj.components.JsiiMajorVersionsOptions.property.skipReleasePattern">skipReleasePattern</a></code> | <code>string</code> | Don't release a scheduled branch when its last commit message matches this regular expression. |
 | <code><a href="#mrpj.components.JsiiMajorVersionsOptions.property.versionsFile">versionsFile</a></code> | <code>boolean</code> | Add a `VERSIONS.md` file that lists all major versions and how long they are supported. Use `VersionsFile.of(project)` to add more columns. |
 
@@ -9834,6 +9872,21 @@ Releases of the latest major version get the `latest` npm dist-tag, all others g
 
 ---
 
+##### `releaseCommitMessageFormat`<sup>Optional</sup> <a name="releaseCommitMessageFormat" id="mrpj.components.JsiiMajorVersionsOptions.property.releaseCommitMessageFormat"></a>
+
+```typescript
+public readonly releaseCommitMessageFormat: string;
+```
+
+- *Type:* string
+- *Default:* 'chore: release and changelog for {{currentTag}}'
+
+The commit message of the changelog commit a scheduled release pushes to its branch.
+
+`{{currentTag}}` is replaced with the released version.
+
+---
+
 ##### `skipReleasePattern`<sup>Optional</sup> <a name="skipReleasePattern" id="mrpj.components.JsiiMajorVersionsOptions.property.skipReleasePattern"></a>
 
 ```typescript
@@ -9841,9 +9894,11 @@ public readonly skipReleasePattern: string;
 ```
 
 - *Type:* string
-- *Default:* '^chore\\(release\\):'
+- *Default:* '^chore: release and changelog for [0-9]'
 
 Don't release a scheduled branch when its last commit message matches this regular expression.
+
+Messages of squash-merged pull requests, which end in `(#<number>)`, never match.
 
 ---
 
@@ -10360,6 +10415,7 @@ const majorVersionsOptions: components.MajorVersionsOptions = { ... }
 | <code><a href="#mrpj.components.MajorVersionsOptions.property.branch">branch</a></code> | <code>string</code> | The branch this projen configuration is for. |
 | <code><a href="#mrpj.components.MajorVersionsOptions.property.branches">branches</a></code> | <code>{[ key: string ]: mrpj.components.MajorVersionBranch}</code> | Major version branches, including `branch`. |
 | <code><a href="#mrpj.components.MajorVersionsOptions.property.latest">latest</a></code> | <code>boolean</code> | Whether this branch releases the latest major version. |
+| <code><a href="#mrpj.components.MajorVersionsOptions.property.releaseCommitMessageFormat">releaseCommitMessageFormat</a></code> | <code>string</code> | The commit message of the changelog commit a scheduled release pushes to its branch. |
 | <code><a href="#mrpj.components.MajorVersionsOptions.property.skipReleasePattern">skipReleasePattern</a></code> | <code>string</code> | Don't release a scheduled branch when its last commit message matches this regular expression. |
 | <code><a href="#mrpj.components.MajorVersionsOptions.property.versionsFile">versionsFile</a></code> | <code>boolean</code> | Add a `VERSIONS.md` file that lists all major versions and how long they are supported. Use `VersionsFile.of(project)` to add more columns. |
 
@@ -10409,6 +10465,21 @@ Releases of the latest major version get the `latest` npm dist-tag, all others g
 
 ---
 
+##### `releaseCommitMessageFormat`<sup>Optional</sup> <a name="releaseCommitMessageFormat" id="mrpj.components.MajorVersionsOptions.property.releaseCommitMessageFormat"></a>
+
+```typescript
+public readonly releaseCommitMessageFormat: string;
+```
+
+- *Type:* string
+- *Default:* 'chore: release and changelog for {{currentTag}}'
+
+The commit message of the changelog commit a scheduled release pushes to its branch.
+
+`{{currentTag}}` is replaced with the released version.
+
+---
+
 ##### `skipReleasePattern`<sup>Optional</sup> <a name="skipReleasePattern" id="mrpj.components.MajorVersionsOptions.property.skipReleasePattern"></a>
 
 ```typescript
@@ -10416,9 +10487,11 @@ public readonly skipReleasePattern: string;
 ```
 
 - *Type:* string
-- *Default:* '^chore\\(release\\):'
+- *Default:* '^chore: release and changelog for [0-9]'
 
 Don't release a scheduled branch when its last commit message matches this regular expression.
+
+Messages of squash-merged pull requests, which end in `(#<number>)`, never match.
 
 ---
 
